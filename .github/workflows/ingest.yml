@@ -1,0 +1,17 @@
+name: Ingest sources
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Placeholder ingest step
+        run: |
+          echo "Add source ingestion automation here."

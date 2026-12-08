@@ -1,0 +1,35 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix wiki: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/knowledgebasevocabulary.ttl#> .
+
+wiki: a owl:Ontology ;
+  dcterms:created "2026-12-07T14:01:10.093Z"^^xsd:dateTime;
+  dcterms:modified "2026-12-07T16:46:44.384+01:00"^^xsd:dateTime;
+  dcterms:creator <https://timea.solidcommunity.net/profile/card#me>;
+  owl:versionInfo "1.0.0";
+  rdfs:label "SolidOS Knwledge Graph vocabulary"@en ;
+  rdfs:comment "A minimal vocabulary for source metadata and concept tracking."@en .
+
+###
+# Vocabulary classes
+###
+
+wiki:Source a rdfs:Class ;
+  rdfs:label "Source"@en ;
+  rdfs:comment "A source document or artifact used as evidence for the wiki."@en .
+
+wiki:sourceType a rdf:Property ;
+  rdfs:label "source type"@en ;
+  rdfs:range xsd:string .
+
+wiki:authority a rdf:Property ;
+  rdfs:label "authority"@en ;
+  rdfs:range xsd:string .
+
+wiki:updateSchedule a rdf:Property ;
+  rdfs:label "update schedule"@en ;
+  rdfs:range xsd:string .
+

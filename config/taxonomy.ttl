@@ -1,0 +1,155 @@
+# config/taxonomy.ttl: DRAFT of proposed concepts for the pilot (file explorer: storage, files and panes)
+# Maintained by humans. Agents may only propose changes.
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix tax: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#> .
+@prefix wiki: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/knowledgebasevocabulary.ttl#> .
+
+tax:SolidOSTaxonomy a skos:ConceptScheme ;
+  skos:prefLabel "SolidOS Wiki Concepts"@en ;
+  skos:hasTopConcept tax:SolidOS .
+
+tax:SolidOS a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:topConceptOf tax:SolidOSTaxonomy ;
+  skos:prefLabel "SolidOS"@en ;
+  skos:altLabel "Databrowser"@en, "Data browser"@en, "SolidOS Databrowser"@en ;
+  skos:definition "Current name of the project and its user interface, previously marketed as the Databrowser. Its repository is meant as the documentation entry point for newcomers."@en ;
+  skos:scopeNote "Root concept. The name mashlib is sometimes also used for it."@en .
+
+tax:Mashlib a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:related tax:Pane ;
+  skos:prefLabel "mashlib"@en ;
+  skos:definition "Repository and package that aggregates all the panes. Releases are created from it, and it is the package installed on the server."@en ;
+  skos:scopeNote "Sometimes also used as another name for SolidOS."@en .
+
+tax:Pane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileExplorer ;
+  skos:related tax:Mashlib ;
+  skos:prefLabel "Pane"@en ;
+  skos:altLabel "Panes"@en, "View"@en, "Data pane"@en ;
+  skos:definition "UI component that can be registered in the solid-panes and display data according to its type. Per the 2026-11-25 meeting summary, a pane's interface is a name, an icon, a label and a render function."@en .
+
+tax:Pod a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:prefLabel "Pod"@en ;
+  skos:altLabel "Solid Pod"@en , "Personal Online Data"@en .
+
+tax:Storage a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:related tax:Pod, tax:FileExplorer ;
+  skos:prefLabel "Storage"@en ;
+  skos:altLabel "Pod storage"@en .
+
+tax:Container a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Storage ;
+  skos:prefLabel "Container"@en ;
+  skos:altLabel "Folder"@en, "LDP container"@en .
+
+tax:Resource a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Storage ;
+  skos:prefLabel "Resource"@en ;
+  skos:altLabel "Data resource"@en, "File"@en .
+
+tax:FileExplorer a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:prefLabel "File explorer"@en ;
+  skos:definition "SolidOS feature made of a tree on the left and, on the right, a pane that renders the selected item according to its content type of file extension. It is rendered when the Storage menu item is clicked."@en .
+
+tax:StorageMenuItem a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:related tax:FileExplorer, tax:Storage ;
+  skos:prefLabel "Storage menu item"@en ;
+  skos:altLabel "Storage"@en, "Your storage"@en ;
+  skos:definition "Menu item that renders the file explorer when clicked. Called \"Your storage\" in the old interface."@en .
+
+tax:FileExplorerProvider a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileExplorer ;
+  skos:prefLabel "File explorer provider"@en ;
+  skos:altLabel "solid-ui-file-explorer-provider"@en, "composeExplorer"@en ;
+  skos:definition "solid-ui component under which the storage is mounted (via composeExplorer) so that provider and pane share the store, the resource URI and the editor registration."@en .
+
+tax:SourcePane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Source pane"@en ;
+  skos:altLabel "Source view"@en, "source-pane", "code pane"@en, "code viewer"@en ;
+  skos:definition "Pane for viewing and editing the source of a resource. Data files are syntax-checked before saving, and write access to the resource is needed to save."@en .
+
+tax:HumanReadablePane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Human-readable pane"@en ;
+  skos:altLabel "Human readable pane"@en ;
+  skos:definition "Pane for text-oriented content types (HTML, Markdown, JSON, plain text, iframe). Its scope is under discussion: on 2026-11-25 the team decided to keep image and video panes separate."@en .
+
+tax:SharingPane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:related tax:AccessControl, tax:Container ;
+  skos:prefLabel "Sharing pane"@en ;
+  skos:altLabel "Manage Access"@en, "Sharing tool"@en, "Sharing view"@en ;
+  skos:scopeNote "Meeting notes list open design items (folder vs contents default, owner lock, role names). Details belong in wiki pages, not here."@en .
+
+tax:AccessControl a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:prefLabel "Access control"@en ;
+  skos:altLabel "ACP"@en .
+
+tax:FileActionsMenu a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileExplorer ;
+  skos:prefLabel "Three-dot menu"@en ;
+  skos:altLabel "3 dot menu"@en ;
+  skos:definition "Explorer menu where the meeting notes plan to place delete and, later, the setting of public and private indexes."@en .
+
+tax:FileTree a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileExplorer ;
+  skos:prefLabel "File tree"@en ;
+  skos:altLabel "Tree"@en, "Resource tree"@en ;
+  skos:definition "Tree on the left side of the file explorer."@en .
+
+tax:ContentType a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOS ;
+  skos:related tax:Resource, tax:Pane ;
+  skos:prefLabel "Content type"@en ;
+  skos:altLabel "Resource type"@en ;
+  skos:definition "Type of a resource that, together with whether the selected item is a container or a resource, determines which pane renders it in the file explorer."@en .
+
+tax:PaneSelection a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileExplorer ;
+  skos:related tax:Container, tax:Resource, tax:ContentType ;
+  skos:prefLabel "Pane selection"@en ;
+  skos:definition "Choice of which pane renders the selected item: first by whether it is a container or a resource and, for a resource, by its content type."@en .
+
+tax:ImagePane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Image pane"@en ;
+  skos:definition "Pane for image resources. On 2026-11-25 the team decided it stays separate from the human-readable pane."@en .
+
+tax:VideoPane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Video pane"@en ;
+  skos:definition "Pane for video resources. On 2026-11-25 the team decided it stays separate from the human-readable pane."@en .
+
+# Parked (mentioned in the meeting, not part of the pilot): dynamic panes, preference pane,
+# default branch / staging, NLnet grant, type index, office pane.

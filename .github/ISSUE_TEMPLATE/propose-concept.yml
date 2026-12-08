@@ -1,0 +1,22 @@
+name: Propose concept
+about: Suggest a concept to add to the SKOS concept list
+title: "Propose concept: "
+labels: [concept, triage]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept name
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why it matters
+      description: Explain the concept and the expected relationship to existing terms.

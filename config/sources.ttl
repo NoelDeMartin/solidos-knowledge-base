@@ -1,0 +1,271 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix wiki: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/knowledgebasevocabulary.ttl#> .
+@prefix source: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/sources.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# sourceType values do not need to match the exact raw folder structure, but a small mapping helps.
+# sourceType values are: documentation, legacy (for older content), meeting
+
+# updateSchedule values can be: manual-review, on-change, weekly, monthly, quarterly
+
+source:project-pod-old-vision a wiki:Source ;
+  dcterms:title "SolidOS old vision and main page"@en ;
+  dcterms:description "SolidOS initial Pod landing page."@en ;
+  dcterms:source <https://solidos.solidcommunity.net/Team/docs/solidos.html> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "legacy" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "on-change" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.solidcommunity.net/Team/docs/solidos.html> .
+
+source:project-pod-north-star a wiki:Source ;
+  dcterms:title "SolidOS North Star"@en ;
+  dcterms:description "SolidOS vision and mission."@en ;
+  dcterms:source <https://solidos.solidcommunity.net/Team/docs/SolidOSNorthStar.html> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.solidcommunity.net/Team/docs/SolidOSNorthStar.html> .
+
+source:project-pod-hot-topic-chat a wiki:Source ;
+  dcterms:title "Chat in SolidOS"@en ;
+  dcterms:description "Ideas and project for chat in SolidOS."@en ;
+  dcterms:source <https://solidos.solidcommunity.net/Team/docs/hotTopics/Chat.html> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "on-change" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.solidcommunity.net/Team/docs/hotTopics/Chat.html> .
+
+source:project-pod-hot-topic-solid-ui a wiki:Source ;
+  dcterms:title "Solid-ui old plans"@en ;
+  dcterms:description "Older solid-ui project plan and links."@en ;
+  dcterms:source <https://solidos.solidcommunity.net/Team/docs/hotTopics/solidosUI.html> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "legacy" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "on-change" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.solidcommunity.net/Team/docs/hotTopics/solidosUI.html> .
+
+source:project-pod-blog-posts a wiki:Source ;
+  dcterms:title "SolidOS blog posts"@en ;
+  dcterms:description "SolidOS blog posts since 2021 till now."@en ;
+  dcterms:source <https://solidos.solidcommunity.net/public/> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.solidcommunity.net/public/> .
+
+source:project-pod-team-meetings a wiki:Source ;
+  dcterms:title "SolidOS team meetings"@en ;
+  dcterms:description "Manually written or AI-transcribed SolidOS team meetings."@en ;
+  dcterms:source <https://solidos.solidcommunity.net/public/SolidOS%20team%20meetings/> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "meeting" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.solidcommunity.net/public/SolidOS%20team%20meetings/> .
+
+source:solidos-repo-docs a wiki:Source ;
+  dcterms:title "SolidOS repo documentation"@en ;
+  dcterms:description "Manually written SolidOS spanning topics."@en ;
+  dcterms:source <https://github.com/SolidOS/solidos/tree/main/documentation> ;
+  dcterms:source <https://github.com/SolidOS/solidos/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solidos/tree/main/documentation> .
+
+source:solidos-repo-release-how-to a wiki:Source ;
+  dcterms:title "SolidOS release info"@en ;
+  dcterms:description "How SolidOS releases work."@en ;
+  dcterms:source <https://github.com/SolidOS/solidos/blob/main/RELEASE-HOWTO.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solidos/blob/main/RELEASE-HOWTO.md> .
+
+source:solidos-user-guide a wiki:Source ;
+  dcterms:title "SolidOS user guide"@en ;
+  dcterms:description "The repo that holds the User Guides"@en ;
+  dcterms:source <https://github.com/SolidOS/userguide> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://solidos.github.io/userguide/> .
+
+source:activitystreams-pane-repo a wiki:Source ;
+  dcterms:title "activitystreams-pane README"@en ;
+  dcterms:description "Main project README and source docs for the activitystreams-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/activitystreams-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/activitystreams-pane> .
+
+source:chat-pane-repo a wiki:Source ;
+  dcterms:title "chat-pane README"@en ;
+  dcterms:description "Main project README and source docs for the chat-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/chat-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/chat-pane> .
+
+source:contacts-pane-repo a wiki:Source ;
+  dcterms:title "contacts-pane README"@en ;
+  dcterms:description "Main project README and source docs for the contacts-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/contacts-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/contacts-pane> .
+
+source:folder-pane-repo a wiki:Source ;
+  dcterms:title "folder-pane README"@en ;
+  dcterms:description "Main project README and source docs for the folder-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/folder-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/folder-pane> .
+
+source:issue-pane-repo a wiki:Source ;
+  dcterms:title "issue-pane repo and docs"@en ;
+  dcterms:description "Main project repository, README, and root-level docs for the issue-pane project."@en ;
+  dcterms:source <https://github.com/SolidOS/issue-pane/blob/main/README.md> ;
+  dcterms:source <https://github.com/SolidOS/issue-pane/tree/main/docs> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/issue-pane> .
+
+source:profile-pane-repo a wiki:Source ;
+  dcterms:title "profile-pane repo and docs"@en ;
+  dcterms:description "Main project repository, README, and root-level docs for the profile-pane project."@en ;
+  dcterms:source <https://github.com/SolidOS/profile-pane/blob/main/README.md> ;
+  dcterms:source <https://github.com/SolidOS/profile-pane/tree/main/docs> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/profile-pane> .
+
+source:markdown-pane-repo a wiki:Source ;
+  dcterms:title "markdown-pane README"@en ;
+  dcterms:description "Main project README and source docs for the markdown-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/markdown-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/markdown-pane> .
+
+source:mashlib-repo a wiki:Source ;
+  dcterms:title "mashlib README"@en ;
+  dcterms:description "Main project README and source docs for the mashlib repository."@en ;
+  dcterms:source <https://github.com/SolidOS/mashlib/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/mashlib> .
+
+source:meeting-pane-repo a wiki:Source ;
+  dcterms:title "meeting-pane README"@en ;
+  dcterms:description "Main project README and source docs for the meeting-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/meeting-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/meeting-pane> .
+
+source:pane-registry-repo a wiki:Source ;
+  dcterms:title "pane-registry README"@en ;
+  dcterms:description "Main project README and source docs for the pane-registry repository."@en ;
+  dcterms:source <https://github.com/SolidOS/pane-registry/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/pane-registry> .
+
+source:solid-logic-repo a wiki:Source ;
+  dcterms:title "solid-logic README"@en ;
+  dcterms:description "Main project README and source docs for the solid-logic repository."@en ;
+  dcterms:source <https://github.com/SolidOS/solid-logic/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solid-logic> .
+
+source:solid-panes-repo a wiki:Source ;
+  dcterms:title "solid-panes repo and docs"@en ;
+  dcterms:description "Main project repository, README, and root-level docs for the solid-panes project."@en ;
+  dcterms:source <https://github.com/SolidOS/solid-panes/blob/main/README.md> ;
+  dcterms:source <https://github.com/SolidOS/solid-panes/tree/main/docs> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solid-panes> .
+
+source:solid-ui-repo a wiki:Source ;
+  dcterms:title "solid-ui repo and docs"@en ;
+  dcterms:description "Main project repository, README, and root-level docs for the solid-ui project."@en ;
+  dcterms:source <https://github.com/SolidOS/solid-ui/blob/main/README.md> ;
+  dcterms:source <https://github.com/SolidOS/solid-ui/tree/main/docs> ;
+  dcterms:source <https://github.com/SolidOS/solid-ui/tree/main/examples> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solid-ui> .
+
+source:source-pane-repo a wiki:Source ;
+  dcterms:title "source-pane README"@en ;
+  dcterms:description "Main project README and source docs for the source-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/source-pane/blob/main/README.md> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-07"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/source-pane> .
+

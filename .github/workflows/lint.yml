@@ -1,0 +1,17 @@
+name: Lint wiki and metadata
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run basic lint info
+        run: |
+          echo "Add link validation and lint reporting here."

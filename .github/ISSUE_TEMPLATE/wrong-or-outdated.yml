@@ -1,0 +1,22 @@
+name: Wrong or outdated
+about: Report a stale, incorrect, or misleading fact in the wiki
+title: "Wrong or outdated: "
+labels: [content, correction]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location or page
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: Add the corrected text, concepts, or source reference.

@@ -1,0 +1,37 @@
+name: Validate wiki metadata
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install rdflib
+
+      - name: Validate OKF bundle
+        run: bash scripts/validate.sh wiki
+
+      - name: Parse Turtle files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from rdflib import Graph
+          for path in sorted(Path('config').glob('*.ttl')):
+              g = Graph()
+              g.parse(str(path), format='turtle')
+              print(f'Parsed {path}: {len(g)} triples')
+          PY

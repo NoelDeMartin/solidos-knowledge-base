@@ -33,7 +33,7 @@ tax:Pane a skos:Concept ;
   skos:broader tax:FileExplorer ;
   skos:related tax:Mashlib ;
   skos:prefLabel "Pane"@en ;
-  skos:altLabel "Panes"@en, "View"@en, "Data pane"@en ;
+  skos:altLabel "View"@en, "Data pane"@en ;
   skos:definition "UI component that can be registered in the solid-panes and display data according to its type. Per the 2026-11-25 meeting summary, a pane's interface is a name, an icon, a label and a render function."@en .
 
 tax:Pod a skos:Concept ;
@@ -86,14 +86,13 @@ tax:SourcePane a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:Pane ;
   skos:prefLabel "Source pane"@en ;
-  skos:altLabel "Source view"@en, "source-pane", "code pane"@en, "code viewer"@en ;
+  skos:altLabel "Source view"@en, "code pane"@en, "code viewer"@en ;
   skos:definition "Pane for viewing and editing the source of a resource. Data files are syntax-checked before saving, and write access to the resource is needed to save."@en .
 
 tax:HumanReadablePane a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:Pane ;
   skos:prefLabel "Human-readable pane"@en ;
-  skos:altLabel "Human readable pane"@en ;
   skos:definition "Pane for text-oriented content types (HTML, Markdown, JSON, plain text, iframe). Its scope is under discussion: on 2026-11-25 the team decided to keep image and video panes separate."@en .
 
 tax:SharingPane a skos:Concept ;

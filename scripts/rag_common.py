@@ -137,6 +137,72 @@ def embed_text(chunk: Chunk) -> str:
     return f"{title}\n\n{chunk.text}"
 
 
+STOPWORDS = frozenset(
+    "a an and are as at be but by can do does for from how i if in is it its me my of on or "
+    "so that the their there this to was what when where which who why will with you your".split()
+)
+RRF_K = 60  # reciprocal rank fusion constant
+
+
+def tokenize(text: str) -> list[str]:
+    return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOPWORDS]
+
+
+def search(
+    questions: list[str], top_k: int, mode: str = "hybrid", interface: str | None = None, depth: int = 50
+) -> tuple[list[list[dict]], dict]:
+    """Retrieve for each question. `mode` is "dense" (embeddings only) or "hybrid"
+    (embeddings plus BM25 keyword search, merged by reciprocal rank fusion)."""
+    import json
+
+    import chromadb
+    from rank_bm25 import BM25Okapi
+    from sentence_transformers import SentenceTransformer
+
+    info_path = INDEX_DIR / "info.json"
+    if not info_path.is_file():
+        raise SystemExit("No index found. Run scripts/rag_index.py first.")
+    info = json.loads(info_path.read_text(encoding="utf-8"))
+    collection = chromadb.PersistentClient(path=str(INDEX_DIR)).get_collection(COLLECTION)
+    where = {"interface": interface} if interface else None
+
+    stored = collection.get(where=where, include=["documents", "metadatas"])
+    docs = {i: (d, m) for i, d, m in zip(stored["ids"], stored["documents"], stored["metadatas"])}
+    depth = min(depth, len(docs))
+
+    model = SentenceTransformer(info["embedding_model"])
+    dense = collection.query(
+        query_embeddings=model.encode(questions, normalize_embeddings=True).tolist(),
+        n_results=depth,
+        where=where,
+    )
+
+    bm25 = None
+    if mode == "hybrid":
+        ids = list(docs)
+        bm25 = BM25Okapi([tokenize(f"{docs[i][1].get('path', '')} {docs[i][1].get('heading', '')} {docs[i][0]}") for i in ids])
+
+    results = []
+    for q, question in enumerate(questions):
+        dense_ids = dense["ids"][q]
+        scores: dict[str, float] = {}
+        for rank, cid in enumerate(dense_ids, 1):
+            scores[cid] = scores.get(cid, 0.0) + 1.0 / (RRF_K + rank)
+        if bm25:
+            keyword = bm25.get_scores(tokenize(question))
+            order = sorted(range(len(ids)), key=lambda n: -keyword[n])
+            for rank, n in enumerate((n for n in order if keyword[n] > 0), 1):
+                if rank > depth:
+                    break
+                scores[ids[n]] = scores.get(ids[n], 0.0) + 1.0 / (RRF_K + rank)
+        ranked = sorted(scores, key=lambda cid: -scores[cid]) if bm25 else dense_ids
+        results.append([
+            {"id": cid, "text": docs[cid][0], "metadata": docs[cid][1], "score": scores[cid]}
+            for cid in ranked[:top_k]
+        ])
+    return results, info
+
+
 def raw_commit() -> str:
     """Commit hash of HEAD, plus a marker when `raw/` has uncommitted changes."""
     def git(*args: str) -> str:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Retrieval check for the plain-RAG baseline: does a chunk holding the expected
-evidence appear in the top k, and is that evidence visible in what `rag_query.py` prints?
+evidence appear in the top k, for dense (embeddings only) and hybrid (plus BM25) retrieval?
 
 Gold chunks are chunks whose text matches the evidence regex for a question. The regexes
 are a human-judgement mapping from the pilot question set's expected answers to raw/ text.
@@ -14,12 +14,9 @@ import json
 import re
 import sys
 
-import chromadb
-from sentence_transformers import SentenceTransformer
-
 import rag_common as rc
 
-PRINT_CHARS = 600  # what rag_query.py printed before the full-text fix; kept to measure the truncation effect
+KS = (5, 8, 10, 15, 30)
 
 # (question, evidence regex, optional path substring the gold chunk must be in)
 CASES = [
@@ -53,62 +50,47 @@ CASES = [
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Recall check for the plain-RAG index")
-    parser.add_argument("--depth", type=int, default=30, help="how many ranks to retrieve per question")
     parser.add_argument("--json", help="write full per-question results to this file")
     args = parser.parse_args()
 
-    info = json.loads((rc.INDEX_DIR / "info.json").read_text(encoding="utf-8"))
     chunks = {c.id: c for path in rc.raw_files() for c in rc.chunk_file(path)}
-    model = SentenceTransformer(info["embedding_model"])
-    collection = chromadb.PersistentClient(path=str(rc.INDEX_DIR)).get_collection(rc.COLLECTION)
-
     questions = [q for q, _, _ in CASES]
-    result = collection.query(
-        query_embeddings=model.encode(questions, normalize_embeddings=True).tolist(),
-        n_results=args.depth,
-    )
+    depth = max(KS)
+    ranked = {
+        mode: [[h["id"] for h in hits] for hits in rc.search(questions, depth, mode)[0]]
+        for mode in ("dense", "hybrid")
+    }
 
     rows = []
     for i, (question, pattern, path_part) in enumerate(CASES):
-        ranked = result["ids"][i]
         gold = []
         if pattern:
             gold = [
                 cid for cid, c in chunks.items()
                 if re.search(pattern, c.text, re.I) and (not path_part or path_part in c.path)
             ]
-        ranks = [ranked.index(g) + 1 for g in gold if g in ranked]
-        best = min(ranks) if ranks else None
-        best_id = ranked[best - 1] if best else None
-        visible = None
-        if best_id:
-            visible = bool(re.search(pattern, chunks[best_id].text[:PRINT_CHARS], re.I))
-        rows.append({
-            "n": i + 1, "question": question, "gold": gold, "best_rank": best,
-            "best_chunk": best_id, "evidence_in_printed_text": visible,
-            "top8": ranked[:8],
-        })
+        row = {"n": i + 1, "question": question, "gold": gold}
+        for mode, per_question in ranked.items():
+            ids = per_question[i]
+            found = [ids.index(g) + 1 for g in gold if g in ids]
+            row[mode] = min(found) if found else None
+            row[f"{mode}_top8"] = ids[:8]
+        rows.append(row)
 
-    print(f"{'Q':>2} {'gold':>4} {'rank':>5}  top5 top8  visible  note")
+    def cell(rank):
+        return f"{rank:>5}" if rank else f"{'>' + str(depth):>5}"
+
+    print(f"{'Q':>2} {'gold':>4} {'dense':>6} {'hybrid':>6}  note")
     for r in rows:
         if not r["gold"]:
-            note = "no evidence in raw/ (corpus gap)"
-            print(f"{r['n']:>2} {'-':>4} {'-':>5}   -    -      -      {note}")
-            continue
-        rk = r["best_rank"]
-        print(
-            f"{r['n']:>2} {len(r['gold']):>4} {rk if rk else '>'+str(args.depth):>5}   "
-            f"{'Y' if rk and rk <= 5 else 'n'}    {'Y' if rk and rk <= 8 else 'n'}      "
-            f"{'Y' if r['evidence_in_printed_text'] else ('n' if r['evidence_in_printed_text'] is False else '-')}"
-            f"      {r['best_chunk'] or ''}"
-        )
+            print(f"{r['n']:>2} {'-':>4} {'-':>6} {'-':>6}  no evidence in raw/ (corpus gap)")
+        else:
+            print(f"{r['n']:>2} {len(r['gold']):>4} {cell(r['dense']):>6} {cell(r['hybrid']):>6}")
     scored = [r for r in rows if r["gold"]]
     print(f"\nQuestions with evidence in raw/: {len(scored)} of {len(rows)}")
-    for k in (5, 8, 10, 15, 30):
-        hit = sum(1 for r in scored if r["best_rank"] and r["best_rank"] <= k)
-        print(f"  recall@{k}: {hit}/{len(scored)}")
-    shown = sum(1 for r in scored if r["best_rank"] and r["best_rank"] <= 8 and r["evidence_in_printed_text"])
-    print(f"  in top 8 AND visible in the {PRINT_CHARS}-char printout: {shown}/{len(scored)}")
+    for k in KS:
+        counts = {m: sum(1 for r in scored if r[m] and r[m] <= k) for m in ("dense", "hybrid")}
+        print(f"  recall@{k:<2}  dense {counts['dense']}/{len(scored)}   hybrid {counts['hybrid']}/{len(scored)}")
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump(rows, fh, indent=2)

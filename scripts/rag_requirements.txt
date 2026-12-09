@@ -1,4 +1,5 @@
 chromadb
 sentence-transformers
 pyyaml
+rank_bm25
 openai

@@ -1,11 +1,6 @@
 # AGENTS.md — SolidOS Wiki
 
 Instructions for any AI agent working in this repository. Humans: see `docs/maintaining.md`.
-
-{
-  "skills": ["~/.skills/skills/okf-open-knowledge-format/SKILL.md"]
-}
-
 ## 1. Purpose
 
 This repo holds a public, LLM-maintained wiki about SolidOS, built from public sources. The wiki is a **map and synthesis layer**. It does not replace the official documentation or the raw sources. Exact details (commands, versions, configuration values) must always be traceable to a raw source.
@@ -118,12 +113,19 @@ Triggered by a maintainer, or by a schedule once enabled.
 
 - Read `wiki/index.md` first, then relevant pages.
 - For exact details (versions, commands, settings), **follow the page's citations to the raw file** and answer from there.
+- **Search for spelling variants before saying "not documented".** Search `raw/` and `wiki/` case-insensitively for variants of every key term in the question, not only its exact wording:
+  - hyphen, space, joined and underscore forms: "context-free", "context free", "contextfree", "context_free";
+  - singular and plural, British and American spelling ("colour", "color"), camelCase and kebab-case file names;
+  - the `skos:altLabel` values in `taxonomy.ttl` and old names (for example "Your storage" and "Storage", "Databrowser" and "SolidOS");
+  - the corrected spelling, if the question contains a typo.
+
+  A pattern such as `context[-_ ]?free` covers the first group in one search. If a match is found, answer from it and cite it. Say "Not documented" only when the variant search finds nothing, and name the variants you tried.
 - Answer with citations. Say which scope (version, period and interface: new, old or mixed) the answer applies to.
 - Do not modify files during a query. If the answer is worth keeping, propose it as a new page in `wiki/analyses/` via a PR.
 
 ### 7.3 Lint
 
-Mechanical checks (scripts, no AI judgment): broken links, missing required fields, invalid Turtle, SHACL violations, raw files modified, claims without citations, pages past `stale_after`.
+Mechanical checks (scripts, no AI judgment): broken links, missing required fields, invalid Turtle, SHACL violations, raw files modified, claims without citations, pages past `stale_after`, and terms found in `raw/` (headings, bold text, hyphenated or multi-word terms) that appear nowhere in `wiki/` or `taxonomy.ttl` under any spelling variant. List those terms as candidate concepts or alternative labels.
 
 Judgment checks (agent): contradictions **within the same scope**, claims supported only by chat, closed issues described as open, newer sources that overturn a page, concepts mentioned repeatedly without a page.
 
@@ -131,7 +133,7 @@ Output: update `reports/lint-latest.md`. Open or update GitHub issues labeled `w
 
 ## 8. Concepts
 
-`config/taxonomy.ttl` is maintained by humans. If you find a topic with no concept, a synonym that should be an `altLabel`, or a concept that should be split or merged, **propose it** in the PR description or an issue labeled `propose-concept`. Do not invent concept IRIs.
+`config/taxonomy.ttl` is maintained by humans. If you find a topic with no concept, a synonym that should be an `altLabel`, or a concept that should be split or merged, **propose it** in the PR description or an issue labeled `propose-concept`. Do not invent concept IRIs. When proposing a concept, also propose its spelling variants (hyphenated, spaced, joined) as `skos:altLabel` values, so that search and routing find it under any form.
 
 ## 9. Scoped contradictions
 

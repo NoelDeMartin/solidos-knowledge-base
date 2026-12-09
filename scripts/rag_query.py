@@ -96,7 +96,7 @@ def main() -> int:
     else:
         for i, hit in enumerate(hits, 1):
             print(f"[{i}] {describe(hit['metadata'])}  (distance {hit['distance']:.3f})")
-            print(hit["text"][:600].rstrip() + ("..." if len(hit["text"]) > 600 else ""))
+            print(hit["text"].rstrip())
             print()
     print(f"\nIndex: raw@{info['raw_commit']}, {info['embedding_model']}", file=sys.stderr)
     return 0

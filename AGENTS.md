@@ -131,6 +131,16 @@ Judgment checks (agent): contradictions **within the same scope**, claims suppor
 
 Output: update `reports/lint-latest.md`. Open or update GitHub issues labeled `wiki-lint` for items needing a human decision.
 
+### 7.4 Query (plain RAG mode)
+
+Used only when a maintainer asks for a plain-RAG answer, for example for the comparison in `docs/comparison-protocol.md`. It replaces 7.2 for that question: do not read `wiki/`, and do not use model knowledge beyond the passages.
+
+1. Retrieve with `.venv/bin/python scripts/rag_query.py "<question>"` (run from `scripts/` as `../.venv/bin/python rag_query.py`). Use `-k` for the number of passages (default 5) and `--interface new|old|mixed` only if the question names an interface. If `.rag-index/` is missing, build it first with `rag_index.py`; setup is in `scripts/rag_requirements.txt`.
+2. Run retrieval once per question. Do not tune, re-query with reworded text or add passages by hand, unless the maintainer asks for the decomposition variant.
+3. Answer using only the retrieved passages. Give the file paths used. If the passages do not answer the question, say "Not documented".
+4. State the scope (interface, version, status) of the passages used. Passages from `raw/user-guide-legacy/` describe the old interface (section 9).
+5. Do not run `rag_query.py` with `--answer`; you are the answering model.
+
 ## 8. Concepts
 
 `config/taxonomy.ttl` is maintained by humans. If you find a topic with no concept, a synonym that should be an `altLabel`, or a concept that should be split or merged, **propose it** in the PR description or an issue labeled `propose-concept`. Do not invent concept IRIs. When proposing a concept, also propose its spelling variants (hyphenated, spaced, joined) as `skos:altLabel` values, so that search and routing find it under any form.

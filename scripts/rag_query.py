@@ -52,7 +52,7 @@ def answer(question: str, hits: list[dict], llm_model: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Query the plain-RAG index over raw/")
     parser.add_argument("question")
-    parser.add_argument("-k", "--top-k", type=int, default=8)
+    parser.add_argument("-k", "--top-k", type=int, default=5)
     parser.add_argument("--mode", choices=["hybrid", "dense"], default="hybrid", help="hybrid = embeddings + BM25 keyword search")
     parser.add_argument("--interface", choices=["new", "old", "mixed"], help="only retrieve chunks with this interface")
     parser.add_argument("--answer", action="store_true", help="generate an answer with an LLM")

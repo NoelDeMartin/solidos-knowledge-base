@@ -37,7 +37,7 @@ The wiki **writer** model used to build the wiki may differ from the answering m
 
 - Chunk `raw/` files by Markdown heading first, then by size: about 500 to 800 tokens with about 100 tokens overlap. `DECIDE`
 - Embed with one embedding model, store in a simple local index.
-- Retrieve top 8 passages per question (run 1 used 5). Retrieval is hybrid: embeddings plus BM25 keyword search, merged by reciprocal rank fusion (`--mode dense` for embeddings only). `DECIDE`
+- Retrieve top 5 passages per question (a trial at 8 found the same evidence chunks as 5). Retrieval is hybrid: embeddings plus BM25 keyword search, merged by reciprocal rank fusion (`--mode dense` for embeddings only). `DECIDE`
 - Prompt: "Answer using only the passages below. Give the file paths you used. If the passages do not answer the question, say 'Not documented'."
 
 Do **not** tune the RAG per question. Tune once on one or two practice questions that are not in the set, then freeze.

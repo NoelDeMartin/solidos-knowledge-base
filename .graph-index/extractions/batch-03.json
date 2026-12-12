@@ -1,0 +1,66 @@
+[
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#0",
+    "sha": "863120a56b51",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#1",
+    "sha": "15e5155cdbe3",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#2",
+    "sha": "91de045a3b5b",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#3",
+    "sha": "97ec1551419c",
+    "entities": [
+      {"label": "redeploy-staging.sh", "taxonomy": null, "kind": "action"},
+      {"label": "rebuild-staging.sh", "taxonomy": null, "kind": "action"}
+    ],
+    "relations": [
+      {"subject": "redeploy-staging.sh", "predicate": "uses", "object": "rebuild-staging.sh", "evidence": "redeploy-staging.sh --> rebuild-staging.sh"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#4",
+    "sha": "ac475ad741d0",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#5",
+    "sha": "6f1757e76981",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#6",
+    "sha": "1d4377378243",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#7",
+    "sha": "3dd877315849",
+    "entities": [
+      {"label": "NLnet next work", "taxonomy": null, "kind": "release"},
+      {"label": "File explorer", "taxonomy": "FileExplorer", "kind": "feature"},
+      {"label": "RDF forms", "taxonomy": null, "kind": "feature"},
+      {"label": "Vite", "taxonomy": null, "kind": "technology"},
+      {"label": "e2e tests", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "File explorer", "predicate": "plannedFor", "object": "NLnet next work", "evidence": "finish file explorer"},
+      {"subject": "RDF forms", "predicate": "plannedFor", "object": "NLnet next work", "evidence": "work on RDF forms"},
+      {"subject": "Vite", "predicate": "plannedFor", "object": "NLnet next work", "evidence": "migrate all repos to vite"},
+      {"subject": "e2e tests", "predicate": "plannedFor", "object": "NLnet next work", "evidence": "integrate e2e tests"}
+    ]
+  }
+]

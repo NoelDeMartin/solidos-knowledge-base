@@ -141,6 +141,17 @@ Used only when a maintainer asks for a plain-RAG answer, for example for the com
 4. State the scope (interface, version, status) of the passages used. Passages from `raw/user-guide-legacy/` describe the old interface (section 9).
 5. Do not run `rag_query.py` with `--answer`; you are the answering model.
 
+### 7.5 Query (Graph RAG mode)
+
+Used only when a maintainer asks for a Graph RAG answer, for the comparison in `docs/comparison-protocol.md`. Like 7.4 it replaces 7.2 for that question: do not read `wiki/`, and do not use model knowledge beyond the passages and graph facts. Design and limits: `docs/graph-rag.md`.
+
+1. Retrieve with `../.venv/bin/python graph_query.py "<question>"` (run from `scripts/`). Use `-k` for the number of passages (default 5) and `--interface new|old|mixed` only if the question names an interface. If `.graph-index/` is missing, build it first: `graph_extract.py prepare`, extraction as described in `docs/graph-rag.md`, `graph_extract.py check`, then `graph_build.py`.
+2. Run retrieval once per question. Do not tune, re-query with reworded text or add passages by hand.
+3. Answer using only the retrieved passages and graph facts. Every graph fact cites a raw file and an evidence quote; cite the raw file, never the graph. A fact with source `config/taxonomy.ttl` is a taxonomy link, not a claim from a source: do not use it as evidence for a factual answer.
+4. Give the file paths used. If the passages and facts do not answer the question, say "Not documented".
+5. State the scope (interface, version, status) of what you used. Passages and facts from `raw/user-guide-legacy/` describe the old interface (section 9).
+6. Entities the graph marks as proposed are not taxonomy concepts. Propose them as in section 8; never treat them as concepts.
+
 ## 8. Concepts
 
 `config/taxonomy.ttl` is maintained by humans. If you find a topic with no concept, a synonym that should be an `altLabel`, or a concept that should be split or merged, **propose it** in the PR description or an issue labeled `propose-concept`. Do not invent concept IRIs. When proposing a concept, also propose its spelling variants (hyphenated, spaced, joined) as `skos:altLabel` values, so that search and routing find it under any form.

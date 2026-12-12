@@ -1,0 +1,88 @@
+[
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#0",
+    "sha": "49ad44289908",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "solid-panes", "taxonomy": null, "kind": "package"},
+      {"label": "Source code file", "taxonomy": null, "kind": "content-type"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "relatedTo", "object": "solid-panes", "evidence": "Extracted from the solid-panes monolithic repository."},
+      {"subject": "Source pane", "predicate": "renders", "object": "Source code file", "evidence": "The source code allows one to mint a new source code file"}
+    ]
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#1",
+    "sha": "8186ac38323d",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "source-pane-source-provider", "taxonomy": null, "kind": "package"},
+      {"label": "SourceEditorCard", "taxonomy": null, "kind": "feature"},
+      {"label": "File explorer provider", "taxonomy": "FileExplorerProvider", "kind": "package"},
+      {"label": "JavaScript files", "taxonomy": null, "kind": "content-type"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "uses", "object": "source-pane-source-provider", "evidence": "The pane returns a headless"},
+      {"subject": "Source pane", "predicate": "uses", "object": "SourceEditorCard", "evidence": "loads `SourceEditorCard` only when Source is selected"},
+      {"subject": "Source pane", "predicate": "uses", "object": "File explorer provider", "evidence": "Mount the returned pane beneath"},
+      {"subject": "Source pane", "predicate": "renders", "object": "JavaScript files", "evidence": "JavaScript files (`.js`, `.mjs`, `.cjs`) offer and prefer Source"}
+    ]
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#2",
+    "sha": "e55d5ab5ecfa",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "solid-ui-error-state", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "uses", "object": "solid-ui-error-state", "evidence": "the source pane shows"}
+    ]
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#3",
+    "sha": "602999dc93ca",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#4",
+    "sha": "2e559c78e140",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "JavaScript", "taxonomy": null, "kind": "technology"},
+      {"label": "Vite", "taxonomy": null, "kind": "technology"},
+      {"label": "ESLint", "taxonomy": null, "kind": "technology"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "uses", "object": "JavaScript", "evidence": "Tech stack"},
+      {"subject": "Source pane", "predicate": "uses", "object": "Vite", "evidence": "- Vite"},
+      {"subject": "Source pane", "predicate": "uses", "object": "ESLint", "evidence": "- Eslint"}
+    ]
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#5",
+    "sha": "05f7fea4ee9c",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#6",
+    "sha": "6cc0eabfc6ed",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Vite", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "uses", "object": "Vite", "evidence": "Adjust the settings in `vite.config.mts` to provide different defaults."}
+    ]
+  },
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#7",
+    "sha": "a283afc2f871",
+    "entities": [],
+    "relations": []
+  }
+]

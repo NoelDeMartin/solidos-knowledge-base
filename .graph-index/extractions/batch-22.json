@@ -1,0 +1,138 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#0",
+    "sha": "fab07ae065d9",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#1",
+    "sha": "e46f1cba580f",
+    "entities": [
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"},
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Access control", "taxonomy": "AccessControl", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Container", "predicate": "partOf", "object": "Pod",
+        "evidence": "who can access folders and data resources within your Pod"},
+      {"subject": "Resource", "predicate": "partOf", "object": "Pod",
+        "evidence": "who can access folders and data resources within your Pod"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#2",
+    "sha": "d5d87916c13f",
+    "entities": [
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"},
+      {"label": "Owners", "taxonomy": null, "kind": "role"},
+      {"label": "Editors", "taxonomy": null, "kind": "role"},
+      {"label": "Posters", "taxonomy": null, "kind": "role"},
+      {"label": "Submitters", "taxonomy": null, "kind": "role"},
+      {"label": "Viewers", "taxonomy": null, "kind": "role"}
+    ],
+    "relations": [
+      {"subject": "Sharing pane", "predicate": "renders", "object": "Resource",
+        "evidence": "To display the Sharing view for a folder or data resource"},
+      {"subject": "Sharing pane", "predicate": "renders", "object": "Container",
+        "evidence": "To display the Sharing view for a folder or data resource"},
+      {"subject": "Owners", "predicate": "partOf", "object": "Sharing group",
+        "evidence": "For each of the Sharing groups - Owners, Editors, Posters, Submitters, Viewers"},
+      {"subject": "Editors", "predicate": "partOf", "object": "Sharing group",
+        "evidence": "For each of the Sharing groups - Owners, Editors, Posters, Submitters, Viewers"},
+      {"subject": "Posters", "predicate": "partOf", "object": "Sharing group",
+        "evidence": "For each of the Sharing groups - Owners, Editors, Posters, Submitters, Viewers"},
+      {"subject": "Submitters", "predicate": "partOf", "object": "Sharing group",
+        "evidence": "For each of the Sharing groups - Owners, Editors, Posters, Submitters, Viewers"},
+      {"subject": "Viewers", "predicate": "partOf", "object": "Sharing group",
+        "evidence": "For each of the Sharing groups - Owners, Editors, Posters, Submitters, Viewers"},
+      {"subject": "Sharing pane", "predicate": "renders", "object": "Sharing group",
+        "evidence": "the Sharing view displays the group members and the assigned permissions"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#3",
+    "sha": "278175d8a8bb",
+    "entities": [
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"},
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"},
+      {"label": "Specific sharing", "taxonomy": null, "kind": "feature"},
+      {"label": "Access control", "taxonomy": "AccessControl", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Resource", "predicate": "relatedTo", "object": "Container",
+        "evidence": "By default, resources within a folder inherit the permissions from the parent folder"},
+      {"subject": "Specific sharing", "predicate": "relatedTo", "object": "Sharing group",
+        "evidence": "This causes the sharing groups (Owners, Editors, Posters, Submitters, Viewers) for the specific resource to be displayed"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#4",
+    "sha": "42c7a8e1ab61",
+    "entities": [
+      {"label": "Custom sharing", "taxonomy": null, "kind": "feature"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Trusted applications", "taxonomy": null, "kind": "concept"},
+      {"label": "Bot", "taxonomy": null, "kind": "role"}
+    ],
+    "relations": [
+      {"subject": "Custom sharing", "predicate": "relatedTo", "object": "Resource",
+        "evidence": "The sharing permissions for a given resource can be updated to provide access to specific users, groups, bots"},
+      {"subject": "Custom sharing", "predicate": "relatedTo", "object": "Trusted applications",
+        "evidence": "authenticated agents, trusted applications, or even everyone"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#5",
+    "sha": "680013c592a8",
+    "entities": [
+      {"label": "Custom sharing", "taxonomy": null, "kind": "feature"},
+      {"label": "Viewers", "taxonomy": null, "kind": "role"},
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"},
+      {"label": "Trusted applications", "taxonomy": null, "kind": "concept"},
+      {"label": "Authenticated agent", "taxonomy": null, "kind": "role"},
+      {"label": "Everyone", "taxonomy": null, "kind": "role"},
+      {"label": "Bot", "taxonomy": null, "kind": "role"}
+    ],
+    "relations": [
+      {"subject": "Everyone", "predicate": "relatedTo", "object": "Viewers",
+        "evidence": "Everyone or Authenticated Agent is immediately added as a Viewer"},
+      {"subject": "Authenticated agent", "predicate": "relatedTo", "object": "Viewers",
+        "evidence": "Everyone or Authenticated Agent is immediately added as a Viewer"},
+      {"subject": "Trusted applications", "predicate": "relatedTo", "object": "Viewers",
+        "evidence": "The selected Trusted Applications are added as Viewers"},
+      {"subject": "Custom sharing", "predicate": "relatedTo", "object": "Sharing group",
+        "evidence": "To add an entity directly to a specific sharing group"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#6",
+    "sha": "8c09154a74be",
+    "entities": [
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"},
+      {"label": "Custom sharing", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Custom sharing", "predicate": "relatedTo", "object": "Sharing group",
+        "evidence": "To move an entity between sharing groups"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/sharing/userguide.md#7",
+    "sha": "844aa2453062",
+    "entities": [
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"},
+      {"label": "Custom sharing", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Custom sharing", "predicate": "relatedTo", "object": "Sharing group",
+        "evidence": "To remove an entity from a sharing group"}
+    ]
+  }
+]

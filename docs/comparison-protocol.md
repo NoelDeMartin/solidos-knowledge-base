@@ -14,6 +14,7 @@ The comparison is only meaningful if the three systems differ in **one thing: ho
 |---|---|---|
 | **Wiki** | The wiki, read as `AGENTS.md` section 7.2 says (index first, then pages, following citations to `raw/` for exact details) | Read-only file access to `wiki/` and `raw/` |
 | **Plain RAG** | The top retrieved passages from `raw/` only, in one retrieval round | None beyond retrieval |
+| **Graph RAG** | The top retrieved passages from `raw/` plus the graph facts that connect them, in one retrieval round (see [graph-rag.md](graph-rag.md); `AGENTS.md` section 7.5) | None beyond retrieval |
 | **LLM alone** | Nothing but the question | None, no retrieval, no files |
 
 Optional fourth system, if the plain RAG result looks weak: **RAG with query decomposition** (split the question, retrieve per part). Earlier research suggests this recovers much of the wiki's advantage at lower cost, so including it avoids a straw-man baseline. `DECIDE`

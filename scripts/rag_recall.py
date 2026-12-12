@@ -47,22 +47,40 @@ CASES = [
     ("Why do some files open automatically and some not?", r"well-known type", None),
 ]
 
+# Practice set for one-off calibration. Not part of the pilot set; never score the pilot against settings tuned here.
+PRACTICE_CASES = [
+    ("What does the Your stuff view display?", r"Private things", "user-guide-legacy/README"),
+    ("Why would `solid-ui-error-state` appear?", r"lazy-loaded editor fails to start", None),
+    ("How do we usually build our repos?", r"npm run build", None),
+    ("When will SolidOS get dynamic panes?", r"dynamic loading panes \*\*next year before the Solid Symposium", None),
+    ("Does SolidOS have as a focus new features?", r"not adding (new )?features", None),
+]
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Recall check for the plain-RAG index")
+    parser.add_argument("--practice", action="store_true", help="use the practice questions instead of the pilot set")
     parser.add_argument("--json", help="write full per-question results to this file")
+    parser.add_argument("--graph", action="store_true", help="also test Graph RAG retrieval (needs graph_build.py output)")
     args = parser.parse_args()
 
+    cases = PRACTICE_CASES if args.practice else CASES
     chunks = {c.id: c for path in rc.raw_files() for c in rc.chunk_file(path)}
-    questions = [q for q, _, _ in CASES]
+    questions = [q for q, _, _ in cases]
     depth = max(KS)
     ranked = {
         mode: [[h["id"] for h in hits] for hits in rc.search(questions, depth, mode)[0]]
         for mode in ("dense", "hybrid")
     }
+    if args.graph:
+        import graph_query
+
+        results, _ = graph_query.graph_search(questions, depth)
+        ranked["graph"] = [[h["id"] for h in r["hits"]] for r in results]
+    modes = list(ranked)
 
     rows = []
-    for i, (question, pattern, path_part) in enumerate(CASES):
+    for i, (question, pattern, path_part) in enumerate(cases):
         gold = []
         if pattern:
             gold = [
@@ -80,17 +98,17 @@ def main() -> int:
     def cell(rank):
         return f"{rank:>5}" if rank else f"{'>' + str(depth):>5}"
 
-    print(f"{'Q':>2} {'gold':>4} {'dense':>6} {'hybrid':>6}  note")
+    print(f"{'Q':>2} {'gold':>4} " + " ".join(f"{m:>6}" for m in modes) + "  note")
     for r in rows:
         if not r["gold"]:
-            print(f"{r['n']:>2} {'-':>4} {'-':>6} {'-':>6}  no evidence in raw/ (corpus gap)")
+            print(f"{r['n']:>2} {'-':>4} " + " ".join(f"{'-':>6}" for _ in modes) + "  no evidence in raw/ (corpus gap)")
         else:
-            print(f"{r['n']:>2} {len(r['gold']):>4} {cell(r['dense']):>6} {cell(r['hybrid']):>6}")
+            print(f"{r['n']:>2} {len(r['gold']):>4} " + " ".join(f"{cell(r[m]):>6}" for m in modes))
     scored = [r for r in rows if r["gold"]]
     print(f"\nQuestions with evidence in raw/: {len(scored)} of {len(rows)}")
     for k in KS:
-        counts = {m: sum(1 for r in scored if r[m] and r[m] <= k) for m in ("dense", "hybrid")}
-        print(f"  recall@{k:<2}  dense {counts['dense']}/{len(scored)}   hybrid {counts['hybrid']}/{len(scored)}")
+        counts = {m: sum(1 for r in scored if r[m] and r[m] <= k) for m in modes}
+        print(f"  recall@{k:<2}  " + "   ".join(f"{m} {counts[m]}/{len(scored)}" for m in modes))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump(rows, fh, indent=2)

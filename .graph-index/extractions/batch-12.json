@@ -1,0 +1,64 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/appendix/userroles.md#0",
+    "sha": "94202d1c6056",
+    "entities": [
+      {"label": "Pane", "taxonomy": "Pane", "kind": "concept"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Pane selection", "taxonomy": "PaneSelection", "kind": "feature"},
+      {"label": "Role", "taxonomy": null, "kind": "concept"},
+      {"label": "Developer", "taxonomy": null, "kind": "role"},
+      {"label": "Power User", "taxonomy": null, "kind": "role"},
+      {"label": "Data view", "taxonomy": null, "kind": "pane"},
+      {"label": "Note Pad", "taxonomy": null, "kind": "pane"},
+      {"label": "Meeting", "taxonomy": null, "kind": "pane"},
+      {"label": "Form", "taxonomy": null, "kind": "pane"},
+      {"label": "Form Language model", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Pane selection", "predicate": "requires", "object": "Role",
+        "evidence": "the Databrowser views that are displayed for a particular resource are based on the user's selected role(s)"},
+      {"subject": "Developer", "predicate": "renders", "object": "Data view",
+        "evidence": "View Data, N3, and RDF views of the data"},
+      {"subject": "Power User", "predicate": "renders", "object": "Note Pad",
+        "evidence": "View additional Databrowser views such as"},
+      {"subject": "Power User", "predicate": "renders", "object": "Meeting",
+        "evidence": "View additional Databrowser views such as"},
+      {"subject": "Form", "predicate": "renders", "object": "Form Language model",
+        "evidence": "Render a Form based on a Form Language model"},
+      {"subject": "Pane", "predicate": "partOf", "object": "SolidOS",
+        "evidence": "There are many views (also known as panes) available through the Databrowser"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/appendix/userroles.md#1",
+    "sha": "3260628b2c8a",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "Video pane", "taxonomy": "VideoPane", "kind": "pane"},
+      {"label": "Slideshow", "taxonomy": null, "kind": "pane"},
+      {"label": "Under the Hood", "taxonomy": null, "kind": "pane"},
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Sharing permissions", "taxonomy": null, "kind": "concept"},
+      {"label": "Image", "taxonomy": null, "kind": "content-type"},
+      {"label": "Video", "taxonomy": null, "kind": "content-type"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "renders", "object": "Resource",
+        "evidence": "Display the source of a resource"},
+      {"subject": "Sharing pane", "predicate": "renders", "object": "Sharing permissions",
+        "evidence": "Display/update the sharing permissions for the resource"},
+      {"subject": "Slideshow", "predicate": "renders", "object": "Image",
+        "evidence": "Display a slideshow of the images contained within the container"},
+      {"subject": "Video pane", "predicate": "renders", "object": "Video",
+        "evidence": "Display videos"},
+      {"subject": "Under the Hood", "predicate": "relatedTo", "object": "Resource",
+        "evidence": "Additionally, allows you to delete a resource"},
+      {"subject": "Trusted application", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "Applications that are trusted to access your Pod"}
+    ]
+  }
+]

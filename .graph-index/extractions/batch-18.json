@@ -1,0 +1,87 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/meeting/userguide.md#0",
+    "sha": "f05c9c75e0da",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/meeting/userguide.md#1",
+    "sha": "734032ace0b5",
+    "entities": [
+      {"label": "Meeting view", "taxonomy": null, "kind": "pane"},
+      {"label": "Meetulater", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": [
+      {"subject": "Meeting view", "predicate": "replaces", "object": "Meetulater",
+        "evidence": "The Meeting view, also known as Meetulater"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/meeting/userguide.md#2",
+    "sha": "9ff7ed78c5ef",
+    "entities": [
+      {"label": "Meeting view", "taxonomy": null, "kind": "pane"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Dashboard", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Meeting view", "predicate": "relatedTo", "object": "Dashboard",
+        "evidence": "a link to the meeting is shown on under Public Things on your Dashboard"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/meeting/userguide.md#3",
+    "sha": "89cd4bf3cd6c",
+    "entities": [
+      {"label": "Meeting view", "taxonomy": null, "kind": "pane"},
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Meeting view", "predicate": "uses", "object": "Address Book view",
+        "evidence": "The list of existing meeting attendees is displayed in an"},
+      {"subject": "Meeting view", "predicate": "uses", "object": "WebID",
+        "evidence": "Drag-and-drop the WebID onto the meeting tab bar."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/meeting/userguide.md#4",
+    "sha": "e209fd58ff16",
+    "entities": [
+      {"label": "Meeting view", "taxonomy": null, "kind": "pane"},
+      {"label": "Note Pad", "taxonomy": null, "kind": "pane"},
+      {"label": "Chat view", "taxonomy": null, "kind": "pane"},
+      {"label": "Issue Tracker", "taxonomy": null, "kind": "pane"},
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "Video Call tool", "taxonomy": null, "kind": "feature"},
+      {"label": "Agenda tool", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Note Pad", "predicate": "partOf", "object": "Meeting view",
+        "evidence": "Shared Notes. A shared multi-user Note Pad."},
+      {"subject": "Chat view", "predicate": "partOf", "object": "Meeting view",
+        "evidence": "A short chat session."},
+      {"subject": "Issue Tracker", "predicate": "partOf", "object": "Meeting view",
+        "evidence": "to track issues and action itens."},
+      {"subject": "Sharing pane", "predicate": "partOf", "object": "Meeting view",
+        "evidence": "Display/update the sharing permissions for the meeting."},
+      {"subject": "Video Call tool", "predicate": "partOf", "object": "Meeting view",
+        "evidence": "Conduct a video call for the meeting."},
+      {"subject": "Agenda tool", "predicate": "partOf", "object": "Meeting view",
+        "evidence": "Setup a meeting agenda. Note: This functionality is currently disabled."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/meeting/userguide.md#5",
+    "sha": "dc245c5769c7",
+    "entities": [
+      {"label": "Meeting view", "taxonomy": null, "kind": "pane"},
+      {"label": "iFrame", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Meeting view", "predicate": "uses", "object": "iFrame",
+        "evidence": "Where possible, the material is displayed in an"}
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/source/userguide.md#0",
+    "sha": "7a3cf4321621",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/source/userguide.md#1",
+    "sha": "116ec392f457",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Turtle", "taxonomy": null, "kind": "content-type"},
+      {"label": "HTML", "taxonomy": null, "kind": "content-type"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "renders", "object": "Resource",
+        "evidence": "The source of data resources (e.g., Turtle, HTML, etc.) can be viewed and edited via the Source view"},
+      {"subject": "Source pane", "predicate": "renders", "object": "Turtle",
+        "evidence": "The source of data resources (e.g., Turtle, HTML, etc.) can be viewed and edited via the Source view"},
+      {"subject": "Source pane", "predicate": "renders", "object": "HTML",
+        "evidence": "The source of data resources (e.g., Turtle, HTML, etc.) can be viewed and edited via the Source view"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/source/userguide.md#2",
+    "sha": "6ec6c4918d49",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "renders", "object": "Resource",
+        "evidence": "To display the Source view for a folder or data resource"},
+      {"subject": "Source pane", "predicate": "renders", "object": "Container",
+        "evidence": "To display the Source view for a folder or data resource"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/source/userguide.md#3",
+    "sha": "9a742fbfaaa8",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Edit source", "taxonomy": null, "kind": "action"}
+    ],
+    "relations": [
+      {"subject": "Edit source", "predicate": "partOf", "object": "Source pane",
+        "evidence": "To edit the displayed source: 1. Click"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/source/userguide.md#4",
+    "sha": "fe10d9f449ec",
+    "entities": [
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Save source", "taxonomy": null, "kind": "action"},
+      {"label": "Write access", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Save source", "predicate": "partOf", "object": "Source pane",
+        "evidence": "To save edits to the source: 1. Click"},
+      {"subject": "Save source", "predicate": "requires", "object": "Write access",
+        "evidence": "You need write access to the data resource to save edits"},
+      {"subject": "Write access", "predicate": "relatedTo", "object": "Resource",
+        "evidence": "You need write access to the data resource to save edits"}
+    ]
+  }
+]

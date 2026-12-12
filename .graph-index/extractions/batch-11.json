@@ -1,0 +1,94 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#16",
+    "sha": "b8127e2f4f4a",
+    "entities": [
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"},
+      {"label": "Application URL", "taxonomy": null, "kind": "concept"},
+      {"label": "Access Modes", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Trusted application", "predicate": "relatedTo", "object": "Application URL",
+        "evidence": "Enter the URL of the new application under Application URL"},
+      {"subject": "Trusted application", "predicate": "relatedTo", "object": "Access Modes",
+        "evidence": "Select the permissions, or Access Modes, you want to give to the new application"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#17",
+    "sha": "2fd1b6272dfe",
+    "entities": [
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"},
+      {"label": "Access Modes", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Trusted application", "predicate": "relatedTo", "object": "Access Modes",
+        "evidence": "To update the permissions for an existing trusted application"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#18",
+    "sha": "bb47dee157ec",
+    "entities": [
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#19",
+    "sha": "84585c4cfe06",
+    "entities": [
+      {"label": "Delete your Solid account", "taxonomy": null, "kind": "action"},
+      {"label": "Solid server", "taxonomy": null, "kind": "technology"},
+      {"label": "Node Solid Server", "taxonomy": null, "kind": "technology"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Delete your Solid account", "predicate": "uses", "object": "Solid server",
+        "evidence": "You are redirected to the Delete Account page for the Solid server"},
+      {"subject": "Node Solid Server", "predicate": "partOf", "object": "Solid server",
+        "evidence": "The actual workflow for deleting your account depends upon the Solid server you are using"},
+      {"subject": "Delete your Solid account", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "When your account is deleted, all of the data is deleted and cannot be restored"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#20",
+    "sha": "ea3ff9ed8118",
+    "entities": [
+      {"label": "Edit your profile", "taxonomy": null, "kind": "action"},
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Edit your profile", "predicate": "uses", "object": "Profile view",
+        "evidence": "In the Profile page, enter/select"},
+      {"subject": "Edit your profile", "predicate": "relatedTo", "object": "WebID",
+        "evidence": "Public contacts by dragging-and-dropping WebIDs of those contacts onto the target icon"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#21",
+    "sha": "76dbb356acbe",
+    "entities": [
+      {"label": "Storage menu item", "taxonomy": "StorageMenuItem", "kind": "feature"},
+      {"label": "Storage", "taxonomy": "Storage", "kind": "concept"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"},
+      {"label": "space:storage", "taxonomy": null, "kind": "concept"},
+      {"label": "WebID Profile Document", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Storage menu item", "predicate": "renders", "object": "Storage",
+        "evidence": "brings you to an overview of all the resources within your Pod"},
+      {"subject": "Storage", "predicate": "relatedTo", "object": "WebID",
+        "evidence": "This will always display the storage of your WebID, so it is your personal storage"},
+      {"subject": "Storage", "predicate": "uses", "object": "space:storage",
+        "evidence": "Your storage is connected to your profile with a triple like"},
+      {"subject": "space:storage", "predicate": "registeredIn", "object": "WebID Profile Document",
+        "evidence": "add more triples with the same predicate"},
+      {"subject": "Pod", "predicate": "requires", "object": "WebID",
+        "evidence": "You will be prompted to authorize the new person's Pod to access your Pod"}
+    ]
+  }
+]

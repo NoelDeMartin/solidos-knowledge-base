@@ -1,0 +1,100 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#8",
+    "sha": "76b50d21d1b2",
+    "entities": [
+      {"label": "Contact", "taxonomy": null, "kind": "concept"},
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Contact", "predicate": "partOf", "object": "Contact group",
+        "evidence": "A single contact may be a member of multiple groups."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#9",
+    "sha": "6f787a253d0b",
+    "entities": [
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#10",
+    "sha": "d41aabbed03a",
+    "entities": [
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#11",
+    "sha": "01238e4b4b0f",
+    "entities": [
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"},
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"},
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Contact group", "predicate": "uses", "object": "Sharing pane",
+        "evidence": "The Sharing settings for the group are displayed"},
+      {"subject": "Sharing group", "predicate": "partOf", "object": "Contact group",
+        "evidence": "the sharing groups (Owners, Editors, Posters, Submitters, Viewers) for the group to be displayed"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#12",
+    "sha": "f1492252af3b",
+    "entities": [
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"},
+      {"label": "Trusted Applications", "taxonomy": null, "kind": "concept"},
+      {"label": "Viewer", "taxonomy": null, "kind": "role"},
+      {"label": "Authenticated Agent", "taxonomy": null, "kind": "role"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Trusted Applications", "predicate": "requires", "object": "Viewer",
+        "evidence": "The selected Trusted Applications are added as Viewers."},
+      {"subject": "Authenticated Agent", "predicate": "relatedTo", "object": "Viewer",
+        "evidence": "Everyone or Authenticated Agent is immediately added as a Viewer."},
+      {"subject": "Viewer", "predicate": "partOf", "object": "Sharing group",
+        "evidence": "To add a entity to a specific sharing group, drag-and-drop the URI for the entity onto the sharing group."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#13",
+    "sha": "21ceb56004dd",
+    "entities": [
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#14",
+    "sha": "905076890933",
+    "entities": [
+      {"label": "Sharing group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#15",
+    "sha": "f2d6076b3275",
+    "entities": [
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"},
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "Dashboard", "taxonomy": null, "kind": "feature"},
+      {"label": "Public things panel", "taxonomy": null, "kind": "feature"},
+      {"label": "Private things panel", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Address Book view", "predicate": "uses", "object": "Sharing pane",
+        "evidence": "Sharing for the Address Book. Allows the"},
+      {"subject": "Public things panel", "predicate": "partOf", "object": "Dashboard",
+        "evidence": "displayed in the Public things panel under Your stuff on your Dashboard"},
+      {"subject": "Private things panel", "predicate": "partOf", "object": "Dashboard",
+        "evidence": "displayed in the Private things panel under Your stuff on your Dashboard"}
+    ]
+  }
+]

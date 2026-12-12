@@ -1,0 +1,56 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/friends/userguide.md#0",
+    "sha": "c8e1561717f3",
+    "entities": [
+      {"label": "Friends view", "taxonomy": null, "kind": "pane"},
+      {"label": "foaf:knows", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Friends view", "predicate": "uses", "object": "foaf:knows",
+        "evidence": "add someone as a friend to your profile, using the `foaf:knows` predicate"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/friends/userguide.md#1",
+    "sha": "24aa4525307d",
+    "entities": [
+      {"label": "Friends view", "taxonomy": null, "kind": "pane"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": [
+      {"subject": "Friends view", "predicate": "partOf", "object": "Profile view",
+        "evidence": "select Show your profile in the top-right dropdown menu. Your profile is displayed."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/friends/userguide.md#2",
+    "sha": "7e28738ed33e",
+    "entities": [
+      {"label": "Friends view", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/friends/userguide.md#3",
+    "sha": "d8e822aa78ab",
+    "entities": [
+      {"label": "Friends view", "taxonomy": null, "kind": "pane"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Friends view", "predicate": "requires", "object": "WebID",
+        "evidence": "Make sure to use the whole WebID of the friend you are adding, including the `#me` or other fragment identifier."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/friends/userguide.md#4",
+    "sha": "0e872aca0861",
+    "entities": [
+      {"label": "Friends view", "taxonomy": null, "kind": "pane"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  }
+]

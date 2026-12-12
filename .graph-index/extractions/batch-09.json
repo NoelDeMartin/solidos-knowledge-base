@@ -1,0 +1,148 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#0",
+    "sha": "aa71af379d83",
+    "entities": [
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"},
+      {"label": "Storage menu item", "taxonomy": "StorageMenuItem", "kind": "feature"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#1",
+    "sha": "4d05ba02d509",
+    "entities": [
+      {"label": "Solid", "taxonomy": null, "kind": "technology"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "SolidOS", "predicate": "relatedTo", "object": "Solid",
+        "evidence": "SolidOS is your de-facto default interface to Solid"},
+      {"subject": "SolidOS", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "create, share and collaborate on data stored within Solid Pods"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#2",
+    "sha": "bd59fe4718be",
+    "entities": [
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"},
+      {"label": "Folder view", "taxonomy": null, "kind": "pane"},
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"},
+      {"label": "Preferences file", "taxonomy": null, "kind": "other"},
+      {"label": "Developer", "taxonomy": null, "kind": "role"},
+      {"label": "Power User", "taxonomy": null, "kind": "role"}
+    ],
+    "relations": [
+      {"subject": "SolidOS", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "To access the data stored in a Solid Pod via the SolidOS"},
+      {"subject": "Pod", "predicate": "requires", "object": "Trusted application",
+        "evidence": "make sure to add the origin of that pod as a trusted app on your own profile"},
+      {"subject": "Developer", "predicate": "requires", "object": "Preferences file",
+        "evidence": "if you want to make use of Developer or PowerUser features, you need to set your preferences file"},
+      {"subject": "Power User", "predicate": "requires", "object": "Preferences file",
+        "evidence": "if you want to make use of Developer or PowerUser features, you need to set your preferences file"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#3",
+    "sha": "874dc88ccd7d",
+    "entities": [
+      {"label": "Log in", "taxonomy": null, "kind": "action"},
+      {"label": "Identity provider", "taxonomy": null, "kind": "concept"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"},
+      {"label": "Login dialog", "taxonomy": null, "kind": "feature"},
+      {"label": "Solid server", "taxonomy": null, "kind": "technology"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Pod", "predicate": "requires", "object": "Log in",
+        "evidence": "To access your data, and data to which you have permission to access, you must log in"},
+      {"subject": "Log in", "predicate": "uses", "object": "WebID",
+        "evidence": "enter you WebID into the textbox and click Go"},
+      {"subject": "Log in", "predicate": "uses", "object": "Identity provider",
+        "evidence": "pick your identity provider from the list"},
+      {"subject": "Login dialog", "predicate": "relatedTo", "object": "Solid server",
+        "evidence": "The actual form of the Login dialog will vary with the version of Solid server in use"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#4",
+    "sha": "242da6cf28cf",
+    "entities": [
+      {"label": "Log out", "taxonomy": null, "kind": "action"},
+      {"label": "Profile dropdown menu", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Log out", "predicate": "partOf", "object": "Profile dropdown menu",
+        "evidence": "Open the dropdown menu in the top-right corner of the SolidOS by clicking your Profile image"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#5",
+    "sha": "70c04846e620",
+    "entities": [
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "SolidOS", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "You can use SolidOS to browse and maintain the data within the Pod"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#6",
+    "sha": "2a80ded4e436",
+    "entities": [
+      {"label": "Home view", "taxonomy": null, "kind": "pane"},
+      {"label": "Folder view", "taxonomy": null, "kind": "pane"},
+      {"label": "File tree", "taxonomy": "FileTree", "kind": "feature"},
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Folder view", "predicate": "renders", "object": "Container",
+        "evidence": "The folder and data resources in the root folder are displayed as a tree"},
+      {"subject": "Folder view", "predicate": "renders", "object": "Resource",
+        "evidence": "The folder and data resources in the root folder are displayed as a tree"},
+      {"subject": "Folder view", "predicate": "uses", "object": "File tree",
+        "evidence": "The folder and data resources in the root folder are displayed as a tree"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#7",
+    "sha": "c63d852748f1",
+    "entities": [
+      {"label": "Role", "taxonomy": null, "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "Slideshow", "taxonomy": null, "kind": "pane"},
+      {"label": "Image", "taxonomy": null, "kind": "content-type"},
+      {"label": "Text file", "taxonomy": null, "kind": "content-type"},
+      {"label": "Sharing permissions", "taxonomy": null, "kind": "concept"},
+      {"label": "Under the Hood", "taxonomy": null, "kind": "pane"},
+      {"label": "Data as N3", "taxonomy": null, "kind": "pane"},
+      {"label": "RDF/XML", "taxonomy": null, "kind": "pane"},
+      {"label": "Dokieli", "taxonomy": null, "kind": "pane"},
+      {"label": "Issue Tracker", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "renders", "object": "Text file",
+        "evidence": "Display the source of a text file"},
+      {"subject": "Sharing pane", "predicate": "renders", "object": "Sharing permissions",
+        "evidence": "Display/update the sharing permissions for the resource"},
+      {"subject": "Slideshow", "predicate": "renders", "object": "Image",
+        "evidence": "Display a slideshow of the images contained within the container"},
+      {"subject": "Data as N3", "predicate": "renders", "object": "Resource",
+        "evidence": "Display the resource in Notation3 (N3) language"},
+      {"subject": "RDF/XML", "predicate": "renders", "object": "Resource",
+        "evidence": "Display the resource as RDF/XML"},
+      {"subject": "Role", "predicate": "relatedTo", "object": "Resource",
+        "evidence": "Depending upon the type of resource selected and your preferred"}
+    ]
+  }
+]

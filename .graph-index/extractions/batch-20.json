@@ -1,0 +1,80 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/profile/userguide.md#0",
+    "sha": "3ad7cb280fe2",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/profile/userguide.md#1",
+    "sha": "c67f7e4f3124",
+    "entities": [
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"},
+      {"label": "Contact view", "taxonomy": null, "kind": "pane"},
+      {"label": "Person view", "taxonomy": null, "kind": "pane"},
+      {"label": "Source view", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Under the Hood view", "taxonomy": null, "kind": "pane"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"},
+      {"label": "Friends", "taxonomy": null, "kind": "feature"},
+      {"label": "Edit permission", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Profile view", "predicate": "renders", "object": "WebID",
+        "evidence": "The Profile view displays the public Profile for the entered WebID"},
+      {"subject": "Profile view", "predicate": "renders", "object": "Friends",
+        "evidence": "lists their public friends"},
+      {"subject": "Contact view", "predicate": "partOf", "object": "Profile view",
+        "evidence": "Display the Contact view of the Profile"},
+      {"subject": "Person view", "predicate": "partOf", "object": "Profile view",
+        "evidence": "Display the Person view of the Profile"},
+      {"subject": "Source view", "predicate": "partOf", "object": "Profile view",
+        "evidence": "Display the source of the Profile"},
+      {"subject": "Under the Hood view", "predicate": "partOf", "object": "Profile view",
+        "evidence": "Access 'under the hood' functionality regarding the resource"},
+      {"subject": "Profile view", "predicate": "requires", "object": "Edit permission",
+        "evidence": "If you have edit permission to the Profile, you can edit the Profile in both the Contact and Person views"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/profile/userguide.md#2",
+    "sha": "70699161d21c",
+    "entities": [
+      {"label": "Friends view", "taxonomy": null, "kind": "pane"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"},
+      {"label": "Friends", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Friends view", "predicate": "renders", "object": "Friends",
+        "evidence": "Any public friends of the WebID of displayed on the Friends view"},
+      {"subject": "Friends", "predicate": "relatedTo", "object": "WebID",
+        "evidence": "Any public friends of the WebID"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/profile/userguide.md#3",
+    "sha": "d8552480ce17",
+    "entities": [
+      {"label": "Friends", "taxonomy": null, "kind": "feature"},
+      {"label": "Edit permission", "taxonomy": null, "kind": "concept"},
+      {"label": "WebID", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Friends", "predicate": "requires", "object": "Edit permission",
+        "evidence": "If you have edit permission to the Profile, you can add more public Friends"},
+      {"subject": "Friends", "predicate": "relatedTo", "object": "WebID",
+        "evidence": "add more public Friends by dragging a WebID onto the Basic Information"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/profile/userguide.md#4",
+    "sha": "5e80805951bf",
+    "entities": [
+      {"label": "Friends", "taxonomy": null, "kind": "feature"},
+      {"label": "Edit permission", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Friends", "predicate": "requires", "object": "Edit permission",
+        "evidence": "If you have edit permission to the Profile, you can remove public Friends"}
+    ]
+  }
+]

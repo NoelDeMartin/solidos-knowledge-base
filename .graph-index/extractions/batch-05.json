@@ -1,0 +1,133 @@
+[
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#16",
+    "sha": "34b6053204a8",
+    "entities": [
+      {"label": "Word (.docx)", "taxonomy": null, "kind": "content-type"},
+      {"label": "Docx viewer", "taxonomy": null, "kind": "package"},
+      {"label": "Human-readable pane", "taxonomy": "HumanReadablePane", "kind": "pane"},
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Office pane", "taxonomy": null, "kind": "pane"},
+      {"label": "Excel", "taxonomy": null, "kind": "content-type"}
+    ],
+    "relations": [
+      {"subject": "Word (.docx)", "predicate": "uses", "object": "Docx viewer", "evidence": "a package called docx viewer"},
+      {"subject": "Source pane", "predicate": "doesNotRender", "object": "Word (.docx)", "evidence": "cannot be edited with source"},
+      {"subject": "Office pane", "predicate": "renders", "object": "Word (.docx)", "evidence": "move docx out of the human pane into it"},
+      {"subject": "Office pane", "predicate": "relatedTo", "object": "Excel", "evidence": "if a separate office pane is added, users will expect Excel"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#17",
+    "sha": "6c3c4bb38d8a",
+    "entities": [
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"},
+      {"label": "Pane", "taxonomy": "Pane", "kind": "pane"},
+      {"label": "Pane interface", "taxonomy": null, "kind": "concept"},
+      {"label": "Panes CLI switch", "taxonomy": null, "kind": "feature"},
+      {"label": "Query string registration", "taxonomy": null, "kind": "feature"},
+      {"label": "Tool index", "taxonomy": null, "kind": "feature"},
+      {"label": "Type index", "taxonomy": null, "kind": "concept"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Commons theme", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Pane", "predicate": "uses", "object": "Pane interface", "evidence": "defining what a pane's interface is: name, icon, label, and render function"},
+      {"subject": "Dynamic panes", "predicate": "uses", "object": "Pane interface", "evidence": "Dynamic panes become just implementing that interface and registering it"},
+      {"subject": "Panes CLI switch", "predicate": "partOf", "object": "Dynamic panes", "evidence": "Three registration methods are working"},
+      {"subject": "Query string registration", "predicate": "partOf", "object": "Dynamic panes", "evidence": "Three registration methods are working"},
+      {"subject": "Tool index", "predicate": "partOf", "object": "Dynamic panes", "evidence": "Three registration methods are working"},
+      {"subject": "Tool index", "predicate": "relatedTo", "object": "Type index", "evidence": "similar to a type index, allowing users to associate panes/apps with their account"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#18",
+    "sha": "b7ecd8127c37",
+    "entities": [
+      {"label": "Pane", "taxonomy": "Pane", "kind": "pane"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Pane", "predicate": "partOf", "object": "SolidOS", "evidence": "the current pane list is finite and strictly controlled in the SolidOS codebase"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#19",
+    "sha": "b9988ea06035",
+    "entities": [
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"},
+      {"label": "Panes CLI switch", "taxonomy": null, "kind": "feature"},
+      {"label": "Query string registration", "taxonomy": null, "kind": "feature"},
+      {"label": "Tool index", "taxonomy": null, "kind": "feature"},
+      {"label": "PodOS", "taxonomy": null, "kind": "technology"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Panes CLI switch", "predicate": "partOf", "object": "Dynamic panes", "evidence": "Add panes when starting the server via a panes CLI switch"},
+      {"subject": "Query string registration", "predicate": "partOf", "object": "Dynamic panes", "evidence": "User specifies a pane URL"},
+      {"subject": "Tool index", "predicate": "partOf", "object": "Dynamic panes", "evidence": "A screen lets you add a pane or app to look at a type"},
+      {"subject": "PodOS", "predicate": "relatedTo", "object": "SolidOS", "evidence": "PodOS is more app-oriented, SolidOS more pane-oriented"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#20",
+    "sha": "3732472f4bbc",
+    "entities": [
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"},
+      {"label": "Pane registry", "taxonomy": null, "kind": "concept"},
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"},
+      {"label": "JSS", "taxonomy": null, "kind": "technology"},
+      {"label": "PodOS", "taxonomy": null, "kind": "technology"},
+      {"label": "Type index", "taxonomy": null, "kind": "concept"},
+      {"label": "LiquidChat", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Dynamic panes", "predicate": "relatedTo", "object": "JSS", "evidence": "Implemented in JSS"},
+      {"subject": "Dynamic panes", "predicate": "relatedTo", "object": "Mashlib", "evidence": "patch for mashlib exists"},
+      {"subject": "Dynamic panes", "predicate": "plannedFor", "object": "PodOS", "evidence": "next is PodOS with a type index"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#21",
+    "sha": "ae95d5ac7f94",
+    "entities": [
+      {"label": "NLnet grant", "taxonomy": null, "kind": "other"},
+      {"label": "PodOS", "taxonomy": null, "kind": "technology"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "PodOS interoperability", "taxonomy": null, "kind": "feature"},
+      {"label": "Tool index", "taxonomy": null, "kind": "feature"},
+      {"label": "Solid Symposium", "taxonomy": null, "kind": "release"}
+    ],
+    "relations": [
+      {"subject": "PodOS interoperability", "predicate": "partOf", "object": "NLnet grant", "evidence": "interfacing with PodOS as a side goal of the NLNet grant"},
+      {"subject": "Tool index", "predicate": "relatedTo", "object": "PodOS", "evidence": "With the tool index, PodOS things should work on SolidOS and vice versa"},
+      {"subject": "PodOS interoperability", "predicate": "plannedFor", "object": "Solid Symposium", "evidence": "showcase something in that direction at the Solid Symposium next year (May)"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#22",
+    "sha": "9c7d1ad63087",
+    "entities": [
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"},
+      {"label": "Solid Symposium", "taxonomy": null, "kind": "release"},
+      {"label": "Pane registry", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Dynamic panes", "predicate": "plannedFor", "object": "Solid Symposium", "evidence": "look into dynamic loading panes next year before the Solid Symposium in May"},
+      {"subject": "Dynamic panes", "predicate": "uses", "object": "Pane registry", "evidence": "registering the interface with the pane registry"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#23",
+    "sha": "945b3d3af2e7",
+    "entities": [
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"},
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"},
+      {"label": "NLnet grant", "taxonomy": null, "kind": "other"}
+    ],
+    "relations": [
+      {"subject": "Dynamic panes", "predicate": "relatedTo", "object": "Mashlib", "evidence": "you can change just one pane on top of existing mashlib"}
+    ]
+  }
+]

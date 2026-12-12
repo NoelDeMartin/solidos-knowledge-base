@@ -1,0 +1,131 @@
+[
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#8",
+    "sha": "5b341bb0e53b",
+    "entities": [
+      {"label": "Sharing pane", "taxonomy": "SharingPane", "kind": "pane"},
+      {"label": "Access control", "taxonomy": "AccessControl", "kind": "concept"},
+      {"label": "PeopleSearch web component", "taxonomy": null, "kind": "feature"},
+      {"label": "Three-dot menu", "taxonomy": "FileActionsMenu", "kind": "feature"},
+      {"label": "Delete action", "taxonomy": null, "kind": "action"},
+      {"label": "Public/private indexes", "taxonomy": null, "kind": "feature"},
+      {"label": "Poster", "taxonomy": null, "kind": "role"},
+      {"label": "Commenter", "taxonomy": null, "kind": "role"},
+      {"label": "Submitter", "taxonomy": null, "kind": "role"},
+      {"label": "Appender", "taxonomy": null, "kind": "role"},
+      {"label": "Owner Lock", "taxonomy": null, "kind": "role"},
+      {"label": "Admin", "taxonomy": null, "kind": "role"}
+    ],
+    "relations": [
+      {"subject": "Sharing pane", "predicate": "relatedTo", "object": "Access control", "evidence": "different acp levels"},
+      {"subject": "Sharing pane", "predicate": "uses", "object": "PeopleSearch web component", "evidence": "PeopleSearch web component - configurable"},
+      {"subject": "Delete action", "predicate": "partOf", "object": "Three-dot menu", "evidence": "moving it out of internal and into the 3 dot menu"},
+      {"subject": "Public/private indexes", "predicate": "partOf", "object": "Three-dot menu", "evidence": "Setting public/private indexes in the 3 dot menu"},
+      {"subject": "Poster", "predicate": "replaces", "object": "Commenter", "evidence": "Poster change to commenter"},
+      {"subject": "Submitter", "predicate": "replaces", "object": "Appender", "evidence": "Submitter change to Appender"},
+      {"subject": "Owner Lock", "predicate": "replaces", "object": "Admin", "evidence": "Owner Lock = Admin"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#9",
+    "sha": "edffe10a3e55",
+    "entities": [
+      {"label": "Image pane", "taxonomy": "ImagePane", "kind": "pane"},
+      {"label": "Video pane", "taxonomy": "VideoPane", "kind": "pane"},
+      {"label": "Human-readable pane", "taxonomy": "HumanReadablePane", "kind": "pane"},
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"},
+      {"label": "Markdown", "taxonomy": null, "kind": "content-type"},
+      {"label": "PDF", "taxonomy": null, "kind": "content-type"},
+      {"label": "Word (.docx)", "taxonomy": null, "kind": "content-type"},
+      {"label": "Office pane", "taxonomy": null, "kind": "pane"},
+      {"label": "Solid Symposium", "taxonomy": null, "kind": "release"},
+      {"label": "Staging branch", "taxonomy": null, "kind": "decision"},
+      {"label": "Dependabot", "taxonomy": null, "kind": "technology"},
+      {"label": "File explorer", "taxonomy": "FileExplorer", "kind": "feature"},
+      {"label": "Release 3.2.0", "taxonomy": null, "kind": "release"}
+    ],
+    "relations": [
+      {"subject": "Image pane", "predicate": "plannedFor", "object": "Dynamic panes", "evidence": "the consolidation is postponed until dynamic panes are implemented"},
+      {"subject": "Video pane", "predicate": "plannedFor", "object": "Dynamic panes", "evidence": "the consolidation is postponed until dynamic panes are implemented"},
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "Markdown", "evidence": "Markdown and PDF improvements stay in the human-readable pane for now"},
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "PDF", "evidence": "Markdown and PDF improvements stay in the human-readable pane for now"},
+      {"subject": "Office pane", "predicate": "renders", "object": "Word (.docx)", "evidence": "Word (.docx) rendering should be moved to a dedicated office pane"},
+      {"subject": "Dynamic panes", "predicate": "plannedFor", "object": "Solid Symposium", "evidence": "dynamic loading panes next year before the Solid Symposium (May)"},
+      {"subject": "Staging branch", "predicate": "relatedTo", "object": "Dependabot", "evidence": "enables Dependabot"},
+      {"subject": "File explorer", "predicate": "plannedFor", "object": "Release 3.2.0", "evidence": "Next release (3.2.0) only when the file explorer is completely finished"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#10",
+    "sha": "b77f5c978c9f",
+    "entities": [
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"},
+      {"label": "RDF forms", "taxonomy": null, "kind": "feature"},
+      {"label": "solid-ui", "taxonomy": null, "kind": "package"},
+      {"label": "File explorer", "taxonomy": "FileExplorer", "kind": "feature"},
+      {"label": "Pad pane", "taxonomy": null, "kind": "pane"},
+      {"label": "WebSockets", "taxonomy": null, "kind": "technology"},
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "RDF forms", "predicate": "partOf", "object": "solid-ui", "evidence": "Work on RDF forms in solid-ui"},
+      {"subject": "Pad pane", "predicate": "plannedFor", "object": "WebSockets", "evidence": "Possibly freshen the pad pane and move it to WebSockets"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#11",
+    "sha": "7cc6bdaddd92",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#12",
+    "sha": "09a418420a20",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#13",
+    "sha": "79bd52818bc6",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#14",
+    "sha": "28e152d624ad",
+    "entities": [
+      {"label": "Human-readable pane", "taxonomy": "HumanReadablePane", "kind": "pane"},
+      {"label": "PDF", "taxonomy": null, "kind": "content-type"},
+      {"label": "JSON", "taxonomy": null, "kind": "content-type"},
+      {"label": "Word (.docx)", "taxonomy": null, "kind": "content-type"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#15",
+    "sha": "b58a5b284695",
+    "entities": [
+      {"label": "Human-readable pane", "taxonomy": "HumanReadablePane", "kind": "pane"},
+      {"label": "Video pane", "taxonomy": "VideoPane", "kind": "pane"},
+      {"label": "Image pane", "taxonomy": "ImagePane", "kind": "pane"},
+      {"label": "HTML", "taxonomy": null, "kind": "content-type"},
+      {"label": "Markdown", "taxonomy": null, "kind": "content-type"},
+      {"label": "JSON", "taxonomy": null, "kind": "content-type"},
+      {"label": "Plain text", "taxonomy": null, "kind": "content-type"},
+      {"label": "Video", "taxonomy": null, "kind": "content-type"},
+      {"label": "Image", "taxonomy": null, "kind": "content-type"},
+      {"label": "PDF", "taxonomy": null, "kind": "content-type"},
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": [
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "HTML", "evidence": "includes: Zocally (transcription ambiguity), HTML, Markdown, JSON, plain text, and iframe"},
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "Markdown", "evidence": "includes: Zocally (transcription ambiguity), HTML, Markdown, JSON, plain text, and iframe"},
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "JSON", "evidence": "includes: Zocally (transcription ambiguity), HTML, Markdown, JSON, plain text, and iframe"},
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "Plain text", "evidence": "includes: Zocally (transcription ambiguity), HTML, Markdown, JSON, plain text, and iframe"},
+      {"subject": "Human-readable pane", "predicate": "doesNotRender", "object": "Video", "evidence": "video should remain a separate pane"},
+      {"subject": "Video pane", "predicate": "renders", "object": "Video", "evidence": "a separate video pane (registered above it) always rendered video first"},
+      {"subject": "Image pane", "predicate": "renders", "object": "Image", "evidence": "Image and video must be moved back into their own panes as before"},
+      {"subject": "Human-readable pane", "predicate": "renders", "object": "PDF", "evidence": "PDF redesign) can stay in the human-readable pane for now"}
+    ]
+  }
+]

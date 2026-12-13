@@ -1,0 +1,43 @@
+[
+  {
+    "n": 11,
+    "question": "Why would an error message appear if I try to save a HTML page?",
+    "answer": "Only the old interface (legacy user guide, Source view) documents this; not confirmed for the new interface. When you save edits in the Source view, the source is syntax checked according to the type of data resource. If it is valid it is saved; otherwise an error message describes the issue and it must be corrected before the resource can be saved. The guide also notes you need write access to the data resource to save edits. The current source-pane README (mixed scope) only says that for data files such as Turtle the syntax is checked before saving; it does not mention HTML. It also says that if the editor fails to start, an error state with a 'Try again' action is shown, and that such a startup failure does not change the file.",
+    "sources": [
+      "raw/user-guide-legacy/views/source/userguide.md",
+      "raw/docs/source-pane/README.md"
+    ]
+  },
+  {
+    "n": 12,
+    "question": "How can I view a Turtle file?",
+    "answer": "Scope: source-pane README (mixed interface). Select the source pane as the view of the file. The source pane can display and edit an existing source file, and for data files such as Turtle the syntax is checked before saving. The pen icon switches to editing mode, the check mark saves, and the cancel (X) button aborts editing. The new interface's other ways of viewing Turtle are not documented. Only the old interface documents the rest: in the legacy Databrowser, expand the resource and click the Source icon (Source view), or use the Developer views Data, Data as N3 or RDF/XML.",
+    "sources": [
+      "raw/docs/source-pane/README.md",
+      "raw/user-guide-legacy/views/source/userguide.md",
+      "raw/user-guide-legacy/README.md"
+    ]
+  },
+  {
+    "n": 13,
+    "question": "Can I see JSON in a color coded syntax in SolidOS next release?",
+    "answer": "Scope: new interface, team meeting of 2026-11-25. In that meeting a contributor reported having worked on JSON (colour-coded and refreshed) in the human-readable pane, with a PR out for review. The passages do not state that it is included in the next release, so a release commitment is not documented.",
+    "sources": [
+      "raw/meetings/2026_11_25.md"
+    ]
+  },
+  {
+    "n": 14,
+    "question": "What text content types can human readable pane render?",
+    "answer": "Scope: new interface, team meeting of 2026-11-25 (status current). The human-readable pane includes HTML, Markdown, JSON and plain text, plus an iframe that displays HTML (and another item transcribed ambiguously as 'Zocally'). Markdown improvements and a PDF redesign were also kept in the pane for now. Word (.docx) support was added, but it was questioned as not being a text content type and may be moved to a dedicated office pane. Image and video were decided to be moved back into their own panes.",
+    "sources": [
+      "raw/meetings/2026_11_25.md"
+    ]
+  },
+  {
+    "n": 15,
+    "question": "What text content types does human readable pane not render?",
+    "answer": "Not documented",
+    "sources": []
+  }
+]

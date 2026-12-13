@@ -68,6 +68,20 @@ Graph: 192 entities (172 proposed), 250 edges (219 from `raw/`), 255 extracted r
 - The two questions that hybrid and graph both miss are found at rank 26 by dense search. Graph expansion cannot recover them because it starts from the hybrid ranking.
 - Recall is only the first gate. Answer quality and cost have not been measured yet (protocol sections 7 to 9).
 
+## Answer run (hybrid, Graph RAG and wiki)
+
+Script: `scripts/answer_run.py`. Results go to `reports/answer-runs/` (untracked). The same 25 pilot questions are answered by three systems: hybrid RAG, Graph RAG and the wiki (branch `ingest3`).
+
+1. `prepare` retrieves once per question (k=5 for both; Graph RAG adds up to 12 graph facts), then writes the frozen inputs (`inputs/<system>-<n>.md`, five questions each) and `freeze.json` (git head, `raw/` commit, embedding model, graph build time, constants, prompts, a hash of the question list).
+2. Each input file is answered by a separate agent session that may read only that file. It never sees the expected answers or the other system. Confinement is by instruction, not enforced. Answers are saved as `answers/<system>-<n>.json` with the sources cited.
+3. `collect` checks that every question has an answer and that the question text is unchanged, then shuffles the three answers per question into `blind-answers.md` (labels A, B and C) and writes the label key to `key.json`, which is not opened until scoring is finished.
+3a. The wiki is answered the way `AGENTS.md` section 7.2 describes: `prepare-wiki` writes the task files (`inputs/wiki-<n>.md`, questions only) and records the wiki checkout in `freeze.json`. The checkout is a git worktree of `ingest3` next to this repository (`git worktree add ../knowledge-base-ingest3 ingest3`) with the answer-scope rule applied to its `AGENTS.md`, uncommitted. Each session reads `wiki/index.md`, the relevant pages and the raw files they cite, read-only, and may not open `reports/`. `raw/` and `config/` are identical on both branches, so all three systems see the same sources. The wiki answers list raw files as sources, so the blind sheet does not show wiki page paths.
+4. `scripts/answers_to_xlsx.py` adds the blind sheet "Blind answers" to the pilot workbook, with a category dropdown per answer. After scoring, the system columns are filled from the key.
+
+**Answer-scope rule.** Both prompts contain the rule from `AGENTS.md` section 9: give only the new-interface answer if there is one; if only old-interface material answers the question, say so explicitly and still answer; say "Not documented" only when neither interface has an answer. The first run (`reports/answer-runs-v1/`) was made before the rule existed and is kept as the "before" result. In the rerun with the rule, both systems answered "Not documented" less often (4 of 25 instead of 6) and labelled old-interface answers explicitly. Retrieval was identical in both runs, so the only change is the prompt.
+
+**Limits.** The answering model is the harness default and is not pinned. Tokens and time per answer are not recorded, so cost is not measured. Scoring is done by a human, blind, per `comparison-protocol.md` section 8.
+
 ## What it does not fix
 
 - Evidence that is not in `raw/` (the 5 corpus-gap questions).

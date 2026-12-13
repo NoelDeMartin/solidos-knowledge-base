@@ -1,0 +1,66 @@
+[
+  {
+    "n": 6,
+    "question": "Why can it happen that I do not see a specific view for a given type of resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy guide, the view options shown depend on the type of resource selected and on the user's selected role(s). By default all users get the standard social views; advanced views appear only if an optional advanced role is selected in Preferences (a browser refresh is needed for role changes to take effect). A resource of a well-known type opens automatically in its view, otherwise you click the appropriate icon. An exception may be made to the views shown for a resource if it makes sharing easier. For the new interface, the 2026-11 meeting only shows that pane choice also depends on registration order: a separate video pane registered above the human-readable pane always rendered video first. A complete rule for the new interface is not documented.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/appendix/userroles.md",
+      "raw/meetings/2026_11_25.md"
+    ],
+    "wiki_pages": [
+      "wiki/concepts/pane-selection.md",
+      "wiki/concepts/content-type.md"
+    ]
+  },
+  {
+    "n": 7,
+    "question": "Can SolidOS display docx files now?",
+    "answer": "Partly, and not settled. In the 2026-11 meeting (new interface), a contributor reported finishing Word (.docx) support in the human-readable pane (using a dynamically imported 'docx viewer' package), with a pull request out for review. The meeting then decided docx rendering should move to a dedicated office pane in a separate branch, kept open for several releases and not part of the grant work goal; the detailed discussion records this as a proposal needing more discussion. A maintainer also said docx is not a text content type. No source confirms that docx display is released.",
+    "sources": [
+      "raw/meetings/2026_11_25.md"
+    ],
+    "wiki_pages": [
+      "wiki/concepts/human-readable-pane.md",
+      "wiki/faq.md",
+      "wiki/known-issues.md"
+    ]
+  },
+  {
+    "n": 8,
+    "question": "Why is human readable pane not rendering videos?",
+    "answer": "By decision (2026-11 meeting, new interface), video is not meant to be rendered by the human-readable pane. That pane was meant for things the browser can handle by itself (via iframe, e.g. HTML) or text content types. The browser cannot handle video well and a pane is wanted that controls start/stop, so video stays in its own separate video pane. Earlier, the human-readable pane already listed video as an allowed type, but a separate video pane registered above it always rendered video first. A contributor moved video and image into the human-readable pane, but the meeting decided to move them back into their own panes; merging or splitting is postponed until dynamically loadable panes are worked on.",
+    "sources": [
+      "raw/meetings/2026_11_25.md"
+    ],
+    "wiki_pages": [
+      "wiki/concepts/video-pane.md",
+      "wiki/concepts/human-readable-pane.md",
+      "wiki/faq.md"
+    ]
+  },
+  {
+    "n": 9,
+    "question": "What does the source-pane do?",
+    "answer": "The source pane is a Solid-compatible source code editor for the solid-panes system. It can create (mint) a new source code file and display and edit an existing one. Once selected as a view of a file, the pen icon switches to editing mode, the check mark saves the file back, and the X cancels editing. Data files such as Turtle are syntax checked before saving. JavaScript files (.js, .mjs, .cjs) offer and prefer Source even if MIME metadata is missing or the server types them as LDP containers. It is a headless provider that loads SourceEditorCard only when Source is selected, mounted beneath solid-ui-file-explorer-provider, and shows a 'Try again' error state if the editor fails to start. (The legacy guide calls the equivalent the Source view.)",
+    "sources": [
+      "raw/docs/source-pane/README.md",
+      "raw/user-guide-legacy/views/source/userguide.md"
+    ],
+    "wiki_pages": [
+      "wiki/concepts/source-pane.md"
+    ]
+  },
+  {
+    "n": 10,
+    "question": "What bundler does SolidOS stack use?",
+    "answer": "Vite. The source-pane README lists its tech stack as JavaScript, Vite, Eslint and SolidOS, with a Vite dev server (vite.config.mts) and npm run build. The 2026-11 meeting also lists 'migrate all repos to vite' among next steps, so other repositories were not all on Vite at that time. Which bundler each other SolidOS package uses is not documented.",
+    "sources": [
+      "raw/docs/source-pane/README.md",
+      "raw/meetings/2026_11_25.md"
+    ],
+    "wiki_pages": [
+      "wiki/concepts/source-pane.md"
+    ]
+  }
+]

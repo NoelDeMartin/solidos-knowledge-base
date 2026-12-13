@@ -1,0 +1,41 @@
+[
+  {
+    "n": 1,
+    "question": "In the current release, from the Databrowser, how do I get to the files and folders in my pod?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface (legacy user guide). Click the Solid logo if necessary to display the Home view, then display the Folder view. The folders and data resources in the root folder are shown as a tree, which you navigate by expanding and collapsing folders and resources. You can also enter the URL of a folder or resource in the browser address bar to go directly to it. To open another pod, navigate to its root URL; you see the public data and can switch views with the icons below the header.",
+    "sources": [
+      "raw/user-guide-legacy/README.md"
+    ]
+  },
+  {
+    "n": 2,
+    "question": "Does the current mashlib version display all my storages?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 3,
+    "question": "How do I display more of my own storages in SolidOS?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 4,
+    "question": "How can I view a private resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface (legacy user guide). Resources you define as private are linked in the \"Private things\" panel (and public ones in \"Public things\") for easy access. Otherwise, navigate to the folder containing the resource, open it by clicking the expand icon next to it, and click the appropriate view icon (e.g. Source, Folder, Sharing). You can view any folder or data resource to which you have access. The Sharing view shows and updates who has permissions on the resource.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/views/sharing/userguide.md",
+      "raw/user-guide-legacy/views/source/userguide.md"
+    ]
+  },
+  {
+    "n": 5,
+    "question": "Why can I not access someone's resource in their storage?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface (legacy user guide). Likely causes: you can only view resources you have access to (readable with your WebID); the resource's sharing permissions (Owners, Editors, Posters, Submitters, Viewers, specific users, groups, authenticated agents, trusted apps, or everyone) may not grant you access, and resources inherit permissions from the parent folder unless specific sharing is set. When viewing another person's pod, you must add that pod's origin as a trusted app on your own profile, and you are prompted to authorize the other pod to access yours. For Developer or Power User features, your preferences file (often /settings/prefs.ttl) must be world-readable.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/views/sharing/userguide.md"
+    ]
+  }
+]

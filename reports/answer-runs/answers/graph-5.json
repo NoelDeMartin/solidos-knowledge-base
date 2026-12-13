@@ -1,0 +1,32 @@
+[
+  {
+    "n": 21,
+    "question": "How does SolidOS decide which pane to show for a selected item?",
+    "answer": "The full selection algorithm is not documented for the new interface. What is documented (new interface, meeting 2026-11-25): a pane is defined by an interface of name, icon, label and render function, and panes are registered (at compile time or runtime). Registration order matters: a separate video pane registered above the human-readable pane always rendered video first, even though the human-readable pane also listed video as an allowed type. For the source pane (mixed scope), JavaScript files (.js, .mjs, .cjs) offer and prefer Source even when the server omits MIME metadata or wrongly types the file as an LDP container.",
+    "sources": ["raw/meetings/2026_11_25.md", "raw/docs/source-pane/README.md"]
+  },
+  {
+    "n": 22,
+    "question": "Why is there a tree file structure shown on the left side of the file explorer?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 23,
+    "question": "Can I switch to a different pane for the same resource?",
+    "answer": "Yes, as far as the passages show (source-pane docs, mixed scope; not confirmed in detail for the new interface). The file explorer integration says the source pane loads its editor only when Source is selected, and that JavaScript files \"offer and prefer\" Source, which implies a resource can be shown in more than one pane and the user can select among them. Once Source is selected as the view of a file, the pen icon switches to editing mode, the check mark saves, and X cancels editing.",
+    "sources": ["raw/docs/source-pane/README.md"]
+  },
+  {
+    "n": 24,
+    "question": "Which mashlib release will contain the docx release?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 25,
+    "question": "Why do some files open automatically and some not?",
+    "answer": "Only the old interface is documented for the general rule; not confirmed for the new interface. In the legacy user guide, if the selected resource is of a well-known type, it opens automatically in that view; if not, the user clicks the appropriate icon to choose a view. For the source pane (mixed scope), JavaScript files (.js, .mjs, .cjs) offer and prefer Source even when the server omits MIME metadata or wrongly types the file as an LDP container.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/docs/source-pane/README.md"]
+  }
+]

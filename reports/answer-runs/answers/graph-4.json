@@ -1,0 +1,32 @@
+[
+  {
+    "n": 16,
+    "question": "What new content types can SolidOS display?",
+    "answer": "Scope: new interface (team meeting, 2026-11-25, current). The human-readable pane includes HTML, Markdown, JSON, plain text, an iframe (which displays HTML) and a transcription-ambiguous \"Zocally\" type. Markdown improvements and a PDF redesign were made there and can stay for now. Image and video were briefly moved into this pane, but the decision was to move them back into their own separate panes. The sources do not label any of these types as \"new\" relative to earlier releases, so no definitive list of new content types is documented.",
+    "sources": ["raw/meetings/2026_11_25.md"]
+  },
+  {
+    "n": 17,
+    "question": "Is there a chat functionality in the file explorer?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy databrowser user guide, Chat (a short chat session) and Long Chat (a multi-day chat session) are views that can be created in a folder and used to view a chat resource. For the new file explorer, the sources only describe the Source pane mounting under the file explorer provider and the file explorer being finished for the next release; they do not mention chat there.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/docs/source-pane/README.md", "raw/meetings/2026_11_25.md"]
+  },
+  {
+    "n": 18,
+    "question": "Why do I need access to a reyource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In Solid you control who can access folders and data resources in your Pod and what permission they have (read, create, update and/or delete). Access determines what you can do with a resource: viewing requires access, creating new data requires create access in the folder, and deleting requires delete permission. Third-party applications also need to be on the trusted-application allowlist to access data in your Pod.",
+    "sources": ["raw/user-guide-legacy/views/sharing/userguide.md", "raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/underthehood/userguide.md"]
+  },
+  {
+    "n": 19,
+    "question": "How do I delete a resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. You can delete a folder or data resource if you have delete permission, via the Under the Hood view: 1) Navigate to and open the resource. 2) Click the Under the Hood icon. 3) In the panel, hover to the left of the Refresh icon so a red Remove icon appears. 4) Click Remove. 5) Confirm by clicking the Delete file button. Refresh the browser for the deletion to show in the Folder view.",
+    "sources": ["raw/user-guide-legacy/views/underthehood/userguide.md", "raw/user-guide-legacy/README.md"]
+  },
+  {
+    "n": 20,
+    "question": "Why do I need context free functionality?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Context-free functionality lets you access and maintain resources within your own account via SolidOS even when you have navigated to a different Pod. It is reached from the Profile photo dropdown in the top-right corner (or the Solid logo tabs) and includes showing/editing your profile, Your stuff (private/public things), Preferences (role, trusted applications, deleting your account) and your storage.",
+    "sources": ["raw/user-guide-legacy/README.md"]
+  }
+]

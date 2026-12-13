@@ -1,0 +1,130 @@
+{
+  "seed": 20261214,
+  "key": {
+    "Q1": {
+      "A": "wiki",
+      "B": "graph",
+      "C": "hybrid"
+    },
+    "Q2": {
+      "A": "wiki",
+      "B": "hybrid",
+      "C": "graph"
+    },
+    "Q3": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q4": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q5": {
+      "A": "wiki",
+      "B": "hybrid",
+      "C": "graph"
+    },
+    "Q6": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    },
+    "Q7": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q8": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    },
+    "Q9": {
+      "A": "hybrid",
+      "B": "graph",
+      "C": "wiki"
+    },
+    "Q10": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q11": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q12": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q13": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    },
+    "Q14": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q15": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    },
+    "Q16": {
+      "A": "hybrid",
+      "B": "wiki",
+      "C": "graph"
+    },
+    "Q17": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    },
+    "Q18": {
+      "A": "wiki",
+      "B": "graph",
+      "C": "hybrid"
+    },
+    "Q19": {
+      "A": "wiki",
+      "B": "graph",
+      "C": "hybrid"
+    },
+    "Q20": {
+      "A": "wiki",
+      "B": "hybrid",
+      "C": "graph"
+    },
+    "Q21": {
+      "A": "hybrid",
+      "B": "graph",
+      "C": "wiki"
+    },
+    "Q22": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    },
+    "Q23": {
+      "A": "graph",
+      "B": "wiki",
+      "C": "hybrid"
+    },
+    "Q24": {
+      "A": "hybrid",
+      "B": "graph",
+      "C": "wiki"
+    },
+    "Q25": {
+      "A": "graph",
+      "B": "hybrid",
+      "C": "wiki"
+    }
+  }
+}

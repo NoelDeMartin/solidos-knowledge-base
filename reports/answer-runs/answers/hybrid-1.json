@@ -1,0 +1,43 @@
+[
+  {
+    "n": 1,
+    "question": "In the current release, from the Databrowser, how do I get to the files and folders in my pod?",
+    "answer": "Only the old interface is documented (legacy user guide); not confirmed for the current/new interface. In the old Databrowser: if necessary click the Solid logo to show the Home view, then open the Folder view (the folder icon below the header). The folders and data resources in the root folder are shown as a tree, which you navigate by expanding and collapsing folders. Tip: you can also enter the URL of a folder or resource in the browser address bar to go straight to it. You can also start by navigating to the root URL of the pod in a browser and then choosing the Folder view icon.",
+    "sources": [
+      "raw/user-guide-legacy/README.md"
+    ]
+  },
+  {
+    "n": 2,
+    "question": "Does the current mashlib version display all my storages?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 3,
+    "question": "How do I display more of my own storages in SolidOS?",
+    "answer": "Only the old interface is documented (legacy user guide, \"Your storage\" menu item); not confirmed for the new interface. Two options: (1) Add more storage triples to your WebID profile document (profile/card), using the same predicate as your existing storage, e.g. `:me space:storage <https://suser.solidcommunity.net> .` The full URI of space:storage is <http://www.w3.org/ns/pim/space#storage>. You will only see resources readable with your WebID in those pods. (2) Navigate to the other pod and log in; you are prompted to authorize that pod to access your pod. If you authorize, the new pod's store appears as a new option in the dropdown header menu.",
+    "sources": [
+      "raw/user-guide-legacy/README.md"
+    ]
+  },
+  {
+    "n": 4,
+    "question": "How can I view a private resource?",
+    "answer": "Only the old interface is documented (legacy user guide); not confirmed for the new interface. Resources you define as private are linked in the \"Private things\" panel (under \"Your stuff\") for easy access. Otherwise navigate to the folder containing the resource and open it by clicking the expand icon next to it; you can view it if you have access to it. The Sharing view (padlock icon) shows and lets you update who has which permissions (Owners, Editors, Posters, Submitters, Viewers) on the resource. The Source view shows the source of a text file.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/views/sharing/userguide.md",
+      "raw/user-guide-legacy/views/source/userguide.md"
+    ]
+  },
+  {
+    "n": 5,
+    "question": "Why can I not access someone's resource in their storage?",
+    "answer": "Only the old interface is documented (legacy user guide); not confirmed for the new interface. Possible reasons from the guide: you can only view folders and resources to which you have access, and you will only see resources readable with your WebID; sharing permissions for a resource can be set for specific users, groups, bots, authenticated agents, trusted apps or everyone, so you may not have been granted access. When viewing another person's pod, you must add that pod's origin as a trusted app on your own profile, and you must authorize the other pod to access your pod when you log in. For Developer or PowerUser features, your preferences file (often /settings/prefs.ttl) must be world-readable.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/views/sharing/userguide.md"
+    ]
+  }
+]

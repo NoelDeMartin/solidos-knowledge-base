@@ -1,0 +1,37 @@
+[
+  {
+    "n": 16,
+    "question": "What new content types can SolidOS display?",
+    "answer": "New interface (2026-11 team meeting): Word (.docx) rendering was added (via a dynamically imported \"docx viewer\" package) in the human-readable pane; the decision is to move it to a dedicated office pane in a separate branch, kept open for several releases and not in the grant work goal. The human-readable pane also covers HTML, Markdown, JSON (colour-coded, refreshed), plain text, iframe and a redesigned PDF view. Image and video are restored as their own separate panes. Excel rendering was considered but not done. No other new content types are documented.",
+    "sources": ["raw/meetings/2026_11_25.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/human-readable-pane.md", "wiki/concepts/content-type.md", "wiki/faq.md"]
+  },
+  {
+    "n": 17,
+    "question": "Is there a chat functionality in the file explorer?",
+    "answer": "Not documented",
+    "sources": [],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/file-explorer.md", "wiki/concepts/file-tree.md"]
+  },
+  {
+    "n": 18,
+    "question": "Why do I need access to a reyource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Solid controls who can access folders and data resources in a Pod and with what permission (read, create, update and/or delete). You can view the contents of folders and data resources only if you have access (read access to navigate), you need create access in a folder to create new resources, and delete permission to delete one. You must also log in to reach your data and data you have permission to access.",
+    "sources": ["raw/user-guide-legacy/views/sharing/userguide.md", "raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/underthehood/userguide.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/access-control.md", "wiki/concepts/sharing-pane.md", "wiki/concepts/resource.md"]
+  },
+  {
+    "n": 19,
+    "question": "How do I delete a resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface (the 2026-11 meeting only lists moving Delete out of the internal view into the 3-dot menu as a planned item; no new steps are documented). Old interface: you need delete permission on the resource, and for Under the Hood access set Power user and Developer under User types in Preferences. Navigate to and open the resource, click the Under the Hood icon, hover to the left of the Refresh icon until the red Remove icon appears, click it, then confirm with the Delete file button. Refresh the browser for the deletion to show in the Folder view.",
+    "sources": ["raw/user-guide-legacy/views/underthehood/userguide.md", "raw/user-guide-legacy/README.md", "raw/meetings/2026_11_25.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/three-dot-menu.md", "wiki/concepts/access-control.md", "wiki/concepts/resource.md"]
+  },
+  {
+    "n": 20,
+    "question": "Why do I need context free functionality?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. The legacy guide says context-free functionality lets you access and maintain resources within your own account even if you have navigated to a different Pod. It is reached from the profile-photo dropdown (or the Solid logo tabs) and includes showing your profile, your stuff (private/public things), and Preferences (roles, trusted applications, deleting your account). No further rationale is given.",
+    "sources": ["raw/user-guide-legacy/README.md"],
+    "wiki_pages": ["wiki/index.md"]
+  }
+]

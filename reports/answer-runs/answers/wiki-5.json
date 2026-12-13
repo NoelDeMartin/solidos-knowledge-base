@@ -1,0 +1,37 @@
+[
+  {
+    "n": 21,
+    "question": "How does SolidOS decide which pane to show for a selected item?",
+    "answer": "The sources give no complete description of the selection mechanism, only individual rules. New interface (2026-11 meeting): registration order matters. A human-readable pane already listed video as an allowed type, but a separate video pane registered above it always rendered video first. Panes are added to a pane registry (at compile time or at runtime via dynamic imports); the list of panes is currently finite and strictly controlled in the SolidOS codebase. Source-pane README (mixed interface): JavaScript files (.js, .mjs, .cjs) offer and prefer Source, even when MIME metadata is absent or the server types the file as an LDP container. A complete, general selection algorithm for the new interface is not documented.",
+    "sources": ["raw/meetings/2026_11_25.md", "raw/docs/source-pane/README.md"],
+    "wiki_pages": ["wiki/concepts/pane-selection.md", "wiki/concepts/pane.md", "wiki/index.md"]
+  },
+  {
+    "n": 22,
+    "question": "Why is there a tree file structure shown on the left side of the file explorer?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy guide, the Folder view displays the resources within the container in a tree-view: the folders and data resources of the root folder are shown as a tree, which the user navigates by expanding and collapsing folders and data resources. The sources do not say why a tree is shown on the left side of the new file explorer, and the placement on the left is not documented for either interface.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/appendix/userroles.md"],
+    "wiki_pages": ["wiki/concepts/file-tree.md", "wiki/concepts/file-explorer.md", "wiki/index.md"]
+  },
+  {
+    "n": 23,
+    "question": "Can I switch to a different pane for the same resource?",
+    "answer": "Only the old interface is documented in full; not confirmed for the new interface. In the legacy guide, depending on the resource type and your selected role(s), several view (pane) icons are offered for a resource (primary, alternate such as Source, Sharing, Folder, and developer views); you click the appropriate icon to view the resource in the desired manner, and the icons are toggle buttons (click again to close the view). The source-pane README (mixed interface) likewise says the user selects Source as a view of a file. How switching works in the new interface is not documented.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/appendix/userroles.md", "raw/docs/source-pane/README.md"],
+    "wiki_pages": ["wiki/concepts/pane-selection.md", "wiki/concepts/pane.md", "wiki/index.md"]
+  },
+  {
+    "n": 24,
+    "question": "Which mashlib release will contain the docx release?",
+    "answer": "Not documented",
+    "sources": [],
+    "wiki_pages": ["wiki/concepts/human-readable-pane.md", "wiki/concepts/mashlib.md", "wiki/index.md"]
+  },
+  {
+    "n": 25,
+    "question": "Why do some files open automatically and some not?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy guide, if the selected resource is of a well-known type, it is automatically opened in that view; if not, the user clicks the appropriate icon. Which views are offered depends on the resource type and on the user's selected role(s) (an exception may be made if it makes sharing easier). The source-pane README (mixed interface) adds that JavaScript files (.js, .mjs, .cjs) offer and prefer Source. The reason for the behaviour in the new interface is not documented.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/appendix/userroles.md", "raw/docs/source-pane/README.md"],
+    "wiki_pages": ["wiki/concepts/pane-selection.md", "wiki/concepts/content-type.md", "wiki/index.md"]
+  }
+]

@@ -119,8 +119,9 @@ Triggered by a maintainer, or by a schedule once enabled.
   - the `skos:altLabel` values in `taxonomy.ttl` and old names (for example "Your storage" and "Storage", "Databrowser" and "SolidOS");
   - the corrected spelling, if the question contains a typo.
 
-  A pattern such as `context[-_ ]?free` covers the first group in one search. If a match is found, answer from it and cite it. Say "Not documented" only when the variant search finds nothing, and name the variants you tried.
+  A pattern such as `context[-_ ]?free` covers the first group in one search. If a match is found, answer from it and cite it. Say "Not documented" only when the variant search finds nothing for either interface, and name the variants you tried.
 - Answer with citations. Say which scope (version, period and interface: new, old or mixed) the answer applies to.
+- Apply the answer scope rule of section 9: if a source answers for the new interface, give only that answer; if only old-interface material answers, say so and still give it. "Not documented" is the answer only when neither interface has one.
 - Do not modify files during a query. If the answer is worth keeping, propose it as a new page in `wiki/analyses/` via a PR.
 
 ### 7.3 Lint

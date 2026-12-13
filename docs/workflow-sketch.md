@@ -65,7 +65,7 @@ flowchart TD
 - Concept pages use OKF frontmatter and link to an existing taxonomy IRI. Structural files such as the bundle `index.md` and `log.md`, and collection pages that are not concepts, do not need concept metadata.
 - Copilot Fusion chooses models at runtime based on task needs. The Router, Writer, Query agent, and Linter retain separate responsibilities regardless of model choice.
 - Record each ingest, query, or lint operation in `wiki/log.md`, including files touched and the actual model name and role used. Use `model: none` when no model was involved.
-- The Query agent is read-only. Exact details come from following wiki citations to raw sources, and answers state the relevant version, period, and interface scope.
+- The Query agent is read-only. Exact details come from following wiki citations to raw sources, and answers state the relevant version, period, and interface scope. If only old-interface material answers a question, the answer says so and still gives it (`AGENTS.md` section 9).
 - For a takedown, remove claims that depend on the source and record the change without repeating removed content. Consider history removal only after a user raises a data privacy concern; a maintainer decides whether it is warranted.
 
 ## Current implementation status

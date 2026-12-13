@@ -15,7 +15,7 @@ Everything below is added on top of that.
 - **Source authority order.** Conflicts are flagged as disputed, not silently merged.
 - **Per-source handling.** Matrix chats are grouped into threads, issues are hand-picked, meeting notes carry their date.
 - **Reference-or-snapshot rules.** Git docs are referenced by commit hash, pod notes by URL and date, hand-picked material is saved as a text snapshot.
-- **Legacy guide handling.** The old user guide describes the old interface. Its pages are marked `x-solidos-status: legacy` and never used to answer questions about the new interface.
+- **Legacy guide handling.** The old user guide describes the old interface. Its pages are marked `x-solidos-status: legacy`. For a new-interface question it is used only as the answer-scope rule below allows: when nothing documents the new interface, its answer is given and clearly labelled as old-interface.
 - **Issue header format.** URL, state, closing PR, version, date, why included.
 - **Watermark per source.** Records how far each source has been ingested. A check also looks for files missing from the log, not just files newer than the watermark.
 
@@ -39,6 +39,7 @@ Everything below is added on top of that.
 - **A citation for every factual claim.** Exact details are answered by following the citation to the raw file.
 - **Scoped contradictions.** Version and period fields (`x-solidos-scope`). Only same-scope conflicts count as errors, and the most specific scope wins.
 - **Interface scope.** Pages record whether they describe the new interface, the old one, or a mix. The new interface is released, but some panes are not updated yet, so this is tracked per pane.
+- **Answer scope.** Every model, in every query mode (wiki, plain RAG, Graph RAG), follows one rule. If the sources answer a question for the new interface, only that answer is given. If only old-interface material answers it, the answer says so explicitly and still gives it, even if it may no longer be correct. "Not documented" is used only when no source answers it for either interface. Old-interface material is never presented as new-interface behaviour. Rule text: `AGENTS.md` section 9; it is part of the prompt of every system in the comparison.
 - **Separate roles.** Fast router, stronger writer, read-only query agent, linter.
 - **Stability test.** Ingest the same sources three times and diff the results.
 - **Two kinds of lint.** Scripted mechanical checks versus AI judgment checks.
@@ -47,6 +48,21 @@ Everything below is added on top of that.
 
 - **Pilot one topic** with 20 to 30 real questions. Compare the wiki against plain RAG and the LLM alone. Measure cost as well as quality.
 - **Build order.** Run ingest manually first, add `validate.yml`, automate only afterwards.
+
+## Graph RAG (experimental variant)
+
+A third way for knowledge to reach the model, next to the wiki and plain RAG. It is built on its own branch, `rag2-graph`, which is never merged: `main` only records what each branch did and the evaluation of all of them. The implementation details are in `docs/graph-rag.md` on that branch.
+
+- **Same sources as plain RAG.** The graph is built from `raw/` only, with the same chunks as the plain-RAG index, so the comparison differs in one thing: how knowledge reaches the model. The wiki is not a source.
+- **Seeded with the taxonomy.** Every concept in `config/taxonomy.ttl` is a node, with its labels, `broader` and `related` links. The taxonomy stays read-only; entities found in `raw/` that it lacks are marked *proposed* and are suggestions for a human (`AGENTS.md` section 8), never concepts and never given an IRI.
+- **Fixed relation list.** `partOf`, `uses`, `registeredIn`, `renders`, `doesNotRender`, `requires`, `replaces`, `plannedFor`, `relatedTo`. Extraction may not use others.
+- **Every raw-sourced edge carries provenance:** the chunk, the raw file, a verbatim evidence quote and the chunk's scope (interface, status, version, date). A script rejects any relation whose quote is not in the chunk. Edges from the taxonomy are links, not claims, and are never used as evidence.
+- **Extraction by the agent session.** No API key and no extraction script that calls a model. A script prepares the chunks and validates the result; the records are keyed by chunk hash, so unchanged chunks are not extracted again. The extraction records are the costly artifact and are tracked in git; the graph is rebuilt from them.
+- **Store without a server.** rdflib and NetworkX: `graph.json` for retrieval and `graph.ttl` as an RDF export, both generated into a gitignored folder.
+- **Local expansion, not community summaries.** Hybrid search finds the best chunks, their entities are expanded for up to two hops along the graph, and chunks that mention the reached entities are added to the ranking. The model receives the raw passages plus the connecting facts, each citing its raw file. Community summaries (Microsoft GraphRAG style) were rejected: they add an LLM-written layer that overlaps with the wiki and answers from summaries instead of raw text, which conflicts with the rule that exact details trace to raw.
+- **Frozen before scoring.** Settings (two hops, 0.5 decay per hop, graph weight 0.25, five seed chunks) were calibrated once on five practice questions that are not in the pilot set, then fixed.
+- **Same answer rules.** The answer-scope rule (`AGENTS.md` section 9) is part of its prompt, like every other system's.
+- **Status (2026-12-13).** Retrieval check on the 25 pilot questions: graph recall is not clearly better than hybrid (better at top 8, worse at top 5). Blind answer scoring of hybrid, graph and wiki is prepared and not yet scored by a human. It is not a result until it is.
 
 ## Later or optional
 

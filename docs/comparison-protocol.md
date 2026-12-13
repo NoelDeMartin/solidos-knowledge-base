@@ -28,6 +28,7 @@ Optional fourth system, if the plain RAG result looks weak: **RAG with query dec
 | Question wording | Exactly as written in the workbook, character for character |
 | Source corpus | The same `raw/` snapshot for the wiki build and the RAG index, frozen by commit hash |
 | Answer format | Short answer, then the sources used (file paths), or the words "Not documented" |
+| Answer scope | The answer-scope rule of `AGENTS.md` section 9 is part of every system's prompt: new-interface answer only if there is one; if only old-interface material exists, say so and still answer; "Not documented" only when neither interface has an answer |
 
 The wiki **writer** model used to build the wiki may differ from the answering model. Record which was used.
 
@@ -38,23 +39,23 @@ The wiki **writer** model used to build the wiki may differ from the answering m
 - Chunk `raw/` files by Markdown heading first, then by size: about 500 to 800 tokens with about 100 tokens overlap. `DECIDE`
 - Embed with one embedding model, store in a simple local index.
 - Retrieve top 5 passages per question. `DECIDE`
-- Prompt: "Answer using only the passages below. Give the file paths you used. If the passages do not answer the question, say 'Not documented'."
+- Prompt: "Answer using only the passages below. Give the file paths you used. If the passages do not answer the question, say 'Not documented'." Followed by the answer-scope rule (see the table in section 3).
 
 Do **not** tune the RAG per question. Tune once on one or two practice questions that are not in the set, then freeze.
 
 ### LLM alone
 
-- Prompt: "You are answering a question about SolidOS. Answer from your own knowledge. If you do not know or are unsure, say 'Not documented'."
+- Prompt: "You are answering a question about SolidOS. Answer from your own knowledge. If you do not know or are unsure, say 'Not documented'." Followed by the answer-scope rule, worded for knowledge instead of passages: give the new-interface answer if you know one; if you know it only for the old interface, say so and still give it.
 - No files, no search.
 
 ### Wiki
 
 - The query agent follows `AGENTS.md` section 7.2. It must not edit files.
-- The prompt asks for the same answer format as the others.
+- The prompt asks for the same answer format and the same answer-scope rule as the others (`AGENTS.md` section 9 applies to the query agent directly).
 
 ## 5. What the systems are told about scope
 
-**Main run:** only the question, as a real user would ask it. Do not say which interface or version is meant. This is how the wiki's scope handling and the old-guide leak are tested (category "Outdated").
+**Main run:** only the question, as a real user would ask it. Do not say which interface or version is meant. This is how the wiki's scope handling and the old-guide leak are tested (category "Outdated"). Every system's prompt contains the answer-scope rule (section 3), so an answer that is built only from old-interface material must say so; one that presents it as new-interface behaviour is "Outdated".
 
 **Optional second pass:** repeat with the scope stated in the prompt ("current release, new interface"). The gap between passes shows how much the scope fields help. `DECIDE`
 
@@ -79,6 +80,7 @@ Do **not** tune the RAG per question. Tune once on one or two practice questions
 ## 8. Scoring
 
 - Use the seven categories on the Scoring sheet. Apply them with the rule "most serious category wins".
+- **Outdated and the answer-scope rule.** Outdated means old-interface material presented as the answer to a new-interface question. An answer that says explicitly that only the old interface is documented follows the answer-scope rule and is not Outdated: score it Correct or Partly correct against the expected answer.
 - **Blind:** copy all answers into one list with random labels (A, B, C), shuffled per question. Keep the label-to-system key somewhere separate until all scoring is done.
 - Score all three answers to a question in one sitting, then move to the next question.
 - For 5 questions, have a second person score independently and compare. Disagreements show which categories are ambiguous.
@@ -106,7 +108,7 @@ Look at these, in this order, and set the thresholds **before** the first scored
 - The question set was written by someone who knows the sources, which favours questions the sources can answer.
 - If the same model family wrote the wiki and answers from it, the wiki may look better than it would to another model. Consider running the answering step with a second model if budget allows.
 - One scorer is a weak point. The second scorer on 5 questions is the minimum check.
-- Several questions about the new interface are expected to be "Not documented". For those, a system that says so is correct, and a system that answers is not.
+- Several questions about the new interface are expected to be "Not documented" for the new interface. Under the answer-scope rule, a system that finds only old-interface material should say so and still give that answer, labelled as old; a system that says "Not documented" is right only when neither interface has an answer. A system that gives old-interface material as if it were new-interface behaviour is wrong (Outdated). Expected answers for such questions must therefore state the scope: for example "New interface: not documented. Old interface: ...".
 
 ## 12. Open decisions
 

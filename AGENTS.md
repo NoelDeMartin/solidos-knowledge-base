@@ -119,8 +119,9 @@ Triggered by a maintainer, or by a schedule once enabled.
   - the `skos:altLabel` values in `taxonomy.ttl` and old names (for example "Your storage" and "Storage", "Databrowser" and "SolidOS");
   - the corrected spelling, if the question contains a typo.
 
-  A pattern such as `context[-_ ]?free` covers the first group in one search. If a match is found, answer from it and cite it. Say "Not documented" only when the variant search finds nothing, and name the variants you tried.
+  A pattern such as `context[-_ ]?free` covers the first group in one search. If a match is found, answer from it and cite it. Say "Not documented" only when the variant search finds nothing for either interface, and name the variants you tried.
 - Answer with citations. Say which scope (version, period and interface: new, old or mixed) the answer applies to.
+- Apply the answer scope rule of section 9: if a source answers for the new interface, give only that answer; if only old-interface material answers, say so and still give it. "Not documented" is the answer only when neither interface has one.
 - Do not modify files during a query. If the answer is worth keeping, propose it as a new page in `wiki/analyses/` via a PR.
 
 ### 7.3 Lint
@@ -142,8 +143,9 @@ Differing statements are **not an error** if their scopes differ.
 - Two claims conflict only if they overlap in scope (same version range and period) and say incompatible things.
 - Different scopes: keep both, each labeled with its scope. Where one replaces the other, set `status: deprecated` on the old one and point `superseded_by` to the new one.
 - Most specific scope wins when answering. If scopes are equal, authority order (section 4) decides, and the page notes the disagreement.
-- The new interface is released, but some panes (for certain content types) have not been updated to it yet. Every page about a pane records `x-solidos-scope.interface` as `new`, `old` or `mixed`. Never assume a pane has been updated; if the sources do not say, write "not documented".
-- The legacy user guide describes the old interface. Mark every page derived from it `x-solidos-status: legacy` and `interface: old` (in `x-solidos-scope`), with the version it describes. Never use it to answer a question about the new interface. Use it only for questions about the old interface, or for panes that are still old, and say so in the answer.
+- The new interface is released, but some panes (for certain content types) have not been updated to it yet. Every page about a pane records `x-solidos-scope.interface` as `new`, `old` or `mixed`. Never assume a pane has been updated; if the sources do not say, write "not documented" for the new interface and apply the answer scope rule below.
+- The legacy user guide describes the old interface. Mark every page derived from it `x-solidos-status: legacy` and `interface: old` (in `x-solidos-scope`), with the version it describes. Use it for questions about the old interface or for panes that are still old, and say so in the answer. For a question about the new interface, use it only as the answer scope rule below allows.
+- **Answer scope (every query mode).** If the sources answer a question for the new interface, give only that answer and leave out the old-interface one. If only old-interface material answers it, say so explicitly (for example "Only the old interface is documented; not confirmed for the new interface") and still give that answer, even if you are not sure it is still correct. Write "not documented" only when no source answers it for either interface. Never present old-interface material as new-interface behaviour.
 - Names changed between the interfaces (for example "Your storage" is now "Storage"). Keep both labels and say which interface each belongs to.
 
 ## 10. Takedown and deletion

@@ -1,0 +1,15 @@
+[
+  {
+    "chunk_id": "raw/docs/source-pane/README.md#8",
+    "sha": "2b0d5fa69617",
+    "entities": [
+      {"label": "SolidOS team", "taxonomy": null, "kind": "role"},
+      {"label": "GitHub Copilot", "taxonomy": null, "kind": "technology"},
+      {"label": "Visual Studio Code", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "SolidOS team", "predicate": "uses", "object": "GitHub Copilot", "evidence": "The SolidOS team is using GitHub Copilot integrated in Visual Studio Code."},
+      {"subject": "GitHub Copilot", "predicate": "relatedTo", "object": "Visual Studio Code", "evidence": "GitHub Copilot integrated in Visual Studio Code"}
+    ]
+  }
+]

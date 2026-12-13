@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-.graph-index/
+.graph-index/*
+!.graph-index/extractions/
 .rag-index/
 .venv/

@@ -1,0 +1,32 @@
+[
+  {
+    "n": 11,
+    "question": "Why would an error message appear if I try to save a HTML page?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. HTML is one of the data resources that can be viewed and edited in the Source view. When you save, the source is syntax checked based on the type of data resource. If it is valid it is saved; otherwise an error message describes the issue, and it must be corrected before the resource can be saved. You also need write access to the resource to save edits. The source-pane README (mixed scope) likewise says the syntax of an edited data file is checked before it is saved back.",
+    "sources": ["raw/user-guide-legacy/views/source/userguide.md", "raw/docs/source-pane/README.md"]
+  },
+  {
+    "n": 12,
+    "question": "How can I view a Turtle file?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Navigate to the resource, open it with the expand icon, and select the Source view (alternate view: displays the source of a text file). Turtle is named as a data resource that can be viewed and edited via the Source view. The Developer views Data, Data as N3 and RDF/XML can also display the resource. The source-pane README (mixed scope) says the Source pane displays and edits an existing file.",
+    "sources": ["raw/user-guide-legacy/views/source/userguide.md", "raw/user-guide-legacy/README.md", "raw/docs/source-pane/README.md"]
+  },
+  {
+    "n": 13,
+    "question": "Can I see JSON in a color coded syntax in SolidOS next release?",
+    "answer": "New interface (meeting of 2026-11-25): a contributor reported finishing work on JSON that is colour-coded and refreshed, with a PR out for review. Whether it ships in the next release is not confirmed: the next release is to happen only when the file explorer is completely finished, regardless of the state of other things.",
+    "sources": ["raw/meetings/2026_11_25.md"]
+  },
+  {
+    "n": 14,
+    "question": "What text content types can human readable pane render?",
+    "answer": "New interface (meeting of 2026-11-25): the human-readable pane includes HTML, Markdown, JSON, plain text and an iframe (the iframe displays HTML and another type whose name is ambiguous in the transcript). PDF (redesigned) and Markdown improvements were decided to stay in the pane for now. Word (.docx) rendering was also added, but it was questioned as not a text content type and proposed to move to a separate office pane. The intended idea is that the pane holds only text content types.",
+    "sources": ["raw/meetings/2026_11_25.md"]
+  },
+  {
+    "n": 15,
+    "question": "What text content types does human readable pane not render?",
+    "answer": "No text content type is documented as excluded. The meeting (2026-11-25, new interface) only says that video and image must be moved back into their own separate panes, so the human-readable pane does not render them (they are not text types). Word (.docx) is not a text content type and was proposed to move to a dedicated office pane. Excel rendering was not added. Markdown and PDF stay in the pane for now, with dedicated panes possibly considered later.",
+    "sources": ["raw/meetings/2026_11_25.md"]
+  }
+]

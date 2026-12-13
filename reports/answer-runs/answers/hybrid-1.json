@@ -1,0 +1,42 @@
+[
+  {
+    "n": 1,
+    "question": "In the current release, from the Databrowser, how do I get to the files and folders in my pod?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the old interface: navigate to the root URL of your pod in a web browser (e.g. https://suser.solidcommunity.net). You see the public data, and you can switch views with the View icons below the header, e.g. the Folder view. If needed, click the Solid logo to show the Home view, then open the Folder view. The folders and data resources in the root folder are shown as a tree that you navigate by expanding and collapsing. You can also type the URL of a folder or resource in the browser address bar. You only see data you have read access to.",
+    "sources": [
+      "raw/user-guide-legacy/README.md"
+    ]
+  },
+  {
+    "n": 2,
+    "question": "Does the current mashlib version display all my storages?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 3,
+    "question": "How do I display more of my own storages in SolidOS?",
+    "answer": "Only the old interface is documented (the \"Your storage\" menu item); not confirmed for the new interface. Two options: (1) Add more storages in your WebID profile document (profile/card) with additional triples using the same predicate, e.g. `:me space:storage <https://suser.solidcommunity.net> .` The full URI of the predicate is <http://www.w3.org/ns/pim/space#storage>. You will only see resources readable with your WebID. (2) Navigate to a person's Pod and log in. You are asked to authorize that Pod to access your Pod; if you authorize it, that Pod's store appears as a new option in the dropdown header menu.",
+    "sources": [
+      "raw/user-guide-legacy/README.md"
+    ]
+  },
+  {
+    "n": 4,
+    "question": "How can I view a private resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the old interface, resources you create can be defined as private and/or public, and links to them are displayed in the \"Private things\" and \"Public things\" panels of \"Your stuff\" for easy access. You can also navigate to the folder containing the resource and open it by clicking the expand icon next to it; you can view any folder or resource to which you have access. The Sharing view shows and lets you update who has permission on the resource.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/views/sharing/userguide.md"
+    ]
+  },
+  {
+    "n": 5,
+    "question": "Why can I not access someone's resource in their storage?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Possible reasons in the old interface: you can only view resources to which you have access (read permission); you will only see resources readable with your WebID. Sharing permissions on a resource can be set for specific users, groups, bots, authenticated agents, trusted apps or everyone, so you may not be in that list. When viewing another person's pod, you must add that pod's origin as a trusted app on your own profile, and to use Developer or PowerUser features your preferences file (often /settings/prefs.ttl) must be world-readable. When visiting another pod you are also prompted to authorize that pod to access your pod; without this the storage cannot be accessed and displayed.",
+    "sources": [
+      "raw/user-guide-legacy/README.md",
+      "raw/user-guide-legacy/views/sharing/userguide.md"
+    ]
+  }
+]

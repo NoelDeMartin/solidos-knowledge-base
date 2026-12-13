@@ -1,0 +1,66 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/underthehood/userguide.md#0",
+    "sha": "b0fe117c094b",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/underthehood/userguide.md#1",
+    "sha": "172e45482a0d",
+    "entities": [
+      {"label": "Under the Hood view", "taxonomy": null, "kind": "pane"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Delete resource", "taxonomy": null, "kind": "action"},
+      {"label": "Delete permission", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Under the Hood view", "predicate": "renders", "object": "Resource",
+        "evidence": "displays information about the resource that may be of interest, including the URL to the resource"},
+      {"subject": "Delete resource", "predicate": "partOf", "object": "Under the Hood view",
+        "evidence": "you can delete the resource if you have permission to do so"},
+      {"subject": "Delete resource", "predicate": "requires", "object": "Delete permission",
+        "evidence": "you can delete the resource if you have permission to do so"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/underthehood/userguide.md#2",
+    "sha": "6d7ad50820ed",
+    "entities": [
+      {"label": "Under the Hood view", "taxonomy": null, "kind": "pane"},
+      {"label": "Login", "taxonomy": null, "kind": "concept"},
+      {"label": "Preferences", "taxonomy": null, "kind": "feature"},
+      {"label": "Power user", "taxonomy": null, "kind": "role"},
+      {"label": "Developer", "taxonomy": null, "kind": "role"}
+    ],
+    "relations": [
+      {"subject": "Under the Hood view", "predicate": "requires", "object": "Login",
+        "evidence": "To have the privileges to manipulate your own resources you have to: 1. Login"},
+      {"subject": "Under the Hood view", "predicate": "requires", "object": "Power user",
+        "evidence": "Select Power user and Developer under User types"},
+      {"subject": "Under the Hood view", "predicate": "requires", "object": "Developer",
+        "evidence": "Select Power user and Developer under User types"},
+      {"subject": "Power user", "predicate": "partOf", "object": "Preferences",
+        "evidence": "Click on Preferences. 4. Select Power user and Developer under User types"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/underthehood/userguide.md#3",
+    "sha": "dbaecd712afb",
+    "entities": [
+      {"label": "Under the Hood view", "taxonomy": null, "kind": "pane"},
+      {"label": "Delete resource", "taxonomy": null, "kind": "action"},
+      {"label": "Delete permission", "taxonomy": null, "kind": "concept"},
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Delete resource", "predicate": "requires", "object": "Delete permission",
+        "evidence": "You can delete existing folder and data resources to which you have delete permission"},
+      {"subject": "Delete resource", "predicate": "relatedTo", "object": "Container",
+        "evidence": "You can delete existing folder and data resources to which you have delete permission"},
+      {"subject": "Delete resource", "predicate": "relatedTo", "object": "Resource",
+        "evidence": "You can delete existing folder and data resources to which you have delete permission"}
+    ]
+  }
+]

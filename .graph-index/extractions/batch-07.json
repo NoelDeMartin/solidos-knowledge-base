@@ -1,0 +1,143 @@
+[
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#32",
+    "sha": "bb08380fe318",
+    "entities": [
+      {"label": "Main branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Tags", "taxonomy": null, "kind": "concept"},
+      {"label": "Dependabot", "taxonomy": null, "kind": "technology"},
+      {"label": "Default branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Release documents", "taxonomy": null, "kind": "other"}
+    ],
+    "relations": [
+      {"subject": "Main branch", "predicate": "relatedTo", "object": "Tags",
+        "evidence": "Releases are done via tags"},
+      {"subject": "Release documents", "predicate": "relatedTo", "object": "Main branch",
+        "evidence": "Release documents/links are all linked to main"},
+      {"subject": "Dependabot", "predicate": "relatedTo", "object": "Default branch",
+        "evidence": "that's why Dependabot goes to default"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#33",
+    "sha": "f4f222fceaad",
+    "entities": [
+      {"label": "Staging branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Main branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Default branch", "taxonomy": null, "kind": "concept"},
+      {"label": "GitHub Pages", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Staging branch", "predicate": "relatedTo", "object": "Default branch",
+        "evidence": "possibly making staging the default branch"},
+      {"subject": "Staging branch", "predicate": "relatedTo", "object": "Main branch",
+        "evidence": "continuing development will diverge main and staging again"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#34",
+    "sha": "2fd204a38a48",
+    "entities": [
+      {"label": "Staging branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Default branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Main branch", "taxonomy": null, "kind": "concept"},
+      {"label": "GitHub Pages", "taxonomy": null, "kind": "technology"},
+      {"label": "Bashlib", "taxonomy": null, "kind": "package"},
+      {"label": "Branch protection", "taxonomy": null, "kind": "feature"},
+      {"label": "GitHub Actions", "taxonomy": null, "kind": "technology"},
+      {"label": "npm", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Staging branch", "predicate": "plannedFor", "object": "Default branch",
+        "evidence": "implement on GitHub for all repos: make staging the default branch"},
+      {"subject": "Bashlib", "predicate": "relatedTo", "object": "GitHub Pages",
+        "evidence": "Bashlib standalone—also released somehow on GH Pages"},
+      {"subject": "GitHub Pages", "predicate": "relatedTo", "object": "Main branch",
+        "evidence": "his GH Pages usage is tied to main, not staging"},
+      {"subject": "Branch protection", "predicate": "relatedTo", "object": "Staging branch",
+        "evidence": "same rules apply on main and staging"},
+      {"subject": "GitHub Actions", "predicate": "relatedTo", "object": "npm",
+        "evidence": "currently staging is not published to npm"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#35",
+    "sha": "7f1d50639a01",
+    "entities": [
+      {"label": "Staging branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Main branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Default branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Dependabot", "taxonomy": null, "kind": "technology"},
+      {"label": "Tags", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Dependabot", "predicate": "requires", "object": "Default branch",
+        "evidence": "Dependabot bots work only toward default branches"},
+      {"subject": "Tags", "predicate": "relatedTo", "object": "Main branch",
+        "evidence": "Confirm that tags work on main, not staging"},
+      {"subject": "Staging branch", "predicate": "relatedTo", "object": "Default branch",
+        "evidence": "when they open a PR, it's automatically against staging"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#36",
+    "sha": "b4cd8db16bc9",
+    "entities": [
+      {"label": "End-to-end tests", "taxonomy": null, "kind": "feature"},
+      {"label": "Orchestrator", "taxonomy": null, "kind": "technology"},
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"},
+      {"label": "Test server", "taxonomy": null, "kind": "technology"},
+      {"label": "Solid organization", "taxonomy": null, "kind": "other"}
+    ],
+    "relations": [
+      {"subject": "End-to-end tests", "predicate": "plannedFor", "object": "Orchestrator",
+        "evidence": "check how plausible it is to add them to the orchestrator"},
+      {"subject": "End-to-end tests", "predicate": "relatedTo", "object": "Mashlib",
+        "evidence": "Only run automatic end-to-end tests before creating a mashlib release"},
+      {"subject": "End-to-end tests", "predicate": "relatedTo", "object": "Test server",
+        "evidence": "tests run before deploying to the test server"},
+      {"subject": "End-to-end tests", "predicate": "plannedFor", "object": "Solid organization",
+        "evidence": "move the repo to the Solid organization"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#37",
+    "sha": "6ef25ff1e1f5",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#38",
+    "sha": "3f618f283a55",
+    "entities": [
+      {"label": "NLNet grant", "taxonomy": null, "kind": "other"},
+      {"label": "File explorer", "taxonomy": "FileExplorer", "kind": "feature"},
+      {"label": "Dependency update release", "taxonomy": null, "kind": "release"},
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"}
+    ],
+    "relations": [
+      {"subject": "File explorer", "predicate": "relatedTo", "object": "NLNet grant",
+        "evidence": "from the NLNet grant perspective, they are full steam ahead on the file explorer"},
+      {"subject": "Dependency update release", "predicate": "relatedTo", "object": "Mashlib",
+        "evidence": "It needs a dedicated mashlib release without any features or further developments"},
+      {"subject": "Dependency update release", "predicate": "relatedTo", "object": "File explorer",
+        "evidence": "she wants the topic completely separated so they don't have to test"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#39",
+    "sha": "ad1c0a6c7f38",
+    "entities": [
+      {"label": "Minor dependency updates", "taxonomy": null, "kind": "action"},
+      {"label": "Staging branch", "taxonomy": null, "kind": "concept"},
+      {"label": "TypeScript", "taxonomy": null, "kind": "technology"},
+      {"label": "Dependency update release", "taxonomy": null, "kind": "release"}
+    ],
+    "relations": [
+      {"subject": "Minor dependency updates", "predicate": "relatedTo", "object": "Staging branch",
+        "evidence": "He works on minor dependencies directly in staging"},
+      {"subject": "TypeScript", "predicate": "relatedTo", "object": "Dependency update release",
+        "evidence": "TypeScript will be the main issue—it impacts code, so it must be left for later"}
+    ]
+  }
+]

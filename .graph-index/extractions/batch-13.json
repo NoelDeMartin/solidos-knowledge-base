@@ -1,0 +1,89 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#0",
+    "sha": "c746d4e877e5",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#1",
+    "sha": "3806d10f6070",
+    "entities": [
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"},
+      {"label": "Contact", "taxonomy": null, "kind": "concept"},
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Address Book view", "predicate": "renders", "object": "Contact",
+        "evidence": "The Address Book view allows you to maintain your contacts"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#2",
+    "sha": "32535ec43fa7",
+    "entities": [
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#3",
+    "sha": "77817ba5f996",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#4",
+    "sha": "286a79b3f438",
+    "entities": [
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"},
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"},
+      {"label": "Contact", "taxonomy": null, "kind": "concept"},
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Profile view", "predicate": "renders", "object": "Contact",
+        "evidence": "The details of the contact are displayed in a"},
+      {"subject": "Address Book view", "predicate": "uses", "object": "Profile view",
+        "evidence": "The details of the contact are displayed in a"},
+      {"subject": "Contact", "predicate": "partOf", "object": "Contact group",
+        "evidence": "of which the contact is a member to filter the list of contacts"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#5",
+    "sha": "aadb0a8d55ed",
+    "entities": [
+      {"label": "Address Book view", "taxonomy": null, "kind": "pane"},
+      {"label": "Contact", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Address Book view", "predicate": "renders", "object": "Contact",
+        "evidence": "You can search for contacts within the address book"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#6",
+    "sha": "584c86dfdaac",
+    "entities": [
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"},
+      {"label": "Contact", "taxonomy": null, "kind": "concept"},
+      {"label": "Contact group", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Contact", "predicate": "requires", "object": "Contact group",
+        "evidence": "A contact must be a member of at least one group."},
+      {"subject": "Profile view", "predicate": "renders", "object": "Contact",
+        "evidence": "view for the new Contact is displayed allowing the details to be entered."}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/views/addressbook/userguide.md#7",
+    "sha": "3b729040292f",
+    "entities": [
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"},
+      {"label": "Contact", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": []
+  }
+]

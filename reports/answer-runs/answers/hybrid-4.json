@@ -1,0 +1,32 @@
+[
+  {
+    "n": 16,
+    "question": "What new content types can SolidOS display?",
+    "answer": "New interface (team meeting 2026-11-25, scope: new, current): the human-readable pane includes HTML, Markdown, JSON, plain text and an iframe (which shows HTML and a further type transcribed as \"Zocally\", spelling uncertain). Markdown improvements and a PDF redesign were added to that pane. Image and video were to be moved back into their own separate panes (decision), so they are displayed by dedicated panes. The passages do not say which of these types are newly supported rather than already supported.",
+    "sources": ["raw/meetings/2026_11_25.md"]
+  },
+  {
+    "n": 17,
+    "question": "Is there a chat functionality in the file explorer?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 18,
+    "question": "Why do I need access to a resource?",
+    "answer": "Only the old interface is documented (legacy user guide); not confirmed for the new interface. Access determines what you can do with a resource: you can view the contents of folders and data resources to which you have access, you need write access to save edits in the Source view, and you need delete permission to delete a resource. Access is granted through the sharing permissions of a resource, which can be given to specific users, groups, bots, authenticated agents, trusted applications, or everyone. Third-party applications also have to be added as trusted before they can access data in your Pod.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/sharing/userguide.md", "raw/user-guide-legacy/views/underthehood/userguide.md", "raw/user-guide-legacy/views/source/userguide.md"]
+  },
+  {
+    "n": 19,
+    "question": "How do I delete a resource?",
+    "answer": "Only the old interface is documented (legacy user guide); not confirmed for the new interface. You need delete permission for the resource. 1) Navigate to and open the resource. 2) Click the Under the Hood icon. 3) In the displayed panel, hover to the left of the Refresh icon so a Remove icon appears. 4) Click the Remove icon. 5) Confirm by clicking the \"Delete file\" button. Tip: refresh your browser for the deletion to show in the Folder view.",
+    "sources": ["raw/user-guide-legacy/views/underthehood/userguide.md"]
+  },
+  {
+    "n": 20,
+    "question": "Why do I need context free functionality?",
+    "answer": "Only the old interface is documented (legacy user guide); not confirmed for the new interface. Context-free functionality lets you access and maintain resources within your own account even if you have navigated to a different Pod. It is reached from the profile-photo dropdown menu in the top-right corner (or via the Solid logo tabs) and includes things like your profile, \"Your stuff\" (links to your private and public things) and Preferences, such as managing trusted applications.",
+    "sources": ["raw/user-guide-legacy/README.md"]
+  }
+]

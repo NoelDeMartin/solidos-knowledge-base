@@ -1,0 +1,37 @@
+[
+  {
+    "n": 16,
+    "question": "What new content types can SolidOS display?",
+    "answer": "New interface (2026-11 team meeting): Word (.docx) support was newly added to the human-readable pane (via a dynamically imported \"docx viewer\" package; PR out for review). Proposal, not a decision to be finalised: move docx into a dedicated office pane in a separate branch. Other work in the same pane improves already-listed types: a PDF redesign, colour-coded refreshed JSON, Markdown improvements. Image and video are being moved back into their own separate panes. Excel rendering was considered but not done. Whether this is released is not documented.",
+    "sources": ["raw/meetings/2026_11_25.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/human-readable-pane.md", "wiki/concepts/image-pane.md", "wiki/concepts/video-pane.md", "wiki/concepts/content-type.md", "wiki/faq.md"]
+  },
+  {
+    "n": 17,
+    "question": "Is there a chat functionality in the file explorer?",
+    "answer": "Not documented for the new file explorer: the sources do not define the file explorer's features, and the 2026-11 meeting does not tie any chat feature to it. Only the old interface is documented (not confirmed for the new interface): the legacy Folder view shows the resources in a container as a tree, and from a folder you can create Chat (short chat) or Long Chat (multi-day chat) resources with the Create icon; these open in their own Chat views.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/appendix/userroles.md", "raw/meetings/2026_11_25.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/file-explorer.md", "wiki/concepts/file-tree.md", "wiki/known-issues.md"]
+  },
+  {
+    "n": 18,
+    "question": "Why do I need access to a resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Access/permission determines what you can do with a resource: you can view the contents of folders and data resources to which you have access (read access to navigate), create new resources only in folders where you have create access, delete resources only where you have delete permission, and save edits in the Source view only with write access. Solid lets you control who can access folders and resources and with what permission (read, create, update, delete). You also must log in to reach your own data and data shared with you.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/sharing/userguide.md", "raw/user-guide-legacy/views/source/userguide.md", "raw/user-guide-legacy/views/underthehood/userguide.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/access-control.md", "wiki/concepts/resource.md", "wiki/concepts/sharing-pane.md"]
+  },
+  {
+    "n": 19,
+    "question": "How do I delete a resource?",
+    "answer": "New interface: the 2026-11 meeting only plans to move Delete \"out of internal and into the 3 dot menu\"; steps and whether it is done are not documented. Only the old interface has steps (not confirmed for the new interface): you need delete permission and, under Preferences, the Power user and Developer user types. Open the resource, click the Under the Hood icon, hover left of the Refresh icon until a red Remove icon appears, click it, then confirm with the Delete file button. Refresh the browser to see the deletion in the Folder view.",
+    "sources": ["raw/meetings/2026_11_25.md", "raw/user-guide-legacy/views/underthehood/userguide.md", "raw/user-guide-legacy/README.md"],
+    "wiki_pages": ["wiki/index.md", "wiki/concepts/three-dot-menu.md", "wiki/concepts/file-explorer.md", "wiki/concepts/access-control.md"]
+  },
+  {
+    "n": 20,
+    "question": "Why do I need context free functionality?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. The legacy guide says that via context-free functionality you can access and maintain resources within your own account even after navigating to a different Pod. It is reached from the dropdown menu under your Profile photo (top right), or partly by clicking the Solid logo in the header and choosing a tab. No further rationale is given.",
+    "sources": ["raw/user-guide-legacy/README.md"],
+    "wiki_pages": ["wiki/index.md"]
+  }
+]

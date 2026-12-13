@@ -1,0 +1,32 @@
+[
+  {
+    "n": 16,
+    "question": "What new content types can SolidOS display?",
+    "answer": "New interface (meeting of 2026-11-25): the human-readable pane includes HTML, Markdown, JSON, plain text and an iframe (which displays HTML), plus a transcription-ambiguous \"Zocally\" entry. Markdown handling was improved and PDF was redesigned there. Image and video were moved into the human-readable pane but the decision was that they must be moved back into their own separate panes. The sources do not label any of these types explicitly as \"newly added\".",
+    "sources": ["raw/meetings/2026_11_25.md"]
+  },
+  {
+    "n": 17,
+    "question": "Is there a chat functionality in the file explorer?",
+    "answer": "Not documented for the new interface or the file explorer: the file explorer passages (source pane integration, 2026-11-25 meeting) do not mention chat. Only the old interface is documented; not confirmed for the new interface or file explorer. In the legacy databrowser user guide, Chat (a short chat session) and Long Chat (a multi-day chat session) exist as views for resources and as resource types you can create in a folder.",
+    "sources": ["raw/user-guide-legacy/README.md"]
+  },
+  {
+    "n": 18,
+    "question": "Why do I need access to a resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy user guide, access determines what you can do: you can view the contents of folders and data resources to which you have access, navigate data to which you have read access, and delete resources only if you have delete permission. Sharing permissions on a resource can be set to give access to specific users, groups, bots, authenticated agents, trusted applications or everyone. Resources inherit their parent folder's permissions by default.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/sharing/userguide.md", "raw/user-guide-legacy/views/underthehood/userguide.md"]
+  },
+  {
+    "n": 19,
+    "question": "How do I delete a resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy databrowser, you need delete permission on the resource. Navigate to and open the resource, click the Under the Hood icon, hover to the left of the Refresh icon in the displayed panel so the Remove icon appears, click Remove, then confirm by clicking the \"Delete file\" button. Refresh the browser for the deletion to show in the Folder view.",
+    "sources": ["raw/user-guide-legacy/views/underthehood/userguide.md", "raw/user-guide-legacy/README.md"]
+  },
+  {
+    "n": 20,
+    "question": "Why do I need context free functionality?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. In the legacy user guide, context-free functionality lets you access and maintain resources within your own account even if you have navigated to a different Pod. It is reached via the Profile photo dropdown menu (or the Solid logo tabs) and includes your profile, Your stuff (links to private/public things), and Preferences such as managing trusted applications (which must be added to the allowlist before using third-party apps).",
+    "sources": ["raw/user-guide-legacy/README.md"]
+  }
+]

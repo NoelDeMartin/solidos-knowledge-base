@@ -1,0 +1,32 @@
+[
+  {
+    "n": 21,
+    "question": "How does SolidOS decide which pane to show for a selected item?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 22,
+    "question": "Why is there a tree file structure shown on the left side of the file explorer?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. The legacy user guide says the folder and data resources in the root folder are displayed as a tree so you can navigate through the data you can read, by expanding and collapsing folders and data resources. It does not mention a left side placement or the new file explorer. Scope: old interface, legacy user guide.",
+    "sources": ["raw/user-guide-legacy/README.md"]
+  },
+  {
+    "n": 23,
+    "question": "Can I switch to a different pane for the same resource?",
+    "answer": "Only indirectly documented, and the scope is mixed (not clearly new interface). The source-pane README speaks of selecting the Source pane \"as a view of a file\", loading the editor only when Source is selected, and JavaScript files offering and preferring Source. This implies a resource can be viewed through different panes/views, but the passages do not describe a switching control or procedure for the new interface.",
+    "sources": ["raw/docs/source-pane/README.md"]
+  },
+  {
+    "n": 24,
+    "question": "Which mashlib release will contain the docx release?",
+    "answer": "Not documented",
+    "sources": []
+  },
+  {
+    "n": 25,
+    "question": "Why do some files open automatically and some not?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. According to the legacy user guide, if the selected resource is of a well-known type, it is automatically opened in that view; if not, you click the appropriate icon to choose a view. Scope: old interface, legacy user guide.",
+    "sources": ["raw/user-guide-legacy/README.md"]
+  }
+]

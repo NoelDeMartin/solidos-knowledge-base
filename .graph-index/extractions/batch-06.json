@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#24",
+    "sha": "f446d00157af",
+    "entities": [
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"},
+      {"label": "NPM", "taxonomy": null, "kind": "technology"},
+      {"label": "Folder pane", "taxonomy": null, "kind": "pane"},
+      {"label": "solid-panes", "taxonomy": null, "kind": "package"},
+      {"label": "Orchestrator", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Mashlib", "predicate": "relatedTo", "object": "Folder pane", "evidence": "had to publish folder pane then solid panes"},
+      {"subject": "Mashlib", "predicate": "relatedTo", "object": "solid-panes", "evidence": "had to publish folder pane then solid panes"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#25",
+    "sha": "89b4bf144e44",
+    "entities": [
+      {"label": "Solid Symposium", "taxonomy": null, "kind": "release"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#26",
+    "sha": "fca8f38586fe",
+    "entities": [
+      {"label": "Preference view pane", "taxonomy": null, "kind": "pane"},
+      {"label": "Claude", "taxonomy": null, "kind": "technology"}
+    ],
+    "relations": [
+      {"subject": "Preference view pane", "predicate": "relatedTo", "object": "Claude", "evidence": "Using Claude with instructions from the design was impressive"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#27",
+    "sha": "2c854f6c1d04",
+    "entities": [
+      {"label": "Dynamic panes", "taxonomy": null, "kind": "feature"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#28",
+    "sha": "94d0d5386a67",
+    "entities": [],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#29",
+    "sha": "a00254de5d4e",
+    "entities": [
+      {"label": "Staging branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Main branch", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Main branch", "predicate": "relatedTo", "object": "Staging branch", "evidence": "whether to go back to staging, keep staging, or return to the main branch"}
+    ]
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#30",
+    "sha": "13dc4a89300e",
+    "entities": [
+      {"label": "Mashlib", "taxonomy": "Mashlib", "kind": "package"}
+    ],
+    "relations": []
+  },
+  {
+    "chunk_id": "raw/meetings/2026_11_25.md#31",
+    "sha": "0555e4418309",
+    "entities": [
+      {"label": "Staging branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Main branch", "taxonomy": null, "kind": "concept"},
+      {"label": "Release branch", "taxonomy": null, "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Main branch", "predicate": "replaces", "object": "Staging branch", "evidence": "development moves from staging to main"},
+      {"subject": "Release branch", "predicate": "replaces", "object": "Main branch", "evidence": "Instead of main being the stable release branch, a dedicated release branch holds releases"}
+    ]
+  }
+]

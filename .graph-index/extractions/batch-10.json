@@ -1,0 +1,148 @@
+[
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#8",
+    "sha": "5a146115acf4",
+    "entities": [
+      {"label": "Container", "taxonomy": "Container", "kind": "concept"},
+      {"label": "Source pane", "taxonomy": "SourcePane", "kind": "pane"},
+      {"label": "Turtle", "taxonomy": null, "kind": "content-type"},
+      {"label": "JSON", "taxonomy": null, "kind": "content-type"},
+      {"label": "ShEx", "taxonomy": null, "kind": "content-type"},
+      {"label": "SHACL shapes", "taxonomy": null, "kind": "content-type"},
+      {"label": "Dokieli", "taxonomy": null, "kind": "pane"},
+      {"label": ".html extension", "taxonomy": null, "kind": "concept"},
+      {"label": "Create access", "taxonomy": null, "kind": "concept"},
+      {"label": "Address Book", "taxonomy": null, "kind": "pane"},
+      {"label": "Note Pad", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": [
+      {"subject": "Source pane", "predicate": "renders", "object": "Turtle",
+        "evidence": "Create a text files (e.g., Turtle, JSON, RDF, ShEx and SHACL shapes, etc.)"},
+      {"subject": "Source pane", "predicate": "renders", "object": "JSON",
+        "evidence": "Create a text files (e.g., Turtle, JSON, RDF, ShEx and SHACL shapes, etc.)"},
+      {"subject": "Source pane", "predicate": "renders", "object": "ShEx",
+        "evidence": "Create a text files (e.g., Turtle, JSON, RDF, ShEx and SHACL shapes, etc.)"},
+      {"subject": "Source pane", "predicate": "renders", "object": "SHACL shapes",
+        "evidence": "Create a text files (e.g., Turtle, JSON, RDF, ShEx and SHACL shapes, etc.)"},
+      {"subject": "Dokieli", "predicate": "requires", "object": ".html extension",
+        "evidence": "The filename extension of Dokieli documents must be"},
+      {"subject": "Container", "predicate": "requires", "object": "Create access",
+        "evidence": "create new folders and data within any Pod folder to which you have create access"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#9",
+    "sha": "a387aabdc074",
+    "entities": [
+      {"label": "Under the Hood", "taxonomy": null, "kind": "pane"},
+      {"label": "Delete permission", "taxonomy": null, "kind": "concept"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Resource", "predicate": "requires", "object": "Delete permission",
+        "evidence": "delete existing folder and data resources on which you have delete permission"},
+      {"subject": "Under the Hood", "predicate": "relatedTo", "object": "Resource",
+        "evidence": "delete existing folder and data resources on which you have delete permission via the"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#10",
+    "sha": "cd8bd6af244b",
+    "entities": [
+      {"label": "Context-free functionality", "taxonomy": null, "kind": "feature"},
+      {"label": "SolidOS", "taxonomy": "SolidOS", "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Context-free functionality", "predicate": "partOf", "object": "SolidOS",
+        "evidence": "Via SolidOS, you can access and maintain resources within your account"},
+      {"subject": "Context-free functionality", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "even if you have navigated to a different Pod"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#11",
+    "sha": "f90f712a5e57",
+    "entities": [
+      {"label": "Show your profile", "taxonomy": null, "kind": "action"},
+      {"label": "Profile view", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": [
+      {"subject": "Show your profile", "predicate": "uses", "object": "Profile view",
+        "evidence": "Your public profile is displayed in the"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#12",
+    "sha": "2a1210d3f3c3",
+    "entities": [
+      {"label": "Private things", "taxonomy": null, "kind": "feature"},
+      {"label": "Public things", "taxonomy": null, "kind": "feature"},
+      {"label": "Resource", "taxonomy": "Resource", "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Private things", "predicate": "renders", "object": "Resource",
+        "evidence": "links to the resources to be displayed in the Private things and/or Public things panels"},
+      {"subject": "Public things", "predicate": "renders", "object": "Resource",
+        "evidence": "links to the resources to be displayed in the Private things and/or Public things panels"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#13",
+    "sha": "abbf4a990327",
+    "entities": [
+      {"label": "Preferences view", "taxonomy": null, "kind": "pane"},
+      {"label": "Role", "taxonomy": null, "kind": "concept"},
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"},
+      {"label": "Delete your Solid account", "taxonomy": null, "kind": "action"}
+    ],
+    "relations": [
+      {"subject": "Role", "predicate": "partOf", "object": "Preferences view",
+        "evidence": "via the Preferences view"},
+      {"subject": "Trusted application", "predicate": "partOf", "object": "Preferences view",
+        "evidence": "via the Preferences view"},
+      {"subject": "Delete your Solid account", "predicate": "partOf", "object": "Preferences view",
+        "evidence": "via the Preferences view"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#14",
+    "sha": "fe2ca8733168",
+    "entities": [
+      {"label": "Role", "taxonomy": null, "kind": "concept"},
+      {"label": "Developer", "taxonomy": null, "kind": "role"},
+      {"label": "Power User", "taxonomy": null, "kind": "role"},
+      {"label": "Data view", "taxonomy": null, "kind": "pane"},
+      {"label": "Note Pad", "taxonomy": null, "kind": "pane"},
+      {"label": "Meeting", "taxonomy": null, "kind": "pane"}
+    ],
+    "relations": [
+      {"subject": "Developer", "predicate": "partOf", "object": "Role",
+        "evidence": "you can select one or more role(s) that provide access to advanced views"},
+      {"subject": "Power User", "predicate": "partOf", "object": "Role",
+        "evidence": "you can select one or more role(s) that provide access to advanced views"},
+      {"subject": "Developer", "predicate": "renders", "object": "Data view",
+        "evidence": "View Data, N3, and RDF views of the data"},
+      {"subject": "Power User", "predicate": "renders", "object": "Note Pad",
+        "evidence": "View additional SolidOS views such as"},
+      {"subject": "Power User", "predicate": "renders", "object": "Meeting",
+        "evidence": "View additional SolidOS views such as"}
+    ]
+  },
+  {
+    "chunk_id": "raw/user-guide-legacy/README.md#15",
+    "sha": "4dea4b0fae2b",
+    "entities": [
+      {"label": "Trusted application", "taxonomy": null, "kind": "concept"},
+      {"label": "Allowlist", "taxonomy": null, "kind": "concept"},
+      {"label": "Pod", "taxonomy": "Pod", "kind": "concept"}
+    ],
+    "relations": [
+      {"subject": "Trusted application", "predicate": "registeredIn", "object": "Allowlist",
+        "evidence": "you need to add them to the allowlist"},
+      {"subject": "Trusted application", "predicate": "relatedTo", "object": "Pod",
+        "evidence": "list them as trusted to access data within your Pod"}
+    ]
+  }
+]

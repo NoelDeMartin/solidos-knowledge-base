@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "question": "In the current release, from the Databrowser, how do I get to the files and folders in my pod?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface (the new-interface route is not documented). In the legacy guide: click the Solid logo to show the Home view, then open the Folder view (view icons sit just below the header). The folders and data resources of the root folder appear as a tree that you navigate by expanding and collapsing. Alternatively, choose \"Your storage\" from the dropdown menu (opened by clicking your profile image, top right), which shows a folder view of your own WebID's storage. You must be logged in, and you only see what you have read permission for.",
+    "sources": ["raw/user-guide-legacy/README.md"],
+    "wiki_pages": ["wiki/concepts/file-tree.md", "wiki/concepts/storage-menu-item.md", "wiki/concepts/storage.md", "wiki/known-issues.md", "wiki/faq.md"]
+  },
+  {
+    "n": 2,
+    "question": "Does the current mashlib version display all my storages?",
+    "answer": "Not documented for the current mashlib version or the new interface (the sources only record that mashlib 3.7.2 was published; nothing says how it displays storages). Only the old interface is documented; not confirmed for the new interface: there, \"Your storage\" always shows just the storage of your own WebID, not all storages. Further storages are displayed only if you add extra `space:storage` triples to your WebID profile, or log in at another person's Pod and authorize it; only resources readable with your WebID are shown.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/meetings/2026_11_25.md"],
+    "wiki_pages": ["wiki/concepts/mashlib.md", "wiki/concepts/storage.md", "wiki/concepts/storage-menu-item.md", "wiki/known-issues.md"]
+  },
+  {
+    "n": 3,
+    "question": "How do I display more of my own storages in SolidOS?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Two options: (1) Add more triples with the predicate `space:storage` to your WebID profile document (profile/card), e.g. `:me space:storage <https://suser.solidcommunity.net> .`; the full predicate URI is `<http://www.w3.org/ns/pim/space#storage>`, so check the prefix. (2) Navigate to the other Pod and log in; you are prompted to authorize that Pod to access your Pod, and if you authorize it, its store appears as a new option in the dropdown header menu. Only resources readable with your WebID are visible.",
+    "sources": ["raw/user-guide-legacy/README.md"],
+    "wiki_pages": ["wiki/concepts/storage.md", "wiki/concepts/storage-menu-item.md", "wiki/faq.md"]
+  },
+  {
+    "n": 4,
+    "question": "How can I view a private resource?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Log in (Log in button, choose identity provider, enter credentials); after login you can view all data in the Pod to which you have read permission. Navigate to the folder (Folder view) and open the resource with its expand icon. Resources you defined as private are also linked in the \"Private things\" panel (\"Your stuff\") for easy access. If you lack read access, the owner must grant it through the Sharing view.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/sharing/userguide.md"],
+    "wiki_pages": ["wiki/concepts/access-control.md", "wiki/concepts/pod.md", "wiki/concepts/file-tree.md", "wiki/concepts/sharing-pane.md"]
+  },
+  {
+    "n": 5,
+    "question": "Why can I not access someone's resource in their storage?",
+    "answer": "Only the old interface is documented; not confirmed for the new interface. Likely causes per the legacy guide: you are not logged in or lack read permission (you only see data you may read, and the owner controls access via the Sharing view); or, when viewing another person's Pod, the origin of that Pod has not been added as a trusted app on your own profile, or you have not authorized that Pod to access your Pod when prompted at login. Developer/PowerUser features there also need your preferences file (often /settings/prefs.ttl) to be world-readable.",
+    "sources": ["raw/user-guide-legacy/README.md", "raw/user-guide-legacy/views/sharing/userguide.md"],
+    "wiki_pages": ["wiki/concepts/access-control.md", "wiki/concepts/pod.md", "wiki/concepts/storage.md", "wiki/concepts/sharing-pane.md"]
+  }
+]

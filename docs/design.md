@@ -39,6 +39,7 @@ Everything below is added on top of that.
 - **A citation for every factual claim.** Exact details are answered by following the citation to the raw file.
 - **Scoped contradictions.** Version and period fields (`x-solidos-scope`). Only same-scope conflicts count as errors, and the most specific scope wins.
 - **Interface scope.** Pages record whether they describe the new interface, the old one, or a mix. The new interface is released, but some panes are not updated yet, so this is tracked per pane.
+- **Answer scope.** If the sources answer a question for the new interface, only that answer is given. If only old-interface material answers it, the answer says so explicitly and still gives it, even if it may no longer be correct. "Not documented" is used only when no source answers it for either interface. Rule text: `AGENTS.md` section 9.
 - **Separate roles.** Fast router, stronger writer, read-only query agent, linter.
 - **Stability test.** Ingest the same sources three times and diff the results.
 - **Two kinds of lint.** Scripted mechanical checks versus AI judgment checks.

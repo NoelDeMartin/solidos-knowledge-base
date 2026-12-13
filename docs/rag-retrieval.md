@@ -61,6 +61,19 @@ Measured with `scripts/rag_recall.py` on the 25 pilot questions: 20 have text in
 - **Answer quality:** by a rough manual scoring against the expected answers, dense scored 15 correct, 6 partial and 4 wrong, and hybrid scored 16, 7 and 2. One run per setup, and the questions guided the design, so treat this as a signal, not a result.
 - **Cost:** about the same, because the model reads the same number of passages (about 50 to 60 credits for the answering step).
 
+## Answer run (dense against hybrid)
+
+Script: `scripts/answer_run.py`. Results go to `reports/answer-runs/` (untracked). The 25 pilot questions are answered under both modes with the same prompt and model, so only retrieval differs.
+
+1. `prepare` retrieves once per question (top 5) and writes the frozen inputs (`inputs/<mode>-<n>.md`, five questions each) and `freeze.json` (git head, `raw/` commit, embedding model, prompt, a hash of the question list).
+2. Each input file is answered by a separate agent session that may read only that file. It never sees the expected answers or the other mode. Confinement is by instruction, not enforced. Answers are saved as `answers/<mode>-<n>.json` with the sources cited.
+3. `collect` checks that every question has an answer and that the question text is unchanged, then shuffles the two answers per question into `blind-answers.md` (labels A and B) and writes the label key to `key.json`, which is not opened until scoring is finished.
+4. `scripts/answers_to_xlsx.py` adds the blind sheet "Blind answers" to the pilot workbook, with a category dropdown per answer. After scoring, the mode columns are filled from the key.
+
+**Answer-scope rule.** The prompt contains the rule from `AGENTS.md` section 9: give only the new-interface answer if there is one; if only old-interface material answers the question, say so explicitly and still answer; say "Not documented" only when neither interface has an answer.
+
+**Limits.** The answering model is the harness default and is not pinned. Tokens and time per answer are not recorded, so cost is not measured. Scoring is done by a human, blind, per `comparison-protocol.md` section 8.
+
 ## What neither mode fixes
 
 - Evidence that is not in `raw/` (for example no source names the release that will contain docx).

@@ -28,6 +28,7 @@ Optional fourth system, if the plain RAG result looks weak: **RAG with query dec
 | Question wording | Exactly as written in the workbook, character for character |
 | Source corpus | The same `raw/` snapshot for the wiki build and the RAG index, frozen by commit hash |
 | Answer format | Short answer, then the sources used (file paths), or the words "Not documented" |
+| Answer scope | The answer-scope rule of `AGENTS.md` section 9 is part of every system's prompt: new-interface answer only if there is one; if only old-interface material exists, say so and still answer; "Not documented" only when neither interface has an answer |
 
 The wiki **writer** model used to build the wiki may differ from the answering model. Record which was used.
 
@@ -38,7 +39,7 @@ The wiki **writer** model used to build the wiki may differ from the answering m
 - Chunk `raw/` files by Markdown heading first, then by size: about 500 to 800 tokens with about 100 tokens overlap. `DECIDE`
 - Embed with one embedding model, store in a simple local index.
 - Retrieve top 5 passages per question (a trial at 8 found the same evidence chunks as 5). Retrieval is hybrid: embeddings plus BM25 keyword search, merged by reciprocal rank fusion (`--mode dense` for embeddings only). How both modes work and how they differ: [rag-retrieval.md](rag-retrieval.md). `DECIDE`
-- Prompt: "Answer using only the passages below. Give the file paths you used. If the passages do not answer the question, say 'Not documented'."
+- Prompt: "Answer using only the passages below. Give the file paths you used. If the passages do not answer the question, say 'Not documented'." Followed by the answer-scope rule (see the table in section 3).
 
 Do **not** tune the RAG per question. Tune once on one or two practice questions that are not in the set, then freeze.
 
@@ -79,6 +80,7 @@ Do **not** tune the RAG per question. Tune once on one or two practice questions
 ## 8. Scoring
 
 - Use the seven categories on the Scoring sheet. Apply them with the rule "most serious category wins".
+- **Outdated and the answer-scope rule.** Outdated means old-interface material presented as the answer to a new-interface question. An answer that says explicitly that only the old interface is documented follows the answer-scope rule and is not Outdated: score it Correct or Partly correct against the expected answer.
 - **Blind:** copy all answers into one list with random labels (A, B, C), shuffled per question. Keep the label-to-system key somewhere separate until all scoring is done.
 - Score all three answers to a question in one sitting, then move to the next question.
 - For 5 questions, have a second person score independently and compare. Disagreements show which categories are ambiguous.

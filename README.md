@@ -16,32 +16,33 @@ See the `raw` forlder.
 #### What was done
 
 ##### LLM Wiki
-* see branch: `ingest`
-* I tried LLM wiki setup in 3 ways with a lower level model only, with a more powerful one and a combination of two. Details in `reports/ingest-comaprison.md`. The combined one is better also according to research.
+* see branch: `ingest3`
+* I tried LLM wiki setup in 3 ways with a lower level model only, with a more powerful one and a combination of two. Details in [`reports/ingest-comaprison.md`](/reports/ingest-comparison.md). The combined one is better also according to research.
 
 ##### RAG
 * see branch `rag1`
 * I ended up using a hybrid approach which also uses the usual cosine distance and keyword search (BM25) merged with RRG (reciprocal rank fusion) because the results were slightly better and costs seemsed to be the same. (probably not the case in production?!)
 
+##### Graph RAG
+* see branch `rag2-graph`
+* The graph is created by having the LLM read each chunk of the raw/ files and extract entities and relations from a fixed list, each with a verbatim evidence quote that a script checks against the chunk, and then merging them with the concepts from taxonomy.ttl into one graph.
+
 ### Conclusion
 To make a good enough evaluation I had 26 questions to answer.
 
-| Summary | LLM Wiki | Plain RAG | LLM alone |
-|---|---|---|---|
-| Total scored | 25 | 25 | 25 |
-| Harmful (Invented + Wrong + Outdated) | 1 | 3 | 4 |
-| Useful (Correct + Correctly not documented) | 16 | 15 | 9 |
+| Category | LLM wiki | Hybrid RAG | Graph RAG | LLM alone |
+|---|---|---|---|---|
+| **Useful** (Correct + Correctly not documented) | **17 (68%)** | **13 (52%)** | **13 (52%)** | **9** |
+| **Harmful** (Wrong + Outdated + Invented) | **1 (4%)** | **3 (12%)** | **3 (12%)** | **4** |
 
-* see [`reports/SolidOS_wiki_pilot_questions_and_answers_scored.md`] and full list of question in `reports`
+See [`reports/final-evaluation.md`](/reports/final-evaluation.md) and full list of question in [`reports/SolidOS_wiki_pilot_questions_and_answers_scored.xls`](/reports/SolidOS_wiki_pilot_questions_and_answers_scored.xlsx)
 
 Cost (from `answering-question-comparison.md`): wiki ingest was about 112 credits (88.3 + 23.4). RAG was 109.3 credits, or 82.2 for the hybrid. The cost is about the same, so quality and safety should decide.
 
 The things is: LLM wki requires a lot of upfront processing and less token usage upon query which might fit our needs better since we do not have a SolidOS AI subscription so what we will implement has to be a bring your own model/subscription. And it should work and give good result also when used with a low model. 
 Also, the SolidOS documentation is a finite stack of resources (we shall see about integrating chat or not) so maybe it will not grow out of proportions and have performance issues.
 
-* a TODO is to further experiment with hybrid approaches and with storing the wiki on the Pod.
-
-## Onto the LLM wiki approach
+## Onto the Context Engineering task
 
 The goal is to keep a durable, reviewable record of:
 - project concepts and terminology

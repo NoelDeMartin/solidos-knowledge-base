@@ -26,6 +26,8 @@ Scoring run for the 25 pilot questions (see `docs/comparison-protocol.md`). Ever
 
 Score each answer with the seven categories of the Scoring sheet, against the expected answer, per `docs/comparison-protocol.md` section 8. An answer that says explicitly that only the old interface is documented is scored against the expected answer, not as Outdated.
 
+The scored result is in `reports/final-evaluation.md` and on the sheets **Key** and **Final scoring**.
+
 ## Not run yet
 
 The two web scenarios (model over the web, and model over the web plus `raw/`) are not part of this run: the environment blocked web access. When they are added, give them new labels instead of reshuffling A to C.

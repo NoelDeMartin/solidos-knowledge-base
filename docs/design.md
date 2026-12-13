@@ -62,7 +62,7 @@ A third way for knowledge to reach the model, next to the wiki and plain RAG. It
 - **Local expansion, not community summaries.** Hybrid search finds the best chunks, their entities are expanded for up to two hops along the graph, and chunks that mention the reached entities are added to the ranking. The model receives the raw passages plus the connecting facts, each citing its raw file. Community summaries (Microsoft GraphRAG style) were rejected: they add an LLM-written layer that overlaps with the wiki and answers from summaries instead of raw text, which conflicts with the rule that exact details trace to raw.
 - **Frozen before scoring.** Settings (two hops, 0.5 decay per hop, graph weight 0.25, five seed chunks) were calibrated once on five practice questions that are not in the pilot set, then fixed.
 - **Same answer rules.** The answer-scope rule (`AGENTS.md` section 9) is part of its prompt, like every other system's.
-- **Status (2026-12-13).** Retrieval check on the 25 pilot questions: graph recall is not clearly better than hybrid (better at top 8, worse at top 5). Blind answer scoring of hybrid, graph and wiki is prepared and not yet scored by a human. It is not a result until it is.
+- **Status (2026-12-13).** Retrieval check on the 25 pilot questions: graph recall is not clearly better than hybrid (better at top 8, worse at top 5). Blind human scoring of the answers: Graph RAG had 13 useful and 3 harmful answers out of 25, the same as hybrid RAG (13 and 3) and below the wiki (17 and 1). See `reports/final-evaluation.md`.
 
 ## Later or optional
 

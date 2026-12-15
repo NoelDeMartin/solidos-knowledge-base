@@ -11,3 +11,51 @@ Use `raw/` and preserve provenance. Avoid mutating original data without documen
 ## Where do I record a decision?
 
 Write a dated decision summary under `wiki/decisions/`.
+
+## SolidOS questions
+
+Answers summarise the concept pages; follow the citations for exact wording. Scope: the 2026-11-25 team meeting is period 2026-11, new interface; the legacy guide is the old interface.
+
+### What is a pane, and how are panes registered?
+
+A pane is a view in the Databrowser (the legacy guide says "view"). In the meeting it is described as an interface of name, icon, label and render function; panes are registered with the pane registry at compile time or at runtime through dynamic imports. [src: raw/meetings/2026_11_25.md] [src: raw/user-guide-legacy/appendix/userroles.md] See [Pane](concepts/pane.md).
+
+### What are the three prototype ways to register a dynamic pane, and what is the caveat?
+
+A panes CLI switch at server startup, a query string with a pane URL, and a tool index. The query-string method was acknowledged as a security problem, acceptable for prototyping; a uniform, secure approach was not yet done. Scope: 2026-11, new interface. [src: raw/meetings/2026_11_25.md] See [Pane](concepts/pane.md) and [Pane selection](concepts/pane-selection.md).
+
+### Why were the image and video panes restored as separate panes?
+
+A maintainer explained the human-readable pane is meant for things the browser can handle by itself (via iframe), while the browser does not handle video well. The decision was to move image and video back into their own panes and postpone merging until dynamic panes are worked on. Scope: 2026-11, new interface. [src: raw/meetings/2026_11_25.md] See [Video pane](concepts/video-pane.md), [Image pane](concepts/image-pane.md).
+
+### What stays in the human-readable pane, and what happens to Word (.docx)?
+
+Markdown and PDF improvements stay in the human-readable pane for now. The key decisions say docx rendering should move to a dedicated office pane in a separate branch, outside the grant work goal; the detailed discussion records it as a proposal needing more discussion. Scope: 2026-11, new interface. [src: raw/meetings/2026_11_25.md] See [Human-readable pane](concepts/human-readable-pane.md).
+
+### What did "Your storage" show, and how was another storage added?
+
+Old interface only: "Your storage" is a dropdown item that opens a folder view of the storage of the user's own WebID. Another storage can be added through a `space:storage` triple in the profile, or appears after logging in to that Pod and authorizing access. The label used in the new interface is not documented. [src: raw/user-guide-legacy/README.md] See [Storage menu item](concepts/storage-menu-item.md).
+
+### How does the source pane plug into the file explorer, and what if the editor fails to start?
+
+The pane returns a headless `source-pane-source-provider`, loads `SourceEditorCard` only when Source is selected, and is mounted beneath `solid-ui-file-explorer-provider`. If the lazy-loaded editor fails, an error state with a user-triggered "Try again" action is shown; it never reloads automatically and the file is unchanged. Scope: source-pane README, mixed interface. [src: raw/docs/source-pane/README.md] See [Source pane](concepts/source-pane.md), [File explorer provider](concepts/file-explorer-provider.md).
+
+### Why is Source preferred for JavaScript files?
+
+The README says `.js`, `.mjs` and `.cjs` files offer and prefer Source even when the server omits MIME metadata or types the file as an LDP container. Scope: mixed interface. [src: raw/docs/source-pane/README.md] See [Source pane](concepts/source-pane.md), [Pane selection](concepts/pane-selection.md).
+
+### Which sharing groups did the old Sharing view have, and which are being renamed?
+
+Old interface: Owners, Editors, Posters, Submitters and Viewers. [src: raw/user-guide-legacy/views/sharing/userguide.md] The 2026-11 notes list renames Poster to Commenter, Submitter to Appender and Owner Lock to Admin; whether they are done is not documented. [src: raw/meetings/2026_11_25.md] See [Sharing pane](concepts/sharing-pane.md).
+
+### How did the legacy guide decide which views a user sees?
+
+Well-known resource types open automatically in their view; otherwise the user clicks the icon. The views offered depend on the resource type and the user's selected role(s). Scope: old interface. [src: raw/user-guide-legacy/README.md] [src: raw/user-guide-legacy/appendix/userroles.md] See [Pane selection](concepts/pane-selection.md).
+
+### When is release 3.2.0 due, and what is the "320 next" tag?
+
+No date is documented. The next release (3.2.0) comes only when the file explorer is completely finished; release-plan tickets for it are tagged "320 next". A maintainer objected that tagging everything 3.2.0 could block a 3.1.x fix release. Scope: 2026-11. [src: raw/meetings/2026_11_25.md] See [File explorer](concepts/file-explorer.md), [mashlib](concepts/mashlib.md).
+
+### Why make staging the default branch, and what is still open?
+
+The decision is to make staging the default branch on GitHub for all repositories after a few more days of checking side effects: PRs from newcomers target staging automatically and Dependabot works against default branches. Open: whether tags and automatic release notes still work, and which branches are connected to GitHub Pages. Scope: 2026-11. [src: raw/meetings/2026_11_25.md]

@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # sourceType values do not need to match the exact raw folder structure, but a small mapping helps.
-# sourceType values are: documentation, legacy (for older content), meeting
+# sourceType values are: documentation, legacy (for older content), meeting, issue (GitHub issues of a repo)
 
 # updateSchedule values can be: manual-review, on-change, weekly, monthly, quarterly
 
@@ -81,6 +81,8 @@ source:solidos-repo-docs a wiki:Source ;
   dcterms:description "Manually written SolidOS spanning topics."@en ;
   dcterms:source <https://github.com/SolidOS/solidos/tree/main/documentation> ;
   dcterms:source <https://github.com/SolidOS/solidos/blob/main/README.md> ;
+  dcterms:source <https://github.com/SolidOS/solidos/wiki> ;
+  dcterms:source <https://github.com/SolidOS/solidos/discussions> ;
   dcterms:publisher "SolidOS team" ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
@@ -102,9 +104,9 @@ source:solidos-repo-release-how-to a wiki:Source ;
 source:solidos-user-guide a wiki:Source ;
   dcterms:title "SolidOS user guide"@en ;
   dcterms:description "The repo that holds the User Guides"@en ;
-  dcterms:source <https://github.com/SolidOS/userguide> ;
+  dcterms:source <https://github.com/SolidOS/userguide/tree/9b7b02b7a0df5e910f6d818f7669b1ea3312454f> ;
   dcterms:publisher "SolidOS team" ;
-  wiki:sourceType "documentation" ;
+  wiki:sourceType "legacy" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
   dcterms:modified "2026-12-07"^^xsd:date ;
@@ -268,4 +270,180 @@ source:source-pane-repo a wiki:Source ;
   wiki:updateSchedule "manual-review" ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/source-pane> .
+
+source:solidos-issues a wiki:Source ;
+  dcterms:title "solidos issues"@en ;
+  dcterms:description "GitHub issues of the solidos repository."@en ;
+  dcterms:source <https://github.com/SolidOS/solidos/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solidos/issues> .
+
+source:solidos-user-guide-issues a wiki:Source ;
+  dcterms:title "userguide issues"@en ;
+  dcterms:description "GitHub issues of the userguide repository."@en ;
+  dcterms:source <https://github.com/SolidOS/userguide/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/userguide/issues> .
+
+source:activitystreams-pane-issues a wiki:Source ;
+  dcterms:title "activitystreams-pane issues"@en ;
+  dcterms:description "GitHub issues of the activitystreams-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/activitystreams-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/activitystreams-pane/issues> .
+
+source:chat-pane-issues a wiki:Source ;
+  dcterms:title "chat-pane issues"@en ;
+  dcterms:description "GitHub issues of the chat-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/chat-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/chat-pane/issues> .
+
+source:contacts-pane-issues a wiki:Source ;
+  dcterms:title "contacts-pane issues"@en ;
+  dcterms:description "GitHub issues of the contacts-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/contacts-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/contacts-pane/issues> .
+
+source:folder-pane-issues a wiki:Source ;
+  dcterms:title "folder-pane issues"@en ;
+  dcterms:description "GitHub issues of the folder-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/folder-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/folder-pane/issues> .
+
+source:issue-pane-issues a wiki:Source ;
+  dcterms:title "issue-pane issues"@en ;
+  dcterms:description "GitHub issues of the issue-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/issue-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/issue-pane/issues> .
+
+source:profile-pane-issues a wiki:Source ;
+  dcterms:title "profile-pane issues"@en ;
+  dcterms:description "GitHub issues of the profile-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/profile-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/profile-pane/issues> .
+
+source:markdown-pane-issues a wiki:Source ;
+  dcterms:title "markdown-pane issues"@en ;
+  dcterms:description "GitHub issues of the markdown-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/markdown-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/markdown-pane/issues> .
+
+source:mashlib-issues a wiki:Source ;
+  dcterms:title "mashlib issues"@en ;
+  dcterms:description "GitHub issues of the mashlib repository."@en ;
+  dcterms:source <https://github.com/SolidOS/mashlib/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/mashlib/issues> .
+
+source:meeting-pane-issues a wiki:Source ;
+  dcterms:title "meeting-pane issues"@en ;
+  dcterms:description "GitHub issues of the meeting-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/meeting-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/meeting-pane/issues> .
+
+source:pane-registry-issues a wiki:Source ;
+  dcterms:title "pane-registry issues"@en ;
+  dcterms:description "GitHub issues of the pane-registry repository."@en ;
+  dcterms:source <https://github.com/SolidOS/pane-registry/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/pane-registry/issues> .
+
+source:solid-logic-issues a wiki:Source ;
+  dcterms:title "solid-logic issues"@en ;
+  dcterms:description "GitHub issues of the solid-logic repository."@en ;
+  dcterms:source <https://github.com/SolidOS/solid-logic/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solid-logic/issues> .
+
+source:solid-panes-issues a wiki:Source ;
+  dcterms:title "solid-panes issues"@en ;
+  dcterms:description "GitHub issues of the solid-panes repository."@en ;
+  dcterms:source <https://github.com/SolidOS/solid-panes/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solid-panes/issues> .
+
+source:solid-ui-issues a wiki:Source ;
+  dcterms:title "solid-ui issues"@en ;
+  dcterms:description "GitHub issues of the solid-ui repository."@en ;
+  dcterms:source <https://github.com/SolidOS/solid-ui/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/solid-ui/issues> .
+
+source:source-pane-issues a wiki:Source ;
+  dcterms:title "source-pane issues"@en ;
+  dcterms:description "GitHub issues of the source-pane repository."@en ;
+  dcterms:source <https://github.com/SolidOS/source-pane/issues> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "issue" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "weekly" ;
+  dcterms:modified "2026-12-15"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/source-pane/issues> .
 

@@ -9,9 +9,11 @@ sources:
     id: source-pane-readme
   - resource: ../../raw/user-guide-legacy/README.md
     id: legacy-user-guide
+  - resource: ../../raw/docs/solid-panes/docs/navigation-design.md
+    id: navigation-design
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-15T18:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#FileExplorer
@@ -29,6 +31,7 @@ The raw sources do not define the file explorer or list its features. They show 
 - **Meeting, 2026-11 (new interface):** finishing the file explorer is on the list of next steps for the NLnet grant; the team is “full steam ahead” on it, estimated at about 1–2 months. [src: raw/meetings/2026_11_25.md]
 - **Release gate:** the next release (3.2.0) is to happen only when the file explorer is completely finished, and tickets for it are tagged “320 next”. [src: raw/meetings/2026_11_25.md]
 - **Source-pane README (mixed interface):** the source pane returns a headless provider that is mounted beneath `solid-ui-file-explorer-provider` using `composeExplorer`, so that the provider and the editor card share the store, resource URI and editor registration contract. [src: raw/docs/source-pane/README.md]
+- **Navigation design (mixed interface):** the "file explorer header" is shown or hidden by pure rules: never for profile, friends, preferences or dashboard panes, never over the folder pane (which supplies its own storage header or navbar), never for root resources or WebIDs, and for account-menu views and panes with their own subject only when the URL is inside the viewer's own pod; indexed subjects (a container resolving to `index.ttl#this`) have none. See [Navigation in solid-panes](../analyses/navigation.md). [src: raw/docs/solid-panes/docs/navigation-design.md]
 - **Legacy guide (old interface):** the guide does not use the term; its Folder view displays the resources within the container in a tree. Whether the file explorer replaces that view is not documented. [src: raw/user-guide-legacy/README.md]
 - **Open:** the meeting’s technical topics list items such as moving Delete into the 3 dot menu and showing folders and files based on permissions, but the meeting text does not say that they belong to the file explorer. [src: raw/meetings/2026_11_25.md]
 
@@ -40,3 +43,4 @@ Narrower: [Pane](pane.md), [File explorer provider](file-explorer-provider.md), 
 - `raw/meetings/2026_11_25.md` — The meeting makes finishing the file explorer a release priority; its other topics (Delete, 3 dot menu) are not explicitly tied to the explorer. [src: raw/meetings/2026_11_25.md]
 - `raw/docs/source-pane/README.md` — The README describes mounting Source under the file-explorer provider. [src: raw/docs/source-pane/README.md]
 - `raw/user-guide-legacy/README.md` — The guide describes the old Folder view as a tree for navigating folders and data resources. [src: raw/user-guide-legacy/README.md]
+- `raw/docs/solid-panes/docs/navigation-design.md` — Defines when the file explorer header is shown. [src: raw/docs/solid-panes/docs/navigation-design.md]

@@ -7,9 +7,13 @@ sources:
     id: meeting-2026-11-25
   - resource: ../../raw/user-guide-legacy/views/sharing/userguide.md
     id: legacy-sharing-view
+  - resource: ../../raw/docs/solid-panes/README.md
+    id: solid-panes-readme
+  - resource: ../../raw/docs/solid-panes/docs/VisualLanguage.html
+    id: visual-language
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-15T18:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#SharingPane
@@ -31,6 +35,10 @@ The legacy guide (old interface) describes a Sharing view that displays and upda
 - Other: a configurable PeopleSearch web component, a translation document, user documentation under solid-ui documentation, and a “Manage Access” item (only friends and contacts, public/private for add, “NO CATALOG”). [src: raw/meetings/2026_11_25.md]
 - Open design item: ownership (a state can sometimes also be an owner) is to be put up for community discussion on different ACP levels. [src: raw/meetings/2026_11_25.md]
 
+**solid-panes README (mixed interface)**
+- The README lists "A Sharing pane to control the Access Control Lists for any object or folder" among the available panes. [src: raw/docs/solid-panes/README.md]
+- The visual-language design document describes dragging a person, a group or both into the Sharing control to give access, and dragging them between roles until they have the right form of access. [src: raw/docs/solid-panes/docs/VisualLanguage.html]
+
 **Legacy guide (old interface)** — the Sharing view
 - It shows, for a folder or data resource, the groups Owners, Editors, Posters, Submitters and Viewers with their members and permissions. [src: raw/user-guide-legacy/views/sharing/userguide.md]
 - By default resources inherit the permissions of the parent folder; separate sharing is set with a dedicated button and reset with “Stop specific sharing for this folder/file”. [src: raw/user-guide-legacy/views/sharing/userguide.md]
@@ -44,3 +52,5 @@ Also known as: Manage Access (new interface); Sharing tool; Sharing view (old in
 ## Source map
 - `raw/meetings/2026_11_25.md` — The meeting discusses the Sharing pane, Manage Access, folder-versus-contents defaults, and open design items. [src: raw/meetings/2026_11_25.md]
 - `raw/user-guide-legacy/views/sharing/userguide.md` — The legacy guide describes sharing settings and permissions for folders and data resources. [src: raw/user-guide-legacy/views/sharing/userguide.md]
+- `raw/docs/solid-panes/README.md` — Lists the Sharing pane among the available panes. [src: raw/docs/solid-panes/README.md]
+- `raw/docs/solid-panes/docs/VisualLanguage.html` — Describes drag and drop of people and groups into the Sharing control. [src: raw/docs/solid-panes/docs/VisualLanguage.html]

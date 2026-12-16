@@ -9,9 +9,11 @@ sources:
     id: source-pane-readme
   - resource: ../../raw/user-guide-legacy/README.md
     id: legacy-user-guide
+  - resource: ../../raw/docs/solid-panes/docs/conventions.md
+    id: data-conventions
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-15T18:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#ContentType
@@ -30,6 +32,7 @@ The raw sources do not define “content type”, but all three use it to decide
 - **Source-pane README (mixed interface):** JavaScript files (`.js`, `.mjs`, `.cjs`) offer and prefer Source even when a server omits MIME metadata or erroneously types the file as an LDP container. [src: raw/docs/source-pane/README.md]
 - **Meeting, 2026-11 (new interface):** a maintainer said the human-readable pane was meant to contain only text content types (HTML and text), and docx was questioned because it is not a text content type. [src: raw/meetings/2026_11_25.md]
 - **Meeting, 2026-11:** the human-readable pane already listed video as an allowed type, yet a separate video pane registered above it rendered video first; image and video were moved back to their own panes. [src: raw/meetings/2026_11_25.md]
+- **Data conventions (mixed interface):** when a Source tool adds a new document to a container, the content type is guessed from the file extension (`source.ttl` becomes Turtle, `source.txt` becomes `text/plain`). [src: raw/docs/solid-panes/docs/conventions.md]
 
 How content types are matched to panes in the new interface beyond these cases: not documented.
 
@@ -42,3 +45,4 @@ Also known as: Resource type (old interface)
 - `raw/meetings/2026_11_25.md` — The meeting discusses text content types and the separation of image and video panes. [src: raw/meetings/2026_11_25.md]
 - `raw/docs/source-pane/README.md` — The README describes MIME metadata and JavaScript files that may be mistyped as LDP containers. [src: raw/docs/source-pane/README.md]
 - `raw/user-guide-legacy/README.md` — The guide says the selected resource type and user roles affect the available views. [src: raw/user-guide-legacy/README.md]
+- `raw/docs/solid-panes/docs/conventions.md` — Says the Source tool guesses the content type from the extension. [src: raw/docs/solid-panes/docs/conventions.md]

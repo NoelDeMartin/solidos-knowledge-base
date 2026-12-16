@@ -23,10 +23,10 @@ This file is the canonical entry point for knowledge queries. Read it before ans
 
 Scope in brackets is the `x-solidos-scope.interface` value: new, old (legacy guide) or mixed. Every concept page defines the term with per-claim citations to `raw/`.
 
-- [SolidOS](concepts/solidos.md) [mixed]: the interface to Solid Pods that the legacy guide calls the SolidOS Databrowser Frontend, still in development in 2026-11. [src: raw/user-guide-legacy/README.md] [src: raw/meetings/2026_11_25.md]
-- [mashlib](concepts/mashlib.md) [new]: versioned release (3.7.2 published) on top of which pane changes are made; no formal definition in the sources. [src: raw/meetings/2026_11_25.md]
-- [Pane](concepts/pane.md) [mixed]: a view in the Databrowser; interface of name, icon, label and render function. [src: raw/meetings/2026_11_25.md] [src: raw/user-guide-legacy/appendix/userroles.md]
-- [Pane selection](concepts/pane-selection.md) [mixed]: how a pane or view is chosen for a resource; rules documented per interface. [src: raw/meetings/2026_11_25.md] [src: raw/docs/source-pane/README.md]
+- [SolidOS](concepts/solidos.md) [mixed]: the operating system for Solid (Databrowser frontend, webapp, desktop app and software stack); the legacy guide calls the frontend the SolidOS Databrowser Frontend. [src: raw/docs/solidos/README.md] [src: raw/user-guide-legacy/README.md]
+- [mashlib](concepts/mashlib.md) [mixed]: the library (`mashlib.js`) compiling solid-logic, pane-registry, solid-ui and solid-panes; also a versioned release (3.7.2 published in 2026-11). [src: raw/docs/mashlib/README.md] [src: raw/meetings/2026_11_25.md]
+- [Pane](concepts/pane.md) [mixed]: a view in the Databrowser; interface of name, icon, label and render function; registered in the pane registry. [src: raw/meetings/2026_11_25.md] [src: raw/docs/solid-panes/README.md] [src: raw/docs/pane-registry/README.md]
+- [Pane selection](concepts/pane-selection.md) [mixed]: how a pane or view is chosen for a resource: each pane is asked in order and the most specific wins; rules documented per interface. [src: raw/docs/solid-panes/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md]
 - [Source pane](concepts/source-pane.md) [mixed]: Solid-compatible source code editor; "Source view" in the legacy guide. [src: raw/docs/source-pane/README.md]
 - [Human-readable pane](concepts/human-readable-pane.md) [new]: text-oriented content; image and video leave it, docx is proposed for an office pane. [src: raw/meetings/2026_11_25.md]
 - [Image pane](concepts/image-pane.md) [new]: separate image pane restored in 2026-11. [src: raw/meetings/2026_11_25.md]
@@ -37,9 +37,9 @@ Scope in brackets is the `x-solidos-scope.interface` value: new, old (legacy gui
 - [File explorer provider](concepts/file-explorer-provider.md) [mixed]: `solid-ui-file-explorer-provider`, beneath which the source pane is mounted. [src: raw/docs/source-pane/README.md]
 - [File tree](concepts/file-tree.md) [old]: the legacy guide's Folder view, an expandable tree of folders and data resources. [src: raw/user-guide-legacy/README.md]
 - [Three-dot menu](concepts/three-dot-menu.md) [new]: menu planned to receive Delete and, later, public/private index settings. [src: raw/meetings/2026_11_25.md]
-- [Pod](concepts/pod.md) [old]: where a user's data is stored (legacy guide). [src: raw/user-guide-legacy/README.md]
-- [Storage](concepts/storage.md) [old]: the personal storage of a user's WebID (legacy guide). [src: raw/user-guide-legacy/README.md]
-- [Storage menu item](concepts/storage-menu-item.md) [old]: "Your storage" dropdown item (legacy guide); the newer "Storage" label is not documented. [src: raw/user-guide-legacy/README.md]
+- [Pod](concepts/pod.md) [mixed]: where a user's data is stored; a personal data store provisioned with a WebID. [src: raw/docs/solidos/README.md] [src: raw/user-guide-legacy/README.md]
+- [Storage](concepts/storage.md) [mixed]: the user's personal storage; "Your storage" in the legacy guide, a Storage view in the solid-panes docs. [src: raw/user-guide-legacy/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md]
+- [Storage menu item](concepts/storage-menu-item.md) [mixed]: "Your storage" in the legacy guide (old interface), "Storage" in the new interface where it replaces the old item (maintainer statement, unsourced). [src: raw/user-guide-legacy/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md]
 - [Container](concepts/container.md) [mixed]: holds resources; shown as folders in the legacy guide. [src: raw/user-guide-legacy/README.md] [src: raw/docs/source-pane/README.md]
 - [Resource](concepts/resource.md) [mixed]: item identified by a URI that SolidOS displays and edits. [src: raw/user-guide-legacy/README.md]
 - [Content type](concepts/content-type.md) [mixed]: kind of a resource that influences which pane or view is offered. [src: raw/docs/source-pane/README.md] [src: raw/user-guide-legacy/appendix/userroles.md]
@@ -48,6 +48,19 @@ Other terms:
 
 - `Knowledge base`: the curated queryable corpus of facts.
 - `Source`: an authoritative or semi-authoritative artifact kept with provenance.
+
+## Analyses
+
+Non-concept pages that synthesize the developer documentation in `raw/docs/` (README snapshots of 2026-12-15). Their topics have no taxonomy concept yet; see the PR description for proposed concepts.
+
+- [SolidOS repositories](analyses/repositories.md): what each repository contains and how they depend on each other. [src: raw/docs/solidos/README.md] [src: raw/docs/mashlib/README.md]
+- [Release process](analyses/release-process.md): release orchestrator modes, build order, versioning and Node upgrades. [src: raw/docs/solidos/RELEASE-HOWTO.md]
+- [Contributing guidelines](analyses/contributing-guidelines.md): coding, testing, accessibility and AI-usage rules. [src: raw/docs/solidos/documentation/guidelines/coding_guidelines.md]
+- [Authentication and fetching](analyses/authentication-and-fetching.md): login, private resources and redefining fetch. [src: raw/docs/solidos/documentation/auth-upgrade-to-use-DPoP.md]
+- [Data conventions](analyses/data-conventions.md): how the databrowser stores profiles, chats, address books, folders and issue trackers. [src: raw/docs/solid-panes/docs/conventions.md]
+- [Navigation in solid-panes](analyses/navigation.md): what decides the displayed pane, navbar, heading and explorer header. [src: raw/docs/solid-panes/docs/navigation-design.md]
+- [Forms and visual language](analyses/forms-and-visual-language.md): solid-ui Forms and the databrowser's visual rules. [src: raw/docs/solid-ui/docs/FormsReadme.md] [src: raw/docs/solid-panes/docs/VisualLanguage.html]
+- [Initial knowledge map](analyses/initial-knowledge-map.md): the intended structure of the knowledge base.
 
 ## Workflow
 

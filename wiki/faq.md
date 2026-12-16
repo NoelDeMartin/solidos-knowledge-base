@@ -34,7 +34,7 @@ Markdown and PDF improvements stay in the human-readable pane for now. The key d
 
 ### What did "Your storage" show, and how was another storage added?
 
-Old interface only: "Your storage" is a dropdown item that opens a folder view of the storage of the user's own WebID. Another storage can be added through a `space:storage` triple in the profile, or appears after logging in to that Pod and authorizing access. The label used in the new interface is not documented. [src: raw/user-guide-legacy/README.md] See [Storage menu item](concepts/storage-menu-item.md).
+Old interface: "Your storage" is a dropdown item that opens a folder view of the storage of the user's own WebID. Another storage can be added through a `space:storage` triple in the profile, or appears after logging in to that Pod and authorizing access. In the new interface the item is called "Storage" and replaces it (maintainer statement, TODO: unsourced; the solid-panes docs describe a Storage navbar item). [src: raw/user-guide-legacy/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md] See [Storage menu item](concepts/storage-menu-item.md).
 
 ### How does the source pane plug into the file explorer, and what if the editor fails to start?
 
@@ -59,3 +59,35 @@ No date is documented. The next release (3.2.0) comes only when the file explore
 ### Why make staging the default branch, and what is still open?
 
 The decision is to make staging the default branch on GitHub for all repositories after a few more days of checking side effects: PRs from newcomers target staging automatically and Dependabot works against default branches. Open: whether tags and automatic release notes still work, and which branches are connected to GitHub Pages. Scope: 2026-11. [src: raw/meetings/2026_11_25.md]
+
+### What is mashlib and which repositories does it contain?
+
+mashlib (`mashlib.js`) is "a solid-compatible code library of application-level functionality for the world of Solid" that compiles solid-logic, pane-registry, solid-ui and solid-panes. It backs the SolidOS Databrowser Frontend, the stand-alone Databrowser Webapp and the Data-Kitchen desktop app. Scope: README snapshot 2026-12-15, mixed interface. [src: raw/docs/mashlib/README.md] See [mashlib](concepts/mashlib.md), [SolidOS repositories](analyses/repositories.md).
+
+### What is SolidOS, and which names does it go by?
+
+"SolidOS is an Operating System for Solid." It is also known as Data Browser or Databrowser and at times as mashlib, depending on the flavour: Databrowser Frontend, Databrowser Webapp, Data-Kitchen, or the software stack. Scope: README snapshot 2026-12-15, mixed interface. [src: raw/docs/solidos/README.md] See [SolidOS](concepts/solidos.md).
+
+### In which order are the SolidOS repositories released?
+
+The 2022 checklist gives a strict order: rdflib, solid-logic, solid-ui, the pane repositories, solid-panes, mashlib, NSS, solidos. The 2026 release how-to describes an orchestrator that publishes the chain from one manual GitHub Actions trigger and releases mashlib after solid-panes. Which of the two is authoritative today is not documented. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md] [src: raw/docs/solidos/RELEASE-HOWTO.md] See [Release process](analyses/release-process.md).
+
+### How does a pane get into the databrowser?
+
+A pane is registered in the pane registry. In the standard setup all normal panes are loaded into it in one place in solid-panes, and a pane repository can be imported in solid-panes' `src/registerPanes.js` or added under its `src/` tree; other apps can insert their own panes. Scope: README snapshots 2026-12-15. [src: raw/docs/pane-registry/README.md] [src: raw/docs/solid-panes/README.md] See [Pane](concepts/pane.md).
+
+### How does a SolidOS app check whether the user is logged in?
+
+Use `authn.currentUser()` to decide whether the user should have access; use `authSession.info.webId` only during operations on the session itself, and `await authn.checkUser()` to activate a session after login. Scope: developer doc dated 2022-08, may be outdated. [src: raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md] See [Authentication and fetching](analyses/authentication-and-fetching.md).
+
+### How does the databrowser store a chat or an address book on a Pod?
+
+As RDF documents with typed subjects, for example a chat is a `mee:LongChat` and an address book a `vcard:AddressBook`. Scope: conventions document 2025-09. [src: raw/docs/solid-panes/docs/conventions.md] See [Data conventions](analyses/data-conventions.md).
+
+### What decides whether the navbar and profile heading are shown?
+
+Pure rules in solid-panes: the navbar is hidden for the logged-in viewer's own profile and URLs inside their storages, and by the account menu; the heading is full on the profile pane and compact elsewhere, showing the pod owner unless the owner is the viewer. Scope: solid-panes docs 2026-11, interface not stated. [src: raw/docs/solid-panes/docs/navigation-design.md] See [Navigation in solid-panes](analyses/navigation.md).
+
+### Where do contributors find the rules for AI-assisted commits?
+
+Code that is 100% AI-written needs attribution in the commit (prompt, summary, co-author line); tests, refactoring and small bug fixes do not. As of June 2026 Copilot in VS Code is the preferred tool. [src: raw/docs/solidos/documentation/guidelines/AI_guidelines.md] See [Contributing guidelines](analyses/contributing-guidelines.md).

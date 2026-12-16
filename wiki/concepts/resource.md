@@ -9,9 +9,13 @@ sources:
     id: legacy-user-guide
   - resource: ../../raw/user-guide-legacy/views/source/userguide.md
     id: legacy-source-view
+  - resource: ../../raw/docs/solid-panes/docs/conventions.md
+    id: data-conventions
+  - resource: ../../raw/docs/solidos/documentation/SolidOS_fetcher.md
+    id: solidos-fetcher
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-15T18:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#Resource
@@ -28,6 +32,8 @@ The raw sources do not define “resource” formally. The legacy guide (old int
 - **Legacy guide (old interface):** a URL for a folder or data resource can be entered in the browser address bar to navigate directly to it. [src: raw/user-guide-legacy/README.md]
 - **Legacy Source view (old interface):** the source of data resources (for example Turtle or HTML) can be viewed and edited; saving needs write access to the resource. [src: raw/user-guide-legacy/views/source/userguide.md]
 - **Source-pane README (mixed interface):** a resource is addressed by a resource URI, which the editor receives together with fetched content; the pane can mint a new source code file and edit an existing one. [src: raw/docs/source-pane/README.md]
+- **Data conventions (mixed interface):** a container such as `/foo/` is typed `ldp:Resource` as well as `ldp:Container`, and a Source tool creates an empty document as an LDP resource whose content type is guessed from its extension. [src: raw/docs/solid-panes/docs/conventions.md]
+- **Fetching (developer docs):** the stack reads and writes resources through rdflib's fetcher; `fetcher.webOperation()` is to be used instead of `window.fetch`, and a replacement fetch must follow the Solid REST protocol. See [Authentication and fetching](../analyses/authentication-and-fetching.md). [src: raw/docs/solidos/documentation/SolidOS_fetcher.md]
 - **Meeting, 2026-11 (new interface):** the meeting does not define resources; it mentions files and folders in its Sharing pane notes, for example showing folders and files based on permissions. [src: raw/meetings/2026_11_25.md]
 
 ## Related concepts
@@ -39,3 +45,5 @@ Also known as: Data resource (old interface); File (mixed interface)
 - `raw/docs/source-pane/README.md` — The README discusses a resource URI, fetched content, and saving edited source. [src: raw/docs/source-pane/README.md]
 - `raw/user-guide-legacy/README.md` — The guide describes data resources, their types, and viewing or creating them. [src: raw/user-guide-legacy/README.md]
 - `raw/user-guide-legacy/views/source/userguide.md` — The Source view guide explains viewing and editing the source of data resources. [src: raw/user-guide-legacy/views/source/userguide.md]
+- `raw/docs/solid-panes/docs/conventions.md` — Types containers as `ldp:Resource` and describes the Source tool. [src: raw/docs/solid-panes/docs/conventions.md]
+- `raw/docs/solidos/documentation/SolidOS_fetcher.md` — Describes how resources are fetched and how the fetch can be redefined. [src: raw/docs/solidos/documentation/SolidOS_fetcher.md]

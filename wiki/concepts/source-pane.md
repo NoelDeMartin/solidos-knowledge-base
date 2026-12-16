@@ -7,9 +7,11 @@ sources:
     id: source-pane-readme
   - resource: ../../raw/user-guide-legacy/views/source/userguide.md
     id: legacy-source-view
+  - resource: ../../raw/docs/solid-panes/docs/conventions.md
+    id: data-conventions
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-15T18:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#SourcePane
@@ -35,6 +37,9 @@ The source pane is a Solid-compatible source code editor for the solid-panes sys
 - On save the source is syntax checked, an error message is shown if it is invalid, and write access to the resource is required. [src: raw/user-guide-legacy/views/source/userguide.md]
 - Source can also be chosen in the create menu to make a text file such as Turtle, JSON, RDF, ShEx or SHACL shapes. [src: raw/user-guide-legacy/README.md]
 
+**Data conventions (mixed interface)**
+- Adding a "Source" tool to a container creates an empty document as an LDP resource, with its content type guessed from the extension. See [Data conventions](../analyses/data-conventions.md). [src: raw/docs/solid-panes/docs/conventions.md]
+
 The meeting of 2026-11-25 does not mention the source pane. The labels “code pane” and “code viewer” are not found in the raw sources.
 
 ## Related concepts
@@ -44,3 +49,4 @@ Also known as: Source view (old interface); code pane; code viewer
 ## Source map
 - `raw/docs/source-pane/README.md` — The README describes a source-code editor, syntax checking before save, and integration with the file explorer. [src: raw/docs/source-pane/README.md]
 - `raw/user-guide-legacy/views/source/userguide.md` — The legacy guide describes the Source view for displaying and editing data-resource source. [src: raw/user-guide-legacy/views/source/userguide.md]
+- `raw/docs/solid-panes/docs/conventions.md` — Describes the Source tool creating an empty LDP resource. [src: raw/docs/solid-panes/docs/conventions.md]

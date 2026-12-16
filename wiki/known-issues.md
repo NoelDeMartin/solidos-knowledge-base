@@ -15,10 +15,26 @@ Open items from the 2026-11-25 team meeting (period 2026-11, new interface). Eac
 - **Release 3.2.0:** waits for the file explorer to be finished; a maintainer objected to the "320 next" tagging because it could block a 3.1.x fix release. Related: [File explorer](concepts/file-explorer.md).
 - **Dependencies:** minor updates are done on staging; major production dependency updates (especially TypeScript) are deferred.
 
+## Open items in the developer docs
+
+Documented in `raw/docs/` (READMEs and docs snapshotted 2026-12-15); check newer sources before treating them as current.
+
+- **Navigation limits:** pod discovery is heuristic (assumes `profile/card#me`); pods without a `pim:Storage` triple in the profile are not recognised as the viewer's pod; the Navigation API gap affects Safari and iOS 16.4 to 26.1 and Firefox 114 to 146; a real browser and mashlib's tests are not covered by automated tests. Related: [Navigation in solid-panes](analyses/navigation.md). [src: raw/docs/solid-panes/docs/navigation-design.md]
+- **profile-pane refactor:** seven test suites are temporarily skipped during the refactor and the follow-up checklist is open. [src: raw/docs/profile-pane/docs/refactor-test-plan.md]
+- **Accessibility audits:** browser-level audits (Lighthouse, Playwright or Cypress with axe) are not wired into the profile-pane scripts, so manual checks are required. Related: [Contributing guidelines](analyses/contributing-guidelines.md). [src: raw/docs/profile-pane/README.md]
+- **issue-pane:** a tracker can only be created by writing a Turtle config file; a `mintNew` method for the UI is wished for. Only ESLint runs as tests. Related: [Data conventions](analyses/data-conventions.md). [src: raw/docs/issue-pane/README.md] [src: raw/docs/issue-pane/docs/Configuration.md]
+- **Dynamic panes:** the pane registry and solid-panes README state the goal of panes loaded according to user preference or advertised in Turtle data; the sources do not say it is done. Related: [Pane](concepts/pane.md). [src: raw/docs/pane-registry/README.md] [src: raw/docs/solid-panes/README.md]
+- **Release docs of different age:** the 2022 dependency and release guideline and the 2026 release how-to describe different mechanisms (manual checklist and release script versus orchestrator); which one is authoritative today is not documented. Related: [Release process](analyses/release-process.md). [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md] [src: raw/docs/solidos/RELEASE-HOWTO.md]
+- **Event and Link conventions:** the data conventions document marks both as `TODO`. Related: [Data conventions](analyses/data-conventions.md). [src: raw/docs/solid-panes/docs/conventions.md]
+
 ## Documentation gaps
 
-Documented only in the legacy guide (old interface); the new-interface meaning is not documented: [Pod](concepts/pod.md), [Storage](concepts/storage.md), [Storage menu item](concepts/storage-menu-item.md), [File tree](concepts/file-tree.md). [src: raw/user-guide-legacy/README.md]
+Documented only in the legacy guide (old interface); the new-interface meaning is not documented: [File tree](concepts/file-tree.md). [src: raw/user-guide-legacy/README.md]
 
-Not documented in any raw source: a formal definition of [mashlib](concepts/mashlib.md), what ACP stands for, what the image pane does, and the new-interface label for "Your storage".
+Documented in the legacy guide and, in general terms, in the 2026 developer docs, with no statement of how the interface changed: [Pod](concepts/pod.md), [Storage](concepts/storage.md). [src: raw/user-guide-legacy/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md]
 
-Alternative labels in `config/taxonomy.ttl` that no raw source supports (proposed for human review, not removed): Data pane, Personal Online Data, code pane, code viewer, Resource tree, Sharing tool, and "Storage" as the new-interface label.
+Stated by a maintainer but not yet in any raw source (TODO: unsourced): the new-interface [Storage menu item](concepts/storage-menu-item.md) is called "Storage" and replaces "Your storage" everywhere. A source should be ingested to support it.
+
+Not documented in any raw source: what ACP stands for and what the image pane does. The `mashlib` README now defines [mashlib](concepts/mashlib.md). [src: raw/docs/mashlib/README.md]
+
+Alternative labels in `config/taxonomy.ttl` that no raw source supports (proposed for human review, not removed): Data pane, Personal Online Data, code pane, code viewer, Resource tree, Sharing tool.

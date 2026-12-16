@@ -32,7 +32,7 @@ Scope in brackets is the `x-solidos-scope.interface` value: new, old (legacy gui
 - [Image pane](concepts/image-pane.md) [new]: separate image pane restored in 2026-11. [src: raw/meetings/2026_11_25.md]
 - [Video pane](concepts/video-pane.md) [mixed]: separate video pane restored in 2026-11; the legacy guide lists a Video view. [src: raw/meetings/2026_11_25.md]
 - [Sharing pane](concepts/sharing-pane.md) [mixed]: who can access a folder or file; planned redesign items (2026-11) and the legacy Sharing view. [src: raw/meetings/2026_11_25.md] [src: raw/user-guide-legacy/views/sharing/userguide.md]
-- [Access control](concepts/access-control.md) [mixed]: permissions on folders and resources (read, create, update, delete); ACP levels mentioned in 2026-11. [src: raw/user-guide-legacy/views/sharing/userguide.md]
+- [Access control](concepts/access-control.md) [mixed]: permissions on folders and resources (read, create, update, delete); ACP (Access Control Policy) levels mentioned in 2026-11. [src: raw/user-guide-legacy/views/sharing/userguide.md]
 - [File explorer](concepts/file-explorer.md) [mixed]: feature whose completion gates release 3.2.0; hosts the source pane via a provider. [src: raw/meetings/2026_11_25.md] [src: raw/docs/source-pane/README.md]
 - [File explorer provider](concepts/file-explorer-provider.md) [mixed]: `solid-ui-file-explorer-provider`, beneath which the source pane is mounted. [src: raw/docs/source-pane/README.md]
 - [File tree](concepts/file-tree.md) [old]: the legacy guide's Folder view, an expandable tree of folders and data resources. [src: raw/user-guide-legacy/README.md]

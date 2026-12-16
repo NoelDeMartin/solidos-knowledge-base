@@ -15,5 +15,5 @@
 - Pane registry: the index that holds all loaded panes. See [Pane](concepts/pane.md). [src: raw/docs/pane-registry/README.md]
 - Your storage: old-interface dropdown item for the user's own storage; called Storage in the new interface (maintainer statement, unsourced). See [Storage menu item](concepts/storage-menu-item.md).
 - Container: holds resources; shown as folders in the legacy guide. See [Container](concepts/container.md).
-- ACP: access-control term mentioned in the 2026-11 meeting; not expanded in the sources. See [Access control](concepts/access-control.md).
+- ACP: Access Control Policy, a Solid Community Group Editor's Draft language for describing, controlling and granting access to resources (alongside WAC); mentioned in the 2026-11 meeting. [src: raw/docs/specs/acp-specification.html] See [Access control](concepts/access-control.md).
 - Scope: the version, period and interface (new, old, mixed) a claim applies to. See `AGENTS.md` section 9.

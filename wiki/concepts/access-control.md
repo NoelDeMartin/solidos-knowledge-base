@@ -29,6 +29,10 @@ sources:
     id: 2026-10-07
   - resource: ../../raw/meetings/2026_12_02.md
     id: 2026-12-02
+  - resource: ../../raw/docs/specs/acp-specification.html
+    id: acp-specification
+  - resource: ../../raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html
+    id: layout-and-file-explorer
 generated:
   by: agent/copilot
   at: "2026-12-16T16:30:00+01:00"
@@ -48,11 +52,13 @@ The legacy guide (old interface) says Solid lets a user control who can access f
 
 - **Legacy sharing groups (old interface):** permissions are shown per group (Owners, Editors, Posters, Submitters, Viewers), and by default a resource inherits the permissions of its parent folder. [src: raw/user-guide-legacy/views/sharing/userguide.md]
 - **Legacy grantees (old interface):** access can go to specific users, groups, bots, authenticated agents, trusted applications or everyone. [src: raw/user-guide-legacy/views/sharing/userguide.md]
-- **Meeting, 2026-11 (new interface):** the Sharing pane notes mention “different acp levels”, a community discussion on ownership (a state can sometimes also be an owner), keeping the owner (“owner lock and owner - keep owner”), and renaming roles (Poster to Commenter, Submitter to Appender, Owner Lock to Admin). The meeting does not expand “ACP” or describe it further. [src: raw/meetings/2026_11_25.md]
+- **Meeting, 2026-11 (new interface):** the Sharing pane notes mention “different acp levels”, a community discussion on ownership (a state can sometimes also be an owner), keeping the owner (“owner lock and owner - keep owner”), and renaming roles (Poster to Commenter, Submitter to Appender, Owner Lock to Admin). The meeting does not expand “ACP”; per the Solid Community Group specification it stands for **Access Control Policy** (see below). [src: raw/meetings/2026_11_25.md] [src: raw/docs/specs/acp-specification.html]
 - **Open in the meeting:** “Showing folders and files based on permissions, what did we decide” is listed as a question without a recorded answer. [src: raw/meetings/2026_11_25.md]
 - **solid-panes README (mixed interface):** the Sharing pane is described as a way "to control the Access Control Lists for any object or folder". [src: raw/docs/solid-panes/README.md]
 - **Code (mashlib README):** the ACL helpers `setACLUserPublic` and `fetchACLRel` moved from solid-ui to `solid-logic/src/acl/aclLogic.ts`. [src: raw/docs/mashlib/README.md]
 - **Private sites (developer docs):** an app can mark a site as `noAuth`, and the user is then treated as already logged in there; see [Authentication and fetching](../analyses/authentication-and-fetching.md). [src: raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md]
+
+- **ACP (specification):** the Access Control Policy Language (ACP) is "a language for describing, controlling, and granting access to resources", published as a Solid Community Group Editor's Draft dated 2022-09-29 (not a W3C endorsement, still subject to change). It defines Access Control Resources, Access Controls, Policies and Matchers, which connect to allowed and denied access modes and are resolved against a context graph (who requests access, with which client and identity provider) to produce the granted access modes. The meetings place ACP next to WAC: most servers use WAC, ESS uses ACP, and ACP has a deny concept (2022-04-06, 2022-09-28 below). [src: raw/docs/specs/acp-specification.html]
 
 ## Team meeting history (2021-2026)
 Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
@@ -69,9 +75,10 @@ Interface: not stated by the meeting notes unless the bullet says so. See the me
 ## Related concepts
 Broader: [SolidOS](solidos.md).
 Related: [Sharing pane](sharing-pane.md).
-Also known as: ACP (new interface)
+Also known as: ACP (Access Control Policy; named in the new-interface meeting notes and defined in the ACP specification)
 
 ## Source map
+- `raw/docs/specs/acp-specification.html` — The Solid Community Group ACP Editor's Draft that defines the Access Control Policy Language. [src: raw/docs/specs/acp-specification.html]
 - `raw/meetings/2026_11_25.md` — The meeting’s Sharing pane discussion refers to ACP levels and role-name changes. [src: raw/meetings/2026_11_25.md]
 - `raw/user-guide-legacy/views/sharing/userguide.md` — The legacy guide describes access permissions and sharing groups for resources. [src: raw/user-guide-legacy/views/sharing/userguide.md]
 - `raw/docs/solid-panes/README.md` — Says the Sharing pane controls Access Control Lists. [src: raw/docs/solid-panes/README.md]

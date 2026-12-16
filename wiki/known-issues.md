@@ -47,6 +47,8 @@ Documented in the legacy guide and, in general terms, in the 2026 developer docs
 
 The 2026-06-24 and 2026-08-19 meetings label the new-interface [Storage menu item](concepts/storage-menu-item.md) "Storage"; that it replaces "Your storage" everywhere is a maintainer statement not yet in any raw source (TODO: unsourced). [src: raw/meetings/2026_06_24.md] [src: raw/meetings/2026_08_19.md]
 
-Not documented in any raw source: what ACP stands for and what the image pane does. The `mashlib` README now defines [mashlib](concepts/mashlib.md). [src: raw/docs/mashlib/README.md]
+Not documented in any raw source: what the image pane does. ACP is expanded and described in the ACP specification (see [Access control](concepts/access-control.md)); the `mashlib` README defines [mashlib](concepts/mashlib.md). [src: raw/docs/specs/acp-specification.html] [src: raw/docs/mashlib/README.md]
+
+No user documentation for the new interface exists yet: the 2026-11 layout post says "A user guide will follow", the 2026-05 Solid Symposium slides list developer and user documentation as "To do", and a maintainer confirmed on 2026-12-16 that none exists. The only user guide in `raw/` is the legacy one (old interface). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] [src: raw/blog/2026/SoSy26London_SolidOSSoSy26.html]
 
 Alternative labels in `config/taxonomy.ttl` that no raw source supports (proposed for human review, not removed): Data pane, Personal Online Data, code pane, code viewer, Resource tree, Sharing tool.

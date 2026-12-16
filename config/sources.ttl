@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # sourceType values do not need to match the exact raw folder structure, but a small mapping helps.
-# sourceType values are: documentation, legacy (for older content), meeting, issue (GitHub issues of a repo)
+# sourceType values are: documentation, legacy (for older content), meeting, issue (GitHub issues of a repo), release (GitHub releases of a repo)
 
 # updateSchedule values can be: manual-review, on-change, weekly, monthly, quarterly
 
@@ -447,3 +447,13 @@ source:source-pane-issues a wiki:Source ;
   dcterms:modified "2026-12-15"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/source-pane/issues> .
 
+source:mashlib-releases a wiki:Source ;
+  dcterms:title "mashlib releases"@en ;
+  dcterms:description "GitHub releases of the mashlib repository: version tags, publication dates and release notes."@en ;
+  dcterms:source <https://github.com/SolidOS/mashlib/releases> ;
+  dcterms:publisher "SolidOS team" ;
+  wiki:sourceType "release" ;
+  wiki:authority "SolidOS team" ;
+  wiki:updateSchedule "on-change" ;
+  dcterms:modified "2026-12-16"^^xsd:date ;
+  foaf:page <https://github.com/SolidOS/mashlib/releases> .

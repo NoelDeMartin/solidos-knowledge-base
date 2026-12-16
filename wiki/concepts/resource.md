@@ -13,9 +13,23 @@ sources:
     id: data-conventions
   - resource: ../../raw/docs/solidos/documentation/SolidOS_fetcher.md
     id: solidos-fetcher
+  - resource: ../../raw/meetings/2023_11_22.md
+    id: 2023-11-22
+  - resource: ../../raw/meetings/2026_06_03.md
+    id: 2026-06-03
+  - resource: ../../raw/meetings/2026_08_12.md
+    id: 2026-08-12
+  - resource: ../../raw/meetings/2026_09_23.md
+    id: 2026-09-23
+  - resource: ../../raw/meetings/2026_11_04.md
+    id: 2026-11-04
+  - resource: ../../raw/meetings/2026_11_25.md
+    id: 2026-11-25
+  - resource: ../../raw/meetings/2026_12_09.md
+    id: 2026-12-09
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#Resource
@@ -35,6 +49,16 @@ The raw sources do not define “resource” formally. The legacy guide (old int
 - **Data conventions (mixed interface):** a container such as `/foo/` is typed `ldp:Resource` as well as `ldp:Container`, and a Source tool creates an empty document as an LDP resource whose content type is guessed from its extension. [src: raw/docs/solid-panes/docs/conventions.md]
 - **Fetching (developer docs):** the stack reads and writes resources through rdflib's fetcher; `fetcher.webOperation()` is to be used instead of `window.fetch`, and a replacement fetch must follow the Solid REST protocol. See [Authentication and fetching](../analyses/authentication-and-fetching.md). [src: raw/docs/solidos/documentation/SolidOS_fetcher.md]
 - **Meeting, 2026-11 (new interface):** the meeting does not define resources; it mentions files and folders in its Sharing pane notes, for example showing folders and files based on permissions. [src: raw/meetings/2026_11_25.md]
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2023-11-22:** blank nodes are local identifiers with no URL. [src: raw/meetings/2023_11_22.md]
+- **2026-06-03:** each item has an "open in place" button that reveals representation buttons, plus an "open link in new tab" button. [src: raw/meetings/2026_06_03.md]
+- **2026-08-12:** a new Resource Service in solid-logic does recursive delete and removes the type-index entry. [src: raw/meetings/2026_08_12.md]
+- **2026-09-23:** moving a resource breaks shared URIs; redirects or "see also"/"moved to" links were suggested and "move" was deferred. [src: raw/meetings/2026_09_23.md]
+- **2026-12-09:** drag-and-drop copy URL / move was parked because changing URLs breaks incoming links. [src: raw/meetings/2026_12_09.md]
+- **2026-11-04:** grid cards and list view show metadata and container counts, which cause extra requests and 429 errors. [src: raw/meetings/2026_11_04.md]
 
 ## Related concepts
 Broader: [Storage](storage.md).

@@ -13,9 +13,25 @@ sources:
     id: data-conventions
   - resource: ../../raw/docs/folder-pane/README.md
     id: folder-pane-readme
+  - resource: ../../raw/meetings/2022_03_24.md
+    id: 2022-03-24
+  - resource: ../../raw/meetings/2022_03_30.md
+    id: 2022-03-30
+  - resource: ../../raw/meetings/2023_04_12.md
+    id: 2023-04-12
+  - resource: ../../raw/meetings/2023_04_19.md
+    id: 2023-04-19
+  - resource: ../../raw/meetings/2026_06_03.md
+    id: 2026-06-03
+  - resource: ../../raw/meetings/2026_06_10.md
+    id: 2026-06-10
+  - resource: ../../raw/meetings/2026_10_07.md
+    id: 2026-10-07
+  - resource: ../../raw/meetings/2026_11_18.md
+    id: 2026-11-18
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#Container
@@ -36,6 +52,16 @@ The raw sources do not define “container” formally. The legacy guide (old in
 - **Data conventions (mixed interface):** adding a "Folder" tool creates a new LDP container; for example `/foo/` is typed `ldp:BasicContainer`, `ldp:Container` and `ldp:Resource`, carries modification and size triples, and lists its members and sub-containers with `ldp:contains`. See [Data conventions](../analyses/data-conventions.md). [src: raw/docs/solid-panes/docs/conventions.md]
 - **folder-pane README (mixed interface):** the folder pane is a "folder browser for a Solid file system": traverse, add new folders and objects, upload files by dragging them onto the green "+", and create a folder with the "+" and then the folder icon. [src: raw/docs/folder-pane/README.md]
 - **Meeting, 2026-11 (new interface):** the Sharing pane notes mention setting a default for the folder and for its contents only, with the default being “folder and contents” and an advanced option adding a column of folder options; whether this is implemented is not documented. [src: raw/meetings/2026_11_25.md]
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2022-03-24, 2022-03-30:** a zip uploaded via the plus button on CSS got `_false` appended to its name (solidos issue 139); fixed by 2022-03-30. [src: raw/meetings/2022_03_24.md] [src: raw/meetings/2022_03_30.md]
+- **2023-04-12, 2023-04-19:** the correct container URL ends in `/`; on NSS the slash-less URL redirects and rdflib mixes up URIs, on CSS it returns 404; no decision. [src: raw/meetings/2023_04_12.md] [src: raw/meetings/2023_04_19.md]
+- **2026-06-03:** a Container is a Resource, and `index.html` (server convention) or `index.ttl` (SolidOS client convention) replaces its default view. [src: raw/meetings/2026_06_03.md]
+- **2026-06-10:** delete currently works only for an empty container; recursive delete exists in solid-logic but not in the UI. [src: raw/meetings/2026_06_10.md]
+- **2026-10-07:** a chat is a container, so delete follows container logic. [src: raw/meetings/2026_10_07.md]
+- **2026-11-18:** `index.html` and `index.ttl` are always rendered when visiting a container. [src: raw/meetings/2026_11_18.md]
 
 ## Related concepts
 Broader: [Storage](storage.md).

@@ -1,0 +1,157 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/Team/docs/hotTopics/Chat.html
+last_modified: "Thu, 31 Aug 2023 13:37:49 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!Doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="SolidOS Hot Topic - Chat" />
+  <meta name="keywords" content="SolidOS, OS, solid-ui, chat, message" />
+  <meta name="author" content="Tim Berners-Lee" />
+  <title>SolidOS Chat</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="header">
+        <a href="https://solidos.solidcommunity.net/profile/card#me">
+          <img class="logo-img" src="../solidos-logo-v5.svg">
+        </a>
+      <h2 class="title">SolidOS - Chat</h2>
+    </div>
+
+    <div class="content">
+      <div id="main">
+        <p> This is the page where you can keep up to date with the progress made on the 'Chat' topic.
+        </p>
+
+        <h2>Definition</h2>
+        <p> By Chat, we mean text messaging between individuals or within groups.
+            This includes extensions to plain and rich text, multimedia messages,
+            and threads.
+            This is functionality which people expect to find for example in Matrix,
+            Slack, WhatsApp, and so on.
+            For the purpose of this topic it does not include blog publishing though
+            that is quite close in functionality.  But it does include one-person chats
+            like a private "Note to self" or a public stream of thoughts.
+        </p>
+
+        <h2>The problem</h2>
+
+        <p>To get Solid Chat used:
+            <ul>
+                <li>It has to have the functionality people expect from other chats</li>
+                <li>It has to be sufficiently performant</li>
+                <li>It has to be sufficiently beautiful</li>
+                <li>It has to have a few things that can do the others can't</li>
+                <li>It has to have an adoption path, an on-boarding story</li>
+            </ul>
+        </p>
+
+        <h3>Connections</h3>
+
+        <p>Because Solid is based on Linked Data, anything can connect to anything.
+            So any implementation of a domain should offer connections to and from
+            other domains. So for Chat, incoming links include:
+             <ul>
+                 <li>Being able to start a new chat about anything.</li>
+                 <li>For any person, being to find or create your 1:1 chat with them.</li>
+                 <li>For any group, being to find or create its group chat.</li>
+                 <li>It must be easy always to find one's Note To Self and one's
+                     public thought stream</li>
+             </ul>
+             and outgoing ones are many but include:
+             <ul>
+                 <li>Making a message the seed of a to-do task in a tracker.</li>
+                 <li>Bookmarking, liking a message or a thread.</li>
+                 <li>Basing a new group on the people in that chat.</li>
+                 <li>Adding a chat participant to your contacts.</li>
+             </ul>
+        </p>
+
+        <p>
+        </p>
+
+        <p>The goal is to get our own team than other teams using Solid Chat.
+        </p>
+        <p>The problems registered are described by the feedback
+            we received from SolidOS users but also from the experience
+            of the SolidOS team over time with the interface. We have collected
+            bugs and discussions on GitHub:</p>
+        <ul>
+          <li><a href="https://github.com/orgs/SolidOS/projects/1/views/18">SolidOS Chat issues board</a></li>
+        </ul>
+
+        <h2>The vision of Solid Chat</h2>
+        <ul>
+            <li> Scales from 3-message chat in a tracker issue to a long-running community forum</li>
+            <li> Functionally compatible with Matrix </li>
+            <li> Functionality generally includes features in  Slack, etc</li>
+            <li> UI adapts from mobile whole small screen to multi-column large screen </li>
+            <li> Notifications on mobile </li>
+            <li>Very customizable.  People evidently have
+                strong opinions on how they like their chat. As chat is a crucial
+            productivity tool for groups, it has got to work without any
+            grating bits or distracting bits.</li>
+        </ul>
+
+        <h2>Representatives of topic</h2>
+          <ul>
+            <li><a href="https://timbl.solidcommunity.net/profile/card#me">Tim</a></li>
+             <li><a href="https://sstratsianis.solidcommunity.net/profile/card#me">Sharon</a></li>
+          </ul>
+
+        <h2>Break down of problems</h2>
+
+        <ol>
+            <li>SoildOS Client Code</li>
+            <ol>
+                <li>Add Direct replies like - last bit of matrix compat</li>
+                <li>Add tests</li>
+                <li>Export message toolbar as re-usable tool bar</li>
+            </ol>
+            <li>Matrix - Solid Bridge</li>
+            <ol>
+                <li>Test</li>
+                <li>Get running on our project pods to archive our matrix chat</li>
+            </ol>
+            <li>Other bridges?</li>
+            <ol>
+                <li>Slack?  (Code started)</li>
+                <li>Mastodon? Open standards use Activity Pub</li>
+            </ol>
+            <li>Specification</li>
+            <ol>
+                <li>Create new repo for Solid Chat spec ✅</li>
+                <li>Shapes
+              <ol>
+                    <li>Test shapes against real chats</li>
+                </ol>
+ 
+                </li>
+                <li>Diagram ✅ - put in repo </li>
+                <li><a href="https://solid.github.io/chat/">Chat Spec Document</a>
+                <ol>
+                    <li>Test shapes match document shapes</li>
+                    <li>Get reviews</li>
+                </ol>
+ 
+                 </li>
+            </ol>
+
+        </ol>
+
+      </div>
+  </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f148953a625',t:'MTc5NzQyMzQwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f148953a625',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</html>

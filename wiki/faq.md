@@ -72,7 +72,21 @@ mashlib (`mashlib.js`) is "a solid-compatible code library of application-level 
 
 The 2022 checklist gives a strict order: rdflib, solid-logic, solid-ui, the pane repositories, solid-panes, mashlib, NSS, solidos. The 2026 release how-to describes an orchestrator that publishes the chain from one manual GitHub Actions trigger and releases mashlib after solid-panes. Which of the two is authoritative today is not documented. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md] [src: raw/docs/solidos/RELEASE-HOWTO.md] See [Release process](analyses/release-process.md).
 
-### How does a pane get into the databrowser?
+### When was the NLnet grant awarded, and what did it deliver?
+
+The solidosUI hot-topic page says SolidOS received an NLnet grant in September 2025; the milestone posts then report the Node 20 and dependency update (1.a), code modernization with mashlib 2.0.0 (1.b), CSS and accessibility (2.d), profile editor and address book (2.e, 2.j), profile pane refactor (2.k), RDF forms decision (1.c), a Web Components design system with Storybook (3.m, 3.p), components in panes and theming (3.n, 3.o, mashlib 3.0.0) and the new layout and file explorer (2026-11). Scope: 2025-09 to 2026-11. [src: raw/docs/project-pod/solidosUI.html] [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html] See [NLnet grant milestones](analyses/nlnet-grant-milestones.md).
+
+### What is the branching model of the SolidOS repositories?
+
+`main` is stable, `staging` is the always-deployable integration branch, and feature branches merge into `staging` only (agreed 2026-05-18 and 2026-05-20); on 2026-11-25 the team decided to make staging the default branch on all repositories. Scope: 2026-05 to 2026-11. [src: raw/meetings/2026_05_18.md] [src: raw/meetings/2026_05_20.md] [src: raw/meetings/2026_11_25.md] See [Release process](analyses/release-process.md).
+
+### What happened to the Sharing pane between 2026-06 and 2026-12?
+
+It was renamed "manage access" (2026-08-26), reworked from a pane into a standalone dialog in the NLnet layout work, deferred from release 3.1.0 (2026-11-04) and reported merged on 2026-12-02 with general access limited to "folder and contents". Scope: 2026, new interface. [src: raw/meetings/2026_08_26.md] [src: raw/meetings/2026_11_04.md] [src: raw/meetings/2026_12_02.md] [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] See [Sharing pane](concepts/sharing-pane.md).
+
+### Which formats does the human-readable pane support?
+
+Dokieli, HTML, plain text, PDF, MP4, Markdown, JSON and Word, according to the 2026-11 layout post; the 2026-11-18 meeting says Markdown and document panes were merged into it. Scope: 2026-11, new interface. [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] [src: raw/meetings/2026_11_18.md] See [Human-readable pane](concepts/human-readable-pane.md).
 
 A pane is registered in the pane registry. In the standard setup all normal panes are loaded into it in one place in solid-panes, and a pane repository can be imported in solid-panes' `src/registerPanes.js` or added under its `src/` tree; other apps can insert their own panes. Scope: README snapshots 2026-12-15. [src: raw/docs/pane-registry/README.md] [src: raw/docs/solid-panes/README.md] See [Pane](concepts/pane.md).
 

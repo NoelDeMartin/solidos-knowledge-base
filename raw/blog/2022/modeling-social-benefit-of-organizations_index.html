@@ -1,0 +1,75 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2022/modeling-social-benefit-of-organizations/index.html
+last_modified: "Wed, 26 Jan 2022 00:59:32 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>index</title>
+    <base target="__BLANK">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="https://dokie.li/media/css/basic.css" media="all" rel="stylesheet" title="Basic" />
+    <link href="https://dokie.li/media/css/dokieli.css" media="all" rel="stylesheet" />
+    <script src="https://dokie.li/scripts/dokieli.js"></script>
+  </head>
+
+  <body about="" prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# owl: http://www.w3.org/2002/07/owl# xsd: http://www.w3.org/2001/XMLSchema# dcterms: http://purl.org/dc/terms/ dctypes: http://purl.org/dc/dcmitype/ foaf: http://xmlns.com/foaf/0.1/ pimspace: http://www.w3.org/ns/pim/space# cc: https://creativecommons.org/ns# skos: http://www.w3.org/2004/02/skos/core# prov: http://www.w3.org/ns/prov# mem: http://mementoweb.org/ns# qb: http://purl.org/linked-data/cube# schema: http://schema.org/ void: http://rdfs.org/ns/void# rsa: http://www.w3.org/ns/auth/rsa# cert: http://www.w3.org/ns/auth/cert# wgs: http://www.w3.org/2003/01/geo/wgs84_pos# bibo: http://purl.org/ontology/bibo/ sioc: http://rdfs.org/sioc/ns# doap: http://usefulinc.com/ns/doap# dbr: http://dbpedia.org/resource/ dbp: http://dbpedia.org/property/ sio: http://semanticscience.org/resource/ opmw: http://www.opmw.org/ontology/ deo: http://purl.org/spar/deo/ doco: http://purl.org/spar/doco/ cito: http://purl.org/spar/cito/ fabio: http://purl.org/spar/fabio/ oa: http://www.w3.org/ns/oa# as: https://www.w3.org/ns/activitystreams# ldp: http://www.w3.org/ns/ldp# solid: http://www.w3.org/ns/solid/terms# acl: http://www.w3.org/ns/auth/acl# dio: https://w3id.org/dio# rel: https://www.w3.org/ns/iana/link-relations/relation#" typeof="schema:CreativeWork sioc:Post prov:Entity">
+    <main>
+      <article about="" typeof="schema:Article">
+<div class="docView"><tr><div class="doc"><h1 id="modeling-the-social-benefit-of-organizations">Modeling the Social Benefit of Organizations</h1>
+<p>One of the foundational visions of Solid and the web itself is that "The web should be a platform that helps people and provides a net positive social benefit."[<a href="https://www.w3.org/2001/tag/doc/ethical-web-principles/">1</a>] Following are some thoughts on how to begin using linked data to model social benefit and in particular, how to model the social benefit of organizations.  </p>
+<p>Tim BL, in <a href="https://solidos.solidcommunity.net/public/2021/BuildingSolidAppsUsingPublicData-V3.html">his post on Public Data</a> spoke of several parts of an organization's profile, focusing primarily on the type of organization and on the membership.  I will expand on that to talk about how an organization can model its goals and activities through a lens of social benefit.</p>
+<p>It seems to me that three things are important from the start : 1) that we have a clear way to say that every activity or product has the potential to impact social well-being; 2) that we have a clear way for organizations to describe themselves in terms of the impact they want to have; 3) that community, monitoring, and regulatory organizations should have clear ways to discuss the actual impacts that organizations have.</p>
+<p>Social benefit relates to social issues - problems that people and communities face, rights and needs they have. A robust vocabulary exists for discussing social issues - the <a href="http://vocabularies.unesco.org/thesaurus">UNESCO Thesaurus</a> (hereafter referred to as un:).  It is a large, carefully organized, multi-lingual list of human activities that includes many kinds of social issues - problems like <code>un:concept5051</code> ("Domestic Violence"), human rights like <code>un:concept7681</code> ("Right to Food"), and other social needs such as <code>un:concept1983</code> ("Youth Hostels").  Additionally, the thesaurus uses the skos vocabulary to define broader/narrower/related relationships between issues, is available as <a href="http://vocabularies.unesco.org/exports/thesaurus/latest/unesco-thesaurus.ttl">Turtle</a> and <a href="http://vocabularies.unesco.org/browser/rest/v1/thesaurus/data?format=application/rdf%2Bxml">RDF-XML</a>, and has a <a href="https://skos.um.es/sparql/">SPARQL endpoint</a>.</p>
+<p>As a start I propose a class "Issue" and four predicates that take it as range.</p>
+<ul>
+<li><strong>:Issue</strong> - A human right, need, problem, or other social issue.
+</li>
+<li><strong>:impacts</strong> - The relationship between a product, service, or activity and a social issue it has an impact on.
+</li>
+<li><strong>:coreIssue</strong> - The relationship between an organization and an issue it aims to address.
+</li>
+<li><strong>:coreActionOrProduct</strong> - The relationship between an organization and the actions it takes or products it offers that impact its core issues.
+</li>
+<li><strong>:corePolicy</strong> - The relationship between an organization and documents which state the organization's policy on a social issue.</li>
+</ul>
+<p>We can then make statements like these :</p>
+<ul>
+<li><code>&lt;#Greenpeace&gt; :coreIssue &lt;#WaterPollution&gt;, &lt;#ClimateChange&gt;.</code>
+</li>
+<li><code>&lt;#EU&gt; :coreActionOrProduct [a schema:Action; label "GDPR Penalty"; :impacts &lt;#RightToPrivacy&gt;].</code>
+</li>
+<li><code>&lt;#CompanyXYZ&gt; :corePolicy [a schema:CreativeWork; label "Diversity Policy"; :impacts &lt;#RacialPrejudice&gt;].</code>
+</li>
+</ul>
+<p>I see two related ways organizations can make use of these kinds of statements - 1) on a broad level as a way to present the organization's profile and 2) At a more specific level to label the issues impacted by each specific product, service, and activity as a record of the "why" part of "how/why" and as part of the process of evaluating the organization's impact on the world.</p>
+<p>For an organization's profile, we could offer drop downs similar to the workplace-picker for individual profiles that would allow them to specify their relationship to the issues.  The broader/narrower relationships in the UNESCO thesaurus make it a good candidate for things like drop-down menus although it will undoubtedly need to be supplemented with other definitions of social issues to meet the needs of specific organizations. </p>
+<p>We could then use the organization's core issues, policies, and activities to provide a very concise overview of the organization.  For example, part of Solid Project's profile might be modeled something like this :</p>
+
+<img src="organization-profile.png">
+
+<p>If we provide a UI to display details about the actions/products, this could be the basis of a public-facing profile for the organization.  Visitors would be able to see not only that an organization aims to address an issue, but also what services and products they offer in relation to the issue.  To paraphrase Bishop Romero  - a food bank that feeds the poor and an organization asking why the poor are starving are both dealing with the issue of right to food, but they do so in very different ways that a hungry person or a person wanting to change food policy would need to know about. So the "kind" of organization is quite relevant but it can not be captured in a single type such as "NGO" or "Enterprise", or even by core issues - it must be defined also by what activities the organization undertakes and the products and services it offers.</p>
+<p>In addition to this broad public-facing use of the proposed terms, the organization's internal information infrastructure can also benefit from the terms.  For example stating that a given software product impacts a specific issue supports both internal review of impacts and external grant reporting.  Tim BL created a <a href="https://www.w3.org/DesignIssues/diagrams/solid/solid-how-why.svg">diagram of how and why</a> that draws some broad connections between Solid and goals such as "Democracy".  Here is an example of how some of those connections might be modeled in a more detailed way :</p>
+<img src="detailed-profile.png">
+
+<p>Although my examples apply mostly to NGOs, governmental agencies, and enterprises with explicitly social goals, there is no reason these same terms can't be used with more general organizations.  A car manufacturer has "Transportation" as a core issue.  The UNESCO Thesaurus contains terms for most industries, fields of academic study, and other concepts that can form the core issues of organizations.</p>
+<p>There is also a potential for comparative use of the terms.  For example to search for all organizations offering certain kinds of services in relation to a given issue.  A regulatory organization might keep lists of organizations which carry out activities that impact a given issue and therefore fall under its regulations.  </p>
+<p>The car manufacturer might list "Transportation" as one of its core issues while the Environmental Protection Agency might list "Climate Change" as an issue the car manufacturer's products impact.  Net social benefit would have to take both into account.</p>
+
+<p><b>Please note :</b>Feedback is welcome, please post <a href="https://forum.solidproject.org/t/modeling-the-social-benefit-of-organizations/5054">here</a>.</p>
+
+<h2 id="author">Author</h2>
+<p>Jeff Zucker</p>
+<h2 id="creation-date">Creation Date</h2>
+<p>2022-01-23
+ </p>
+</div></tr></div>    </main>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1aaf709a3d',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1aaf709a3d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -15,9 +15,31 @@ sources:
     id: visual-language
   - resource: ../../raw/user-guide-legacy/appendix/userroles.md
     id: legacy-user-roles
+  - resource: ../../raw/meetings/2022_02_23.md
+    id: 2022-02-23
+  - resource: ../../raw/meetings/2022_09_28.md
+    id: 2022-09-28
+  - resource: ../../raw/meetings/2023_02_01.md
+    id: 2023-02-01
+  - resource: ../../raw/meetings/2026_03_25.md
+    id: 2026-03-25
+  - resource: ../../raw/meetings/2026_05_26.md
+    id: 2026-05-26
+  - resource: ../../raw/meetings/2026_06_26.md
+    id: 2026-06-26
+  - resource: ../../raw/meetings/2026_08_19.md
+    id: 2026-08-19
+  - resource: ../../raw/meetings/2026_11_04.md
+    id: 2026-11-04
+  - resource: ../../raw/meetings/2026_11_11.md
+    id: 2026-11-11
+  - resource: ../../raw/meetings/2026_11_18.md
+    id: 2026-11-18
+  - resource: ../../raw/meetings/2026_12_16.md
+    id: 2026-12-16
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#Pane
@@ -45,6 +67,18 @@ The legacy guide (old interface) says the many “views” available through the
 - **Contributing panes (solid-panes README):** a pane can be added as an npm dependency of solid-panes (meeting-pane, issue-pane and chat-pane are imported in `src/registerPanes.js`) or under its `src/` tree. Stated goals include one npm module per pane, signed panes advertised in Turtle data and loaded automatically, and saved user preferences for which pane is used for which data type. [src: raw/docs/solid-panes/README.md]
 - **Visual language (design document):** panes are "alternative views of a thing" produced by different software modules or apps, drawn as rectangles (HTML divs) that can nest. See [Forms and visual language](../analyses/forms-and-visual-language.md). [src: raw/docs/solid-panes/docs/VisualLanguage.html]
 - **Pane repositories:** see [SolidOS repositories](../analyses/repositories.md) for the individual pane packages. [src: raw/docs/solid-panes/README.md]
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2022-02-23:** consensus not to break the `panes.UI` exports (`store`, `authn`, `authSession`); they are to be phased out over several versions. [src: raw/meetings/2022_02_23.md]
+- **2022-09-28, 2023-02-01:** dynamically loaded panes were stated to be a priority (2022-09-28) and ranked second in the 2023 planning votes (2023-02-01). [src: raw/meetings/2022_09_28.md] [src: raw/meetings/2023_02_01.md]
+- **2026-03-25:** new pane-registry interfaces cover window size, touch/pointer, screen size and light/dark theme. [src: raw/meetings/2026_03_25.md]
+- **2026-05-26:** a pane was described as a view attached to a subject or object, several panes can inspect the same resource, and panes could be implemented as web components. [src: raw/meetings/2026_05_26.md]
+- **2026-06-26:** a toolkit with one "solid pane" Vite plugin and a central dev sandbox is meant to let any pane be built alone; the current pane registry is enough and plug-and-play panes are a future goal. [src: raw/meetings/2026_06_26.md]
+- **2026-08-19:** the folder pane is coupled to the outline manager; a standalone file explorer pane is the target and was deferred. [src: raw/meetings/2026_08_19.md]
+- **2026-11-04, 2026-11-11, 2026-11-18:** a pane gets an RDF object and its label function returns a label or null; dynamically loadable panes were proposed as a Turtle file listed in the user profile and selected by RDF class; a draft spec 0.0.1 and a JSS `--panes` option exist as a server-level "stage one". [src: raw/meetings/2026_11_04.md] [src: raw/meetings/2026_11_11.md] [src: raw/meetings/2026_11_18.md]
+- **2026-12-16:** dynamic panes remain a priority; consensus is needed on registration and permissions, and a dedicated meeting was agreed. [src: raw/meetings/2026_12_16.md]
 
 ## Related concepts
 Broader: [File explorer](file-explorer.md).

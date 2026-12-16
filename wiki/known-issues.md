@@ -15,6 +15,18 @@ Open items from the 2026-11-25 team meeting (period 2026-11, new interface). Eac
 - **Release 3.2.0:** waits for the file explorer to be finished; a maintainer objected to the "320 next" tagging because it could block a 3.1.x fix release. Related: [File explorer](concepts/file-explorer.md).
 - **Dependencies:** minor updates are done on staging; major production dependency updates (especially TypeScript) are deferred.
 
+## Open items from the team meetings (to 2026-12-16)
+
+Taken from the latest meeting digests; see the digest pages in [index.md](index.md) for earlier periods. Scope: 2026, new interface unless stated.
+
+- **Grant status:** the NLnet follow-up grant was not awarded; the current grant runs through the end of March (2027, resolved from the 2026-12-16 reference date). [src: raw/meetings/2026_12_16.md]
+- **Dynamic panes:** registration and permissions need consensus and a dedicated meeting was agreed; the interface and theming for solidcommunity.net take priority. Related: [Pane](concepts/pane.md). [src: raw/meetings/2026_12_16.md]
+- **Sharing:** the first release limits general access to "folder and contents"; the notes give two different mappings of "editor", and anyone-with-the-link edit for contents only cannot yet be expressed. Related: [Sharing pane](concepts/sharing-pane.md). [src: raw/meetings/2026_12_02.md]
+- **mashlib versions (resolved):** the GitHub release list shows 3.1.0 on 2026-11-16, 3.1.1 on 2026-11-18 and 3.1.2 on 2026-11-23, and no 3.7.2; the "3.7.2" in the 2026-11-25 notes is most likely 3.1.2 (inference). Related: [mashlib](concepts/mashlib.md), [mashlib releases](analyses/mashlib-releases.md). [src: raw/releases/mashlib.md] [src: raw/meetings/2026_11_25.md]
+- **Solid Symposium year (resolved):** the 2026-12-16 notes say "May 2026", but they are dated 2026-12-16 and the symposium is held each May; the 2026-11-04 notes place the next edition in St. Gallen in May of the following year, so May 2027 is meant (inference from the URL date, rule in AGENTS.md section 11.1). The 2026 edition took place in London on 2026-05-01. [src: raw/meetings/2026_12_16.md] [src: raw/meetings/2026_11_04.md] [src: raw/blog/2026/SoSy26London_SolidOSSoSy26.html]
+- **Moving and deleting resources:** "move" and drag-and-drop URL moves are deferred because changing URLs breaks incoming links. Related: [Resource](concepts/resource.md). [src: raw/meetings/2026_09_23.md] [src: raw/meetings/2026_12_09.md]
+- **File explorer:** still the largest open grant item (2026-11-25: about 1 to 2 months). Related: [File explorer](concepts/file-explorer.md). [src: raw/meetings/2026_11_25.md]
+
 ## Open items in the developer docs
 
 Documented in `raw/docs/` (READMEs and docs snapshotted 2026-12-15); check newer sources before treating them as current.
@@ -33,7 +45,7 @@ Documented only in the legacy guide (old interface); the new-interface meaning i
 
 Documented in the legacy guide and, in general terms, in the 2026 developer docs, with no statement of how the interface changed: [Pod](concepts/pod.md), [Storage](concepts/storage.md). [src: raw/user-guide-legacy/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md]
 
-Stated by a maintainer but not yet in any raw source (TODO: unsourced): the new-interface [Storage menu item](concepts/storage-menu-item.md) is called "Storage" and replaces "Your storage" everywhere. A source should be ingested to support it.
+The 2026-06-24 and 2026-08-19 meetings label the new-interface [Storage menu item](concepts/storage-menu-item.md) "Storage"; that it replaces "Your storage" everywhere is a maintainer statement not yet in any raw source (TODO: unsourced). [src: raw/meetings/2026_06_24.md] [src: raw/meetings/2026_08_19.md]
 
 Not documented in any raw source: what ACP stands for and what the image pane does. The `mashlib` README now defines [mashlib](concepts/mashlib.md). [src: raw/docs/mashlib/README.md]
 

@@ -1,0 +1,214 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NLnet%20Grant%20Milestone2k.html
+last_modified: "Thu, 28 May 2026 08:06:36 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestone 2.k – Refactor profile pane and profile editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3, h4 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 0.4rem;
+        }
+        .subtitle {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 0.97em;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .release + .release {
+            margin-top: 0;
+        }
+        .release strong {
+            display: block;
+            margin-bottom: 0.4em;
+        }
+        .release ul {
+            margin: 0.4em 0 0.4em 1.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.4em 1em;
+            background: #205c8c;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95em;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #174a73;
+            text-decoration: none;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestone 2.k – Refactor profile pane and profile editor</h1>
+        <p><strong>May 2026</strong></p>
+        <p>This milestone focused on refactoring the SolidOS profile pane and profile editor. It builds on earlier profile work by reshaping the profile experience around the updated design, improving the editing flow, and preparing the profile pane for further design-system work in later phases.</p>
+        <p>The work was carried out in two phases. The first phase focused on delivering a functional release in time for the Solid Symposium, with priority given to core functionality and alignment with the provided designs. The second phase focused on refining the implementation, improving the user experience, and adding the remaining polish.</p>
+
+        <h2>Milestone Goals</h2>
+        <ul>
+            <li>Refactor the profile pane to match the updated design</li>
+            <li>Improve the structure and usability of the profile editor</li>
+            <li>Support authenticated editing in the new interface</li>
+            <li>Preserve accessibility and responsive behaviour across devices</li>
+            <li>Improve the mobile profile experience</li>
+        </ul>
+
+        <h2>Profile Experience Changes</h2>
+        <p>The profile pane was restructured into clearly defined sections aligned with the updated design. The implementation translated the designer's mock-ups into a working interface that remains responsive across desktop and mobile layouts.</p>
+        <p>Editing functionality was made available to authenticated users. To complete the work within the time available, profile editing temporarily moved away from the existing RDF Forms workflow. Adapting RDF Forms to fit the new interface would have required additional implementation work that was not feasible within this milestone, so the editing experience was integrated directly with the profile view for this phase. This approach will be revisited in a later phase, when RDF Forms can be brought back into the profile pane in a way that fits the new interface.</p>
+        <p>Updated colors and styling from the Figma designs were applied throughout the profile experience. Accessibility remained an important part of the work, both in the structure of the interface and in the way the design was adapted across screen sizes.</p>
+
+        <h2>Mobile and Layout Work</h2>
+        <p>Additional mobile-specific improvements were introduced through CSS updates and the new pane-registry interface. These changes made use of the environment layout configuration provided by the pane-registry and mashlib, which helped support the redesigned mobile profile experience and improved behaviour on smaller screens.</p>
+        <p>In practice, this required using a combination of media queries, container queries, and the <code>data-layout='mobile'</code> setting. Media queries are needed for standalone responsive behaviour based on viewport size, container queries are needed when the profile pane is rendered inside a constrained area of the wider SolidOS interface, and <code>data-layout='mobile'</code> is needed when the host environment explicitly switches to a mobile layout mode. Supporting all three made it possible for the profile pane to behave consistently both as a standalone view and when embedded inside the larger application shell.</p>
+
+        <h2>Tracking the Work</h2>
+        <p>The implementation for this milestone was tracked in the <a href="https://github.com/SolidOS/solidos/issues/275" target="_blank">Profile-Pane Ticket</a>.</p>
+
+        <h2>Additional Work</h2>
+        <p>Alongside the main profile-pane milestone work, some related refactoring and bug fixing was also completed.</p>
+
+        <h3>Refactoring and Development Work</h3>
+        <p>The social pane also received an initial visual refresh so it more closely matches the profile pane design. More complete designs have now been created, and future work will implement the updated social pane design.</p>
+        <p>401/403 messaging was updated to be more user friendly.</p>
+
+        <h3>Bug Fixes</h3>
+        <ul>
+            <li>Fixed <code>schedulePane</code> not showing in <code>folder-pane</code></li>
+            <li>Fixed date entry issues in forms in <a href="https://github.com/SolidOS/solidos/issues/206" target="_blank">solid-ui</a></li>
+            <li>Fixed double-clicking issues on form checkboxes <a href="https://github.com/SolidOS/solid-ui/issues/124" target="_blank">here</a></li>
+            <li>User preferences message (original login) <a href="https://github.com/SolidOS/solid-ui/issues/464" target="_blank">here</a></li>
+        </ul>
+
+        <h2>Use of Generative AI</h2>
+        <p>The SolidOS team is using GitHub Copilot integrated in Visual Studio Code. For this milestone, prompt history recorded in <code>profile-pane</code> shows use of GPT-5.3-Codex and GPT-5.4 models.</p>
+        <p>Generative AI was mainly used for implementation support and refactoring tasks, including reusable dialog helpers, UI refinements, date and role helper functions, input handling, mutation cleanup, text refactoring, and keyboard interaction test coverage.</p>
+        <p>As noted in the <code>profile-pane</code> README, comments were added in the codebase to make it explicit where code was considered 100% written by AI. These include:</p>
+        <ul>
+            <li>Edit dialogs</li>
+            <li>Data mutations</li>
+        </ul>
+        <p>Specifically:</p>
+        <ul>
+            <li>The extension of the input dialog to handle different cases — the creation of <code>shouldCloseWithoutSave</code> for instance</li>
+            <li>Dealing with the lists for language and social</li>
+            <li>Adding the web components for button, select, and combobox</li>
+            <li>Searching with ESCO/Wikipedia, specifically with organization name</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        <p>This milestone brought the profile pane and profile editor closer to the updated design while improving the overall editing experience and mobile behaviour. The work also identified the remaining design-system and data-modelling tasks needed to continue developing <code>profile-pane</code> in future work.</p>
+
+        <h2>Next Steps for Profile-Pane</h2>
+        <p>Additional work planned for <code>profile-pane</code> includes:</p>
+        <ul>
+            <li>As additional web components are developed in <code>solid-ui</code> for the SolidOS design system, they can be integrated into <code>profile-pane</code></li>
+            <li>Implement the Add to contacts button to match the design</li>
+            <li>Review profile data and predicates from the new design that are not yet covered in the existing <code>profile-pane</code></li>
+            <li>Decide how additional profile data should be stored</li>
+        </ul>
+        <p>The main work still to be done in this area concerns data-related decisions. This includes determining how the following information should be modelled, stored, and brought into <code>profile-pane</code>:</p>
+        <ul>
+            <li>Education information</li>
+            <li>Header information such as a primary phone number, email address, and address</li>
+            <li>A primary job title shown in the profile header</li>
+            <li>Potentially an organization name shown in the profile header</li>
+            <li>Country codes for phone numbers (data migration will need to be discussed)</li>
+            <li>A language proficiency</li>
+            <li>Skills that are not selected from ESCO</li>
+            <li>A type for addresses matching phone and email</li>
+        </ul>
+
+        <h2>And finally…</h2>
+        <div class="release">
+            <strong>First Release</strong>
+            <ul>
+                <li><code>profile-pane</code> v3.2.1</li>
+                <li><code>folder-pane</code> v3.1.0</li>
+                <li><code>source-pane</code> v3.1.0</li>
+                <li><code>solid-ui</code> v3.1.0</li>
+                <li><code>solid-panes</code> v4.4.0</li>
+                <li><code>mashlib</code> v2.2.0</li>
+            </ul>
+            <a href="https://github.com/SolidOS/mashlib/releases/tag/v2.2.0" target="_blank">Release notes for v2.2.0</a>
+        </div>
+        <div class="release">
+            <strong>Second Release</strong>
+            <ul>
+                <li><code>profile-pane</code> v3.2.2</li>
+                <li><code>solid-ui</code> v3.1.1</li>
+                <li><code>solid-panes</code> v4.4.1</li>
+                <li><code>mashlib</code> v2.2.1</li>
+            </ul>
+            <a href="https://github.com/SolidOS/mashlib/releases/tag/v2.2.1" target="_blank">Release notes for v2.2.1</a>
+        </div>
+
+        <a class="back-btn" href="https://solidos.solidcommunity.net/">← Back</a>
+
+        <div class="footer">SolidOS NLnet Grant Milestone 2.k &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1f0dde58a8',t:'MTc5NzQyMzQxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1f0dde58a8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

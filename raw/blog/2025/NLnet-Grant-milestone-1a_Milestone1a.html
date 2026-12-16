@@ -1,0 +1,116 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2025/NLnet%20Grant%20milestone%201a/Milestone1a.html
+last_modified: "Mon, 29 Sep 2025 13:19:18 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestone 1.a – SolidOS Backend Update</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 1rem;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestone 1.a – SolidOS Backend Update</h1>
+        <p>
+            <strong>September 2025</strong> marks the official start of our NLnet Grant work. We're kicking off with Milestone 1.a, focusing on backend development. The SolidOS codebase had outdated dependencies and numerous vulnerabilities. This milestone addresses those issues and prepares everything for the upcoming new UI.
+        </p>
+
+        <h2>About SolidOS</h2>
+        <p>
+            SolidOS consists of around <strong>13 active repositories</strong>, all of which required updates. We divided the Milestone 1.a work into three main areas:
+        </p>
+        <ul>
+            <li>Update to Node 20</li>
+            <li>Update all dependencies and fix vulnerabilities</li>
+            <li>Update Inrupt authentication library</li>
+        </ul>
+
+        <h2>Update to Node 20</h2>
+        <p>
+            Although the official work started in September, development began back in August. The codebase was previously running on Node 18, which needed to be sunset. Now, everything runs on Node 20, reflected in all CI/CD actions.
+            <br>
+            <a href="https://github.com/SolidOS/solidos/issues/219" target="_blank">GitHub issue: #219</a>
+        </p>
+
+        <h2>Update all dependencies and fix vulnerabilities</h2>
+        <p>
+            All 13 repositories have similar production and development dependencies. They build one on top of another: it starts with <strong>solid-logic</strong>, which is used by <strong>pane-registry</strong>, which in turn is used by <strong>solid-ui</strong>, and so on.
+            <br>
+            <a href="https://github.com/SolidOS/solidos/issues/221" target="_blank">GitHub issue: #221</a>
+        </p>
+
+        <h2>Update Inrupt authn library</h2>
+        <p>
+            A long-awaited update was for the <code>@inrupt/solid-client-authn-browser</code> dependency in <strong>solid-logic</strong>. We upgraded it from <strong>1.17</strong> to <strong>3.1.0</strong> (the latest as of September 2025). This work spanned multiple repositories.
+            <br>
+            <a href="https://github.com/SolidOS/solidos/issues/223" target="_blank">GitHub issue: #223</a>
+        </p>
+
+        <h2>And finally...</h2>
+        <div class="release">
+            <strong>Mashlib 1.11.1 Released!</strong><br>
+            <a href="https://github.com/SolidOS/mashlib/releases/tag/v1.11.1" target="_blank">Release notes for v1.11.1</a><br>
+            Mashlib 1.11.1 pulls in all new releases of the 12 underlying repositories.
+        </div>
+
+        <div class="footer">
+            SolidOS NLnet Grant Milestone 1.a &copy; 2025
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1c29d0bc44',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1c29d0bc44',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

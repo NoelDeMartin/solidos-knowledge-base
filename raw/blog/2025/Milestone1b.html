@@ -1,0 +1,228 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2025/Milestone1b.html
+last_modified: "Fri, 13 Feb 2026 13:29:35 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestone 1.b – SolidOS Modernize Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 1rem;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+}
+pre, code {
+background: #f1f8ff;
+padding: 0.5em;
+border-radius: 4px;
+display: inline;
+overflow-x: auto;
+}
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestone 1.b – SolidOS Modernize Code</h1>
+        <p><strong>November 2025</strong> marks a bit over a month since our previous release. Milestone 1.b focuses on the modernization and optimization of the SolidOS codebase — once again a milestone centered heavily on backend improvements. Below is an overview of the work completed during this phase.</p>
+
+        <h2>About SolidOS</h2>
+        <p>SolidOS is a monolithic, plugin-based, semantic web application framework.</p><p> It is <i>monolithic</i> in the sense that Mashlib is bundled into a single build (historically via webpack). All panes and dependencies are packaged into one large JavaScript file. Despite this, the internal architecture is modular:</p>
+        <ul>
+            <li>Each pane is a self-contained module that exports metadata and a render function.</li>
+            <li>Libraries such as <strong>solid-ui</strong> and <strong>rdflib</strong> provide shared utilities and UI components.</li>
+            <li>Mashlib orchestrates the system but does not define application logic.</li>
+        </ul>
+        <p>It is <i>plugin-based</i> thanks to its dynamic pane system: each pane registers itself through <code>solid-panes.register()</code>. </p><p> Finally, the UI is <i>semantic data–driven</i> rather than URL- or route-driven (as in React, Angular, or Vue). The RDF type of the resource dictates which UI to display, and the RDF graph acts as the central shared data model.</p>
+
+        <h2>Conclusion: Comparison to Modern Architectures</h2>
+        <table>
+            <tr><th>Modern Analogy</th><th>Mashlib Equivalent</th></tr>
+            <tr><td>React app</td><td>SolidOS (app shell)</td></tr>
+            <tr><td>Redux store</td><td>rdflib IndexedFormula</td></tr>
+            <tr><td>Components</td><td>solid-ui widgets</td></tr>
+            <tr><td>Feature modules</td><td>solid-panes</td></tr>
+            <tr><td>Framework/runtime</td><td>mashlib orchestrator</td></tr>
+        </table>
+
+        <h2>Milestone 1.b Work</h2>
+        <p>All work was tracked in a single <a href="https://github.com/SolidOS/solidos/issues/224" target="_blank"> GitHub issue: #224</a>. Work included architectural changes, code structure updates, configuration improvements, aligned build processes, release bundling, and code fixes.</p>
+
+        <h2>Architectural Changes</h2>
+        <p>The biggest architectural update was the decision not to bundle <strong>rdflib</strong>, <strong>solid-logic</strong>, and <strong>solid-ui</strong> inside Mashlib. Developers now explicitly import dependencies:</p>
+<div class="release">
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/rdflib/dist/rdflib.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/solid-logic/dist/solid-logic.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/solid-ui/dist/solid-ui.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+const rdf = window.$rdf;
+const logic = window.SolidLogic;
+const UI = window.UI;
+logic.authn.checkUser().then((webId) => {
+  const solidLogo = 'https://solidproject.org/assets/img/solid-emblem.svg'
+  const myButton = UI.widgets.button(document, solidLogo, 'test', () => alert('clicked!'))
+  UI.widgets.clearElement(document.body)
+  document.body.appendChild(myButton)
+})
+&lt;/script&gt;</code></pre>
+</div>
+
+        <p>This reduces coupling, improves bundling, enables future experimentation, and improves <b>tree-shaking</b>. Mashlib bundle size decreased from 5.67 MiB to <b>4.33 MiB</b>.</p>
+
+        <h2>Code Structure Updates</h2>
+        <ul>
+            <li>Repositories now build to <code>dist</code> instead of <code>lib</code>.</li>
+            <li><strong>solid-logic</strong> and <strong>solid-ui</strong> are now ESM-first, still providing UMD bundles.</li>
+            <li>Only <code>dist/</code>, README, and license are published. Legacy <code>.npmignore</code> files were removed.
+</li>
+            <li>Tests moved to <code>test/</code>, source to <code>src/</code>.</li>
+        </ul>
+
+        <h2>Improved Configurations</h2>
+<p>Across the 13 repositories, configurations for Babel, ESLint, TypeScript, and Webpack were unified and modernized, all adopting ESM-style <code>.mjs</code> configs.
+</p>
+        <h3>Babel</h3>
+        <ul>
+            <li>Targets browsers &gt;1% share, last 3 versions, actively maintained.</li>
+            <li>Optional TypeScript preset.</li>
+        </ul>
+
+        <h3>TypeScript</h3>
+        <ul>
+            <li>Target: ES2019</li>
+            <li>Libs: DOM + ES2019</li>
+            <li>Module: ESNext</li>
+            <li>Separate test configs</li>
+        </ul>
+
+        <h3>ESLint</h3>
+        <p>Modernized ESLint setup with shared configs:</p>
+        <ul>
+            <li>Uses <code>neostandard</code> instead of <code>@eslint/js</code>.</li>
+            <li>Removes <code>@typescript-eslint</code> plugin in favor of TS checks.</li>
+            <li>Strict TS rules: <code>strictNullChecks</code>, <code>noImplicitThis</code>, <code>alwaysStrict</code>, <code>noUnusedLocals</code>. enforced through tsconfigs with complementary style rules for js.</li>
+        </ul>
+
+        <h3>Webpack</h3>
+        <ul>
+            <li>UMD bundles for releases including minified versions.</li>
+            <li>ESM bundles for solid-logic and solid-ui.</li>
+            <li>Browser mappings for Node modules.</li>
+            <li>Explicit externals for rdflib/solid-logic/solid-ui.</li>
+<li>Dev configs include source maps and alias mappings. For a full example, see the development files and dev webpack configuration in profile-pane.</li>
+        </ul>
+
+        <h3>Jest</h3>
+        <p>Updated configuration with improved coverage and module mappings.</p>
+
+        <h2>Working with .ttl Files</h2>
+        <p>Repositories now use <code>babel-plugin-inline-import</code> instead of Makefile preprocessing. Used in: solid-panes, profile-pane, contacts-pane, meeting-pane.</p>
+
+        <h2>Aligned Build Process</h2>
+        <ul>
+            <li>Standardized scripts: clean, build, lint, lint-fix, test, test-coverage, typecheck, prepublishOnly, preversion, postpublish.</li>
+            <li>Type checking, TypeScript compilation, Webpack bundling or Babel transpilation, declaration generation.</li>
+        </ul>
+
+        <h2>Dependencies & CI/CD</h2>
+        <ul>
+            <li>Dropped support for Node 18.</li>
+            <li>Removed unused dependencies, added missing ones.</li>
+            <li>Moved rdflib, solid-logic, and solid-ui to <code>peerDependencies</code>.</li>
+            <li>Unified GitHub Actions publishing.</li>
+<li>Removed husky, lint-staged, and legacy release.yml.</li>
+<li>Additional configurations: dependabot dependency updates and merges upon green builds.</li>
+        </ul>
+
+        <h2>Code Fixes</h2>
+        <ul>
+            <li>Improved solid-logic singleton and exported missing types.</li>
+            <li>Improved solid-ui exports.</li>
+            <li><h4>Small pane fixes</h4><ul>
+<li>activitystreams-pane: many null checks added
+</li>
+<li>contacts-pane: improved null and type checking
+</li>
+<li>folder-pane: added user-auth checks
+</li>
+<li>meeting-pane: replaced var with const, migrated from require → import
+</li> 
+</ul>
+</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        <p>Mashlib and its repositories now target modern browsers, ship ESM bundles, and support tree-shaking.</p>
+
+        <h2>Ideas for the Future</h2>
+        <ul>
+            <li>Create shared org-level config packages.</li>
+            <li>Streamline build processes further.</li>
+            <li>Automated Mashlib release orchestration.</li>
+        </ul>
+
+        <h2>And finally…</h2>
+        <div class="release">
+            <strong>Mashlib 2.0.0 is out!</strong><br>
+<a href="https://github.com/SolidOS/mashlib/releases/tag/v2.0.0">Release notes for v2.0.0</a><br>
+            A major version bump across all 12 underlying repositories.
+        </div>
+
+        <div class="footer">SolidOS NLnet Grant Milestone 1.b © 2025</div>
+    </div>
+
+        <div class="footer">SolidOS NLnet Grant Milestone 1.b &copy; 2025</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1b7eaeb090',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1b7eaeb090',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -9,9 +9,25 @@ sources:
     id: legacy-source-view
   - resource: ../../raw/docs/solid-panes/docs/conventions.md
     id: data-conventions
+  - resource: ../../raw/meetings/2021_12_01.md
+    id: 2021-12-01
+  - resource: ../../raw/meetings/2023_01_11.md
+    id: 2023-01-11
+  - resource: ../../raw/meetings/2023_12_13.md
+    id: 2023-12-13
+  - resource: ../../raw/meetings/2026_06_10.md
+    id: 2026-06-10
+  - resource: ../../raw/meetings/2026_07_29.md
+    id: 2026-07-29
+  - resource: ../../raw/meetings/2026_08_05.md
+    id: 2026-08-05
+  - resource: ../../raw/meetings/2026_11_18.md
+    id: 2026-11-18
+  - resource: ../../raw/user-guide-legacy/README.md
+    id: README
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#SourcePane
@@ -41,6 +57,17 @@ The source pane is a Solid-compatible source code editor for the solid-panes sys
 - Adding a "Source" tool to a container creates an empty document as an LDP resource, with its content type guessed from the extension. See [Data conventions](../analyses/data-conventions.md). [src: raw/docs/solid-panes/docs/conventions.md]
 
 The meeting of 2026-11-25 does not mention the source pane. The labels “code pane” and “code viewer” are not found in the raw sources.
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2021-12-01:** editing happens in the source pane, so the markdown pane would use only the human-readable pane for now. [src: raw/meetings/2021_12_01.md]
+- **2023-01-11:** a Compact button compacts Turtle and JSON-LD; source-pane PR 42 was in review. [src: raw/meetings/2023_01_11.md]
+- **2023-12-13:** the source pane did not work properly with CSS when chat security features were on (source-pane issue 53), possibly due to rdflib changes. [src: raw/meetings/2023_12_13.md]
+- **2026-06-10:** explicit Edit mode with Save/Cancel in the header, Edit disabled with a tooltip without write access, and a lazy-loaded CodeMirror editor with a default dark theme. [src: raw/meetings/2026_06_10.md]
+- **2026-07-29:** the source pane becomes a read-only data viewer with syntax highlighting; collapsible Metadata/Triples sections were proposed (this follows the edit-mode design of 2026-06-10; the notes do not reconcile them). [src: raw/meetings/2026_07_29.md]
+- **2026-08-05:** RDF/XML and N3 views may reuse the editor but must not be editable. [src: raw/meetings/2026_08_05.md]
+- **2026-11-18:** the source pane stays separate from the human-readable pane. [src: raw/meetings/2026_11_18.md]
 
 ## Related concepts
 Broader: [Pane](pane.md).

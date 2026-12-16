@@ -1,0 +1,215 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NLnet%20Grant%20Milestone%203m%20and%203p.html
+last_modified: "Fri, 02 Oct 2026 14:33:24 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestones 3.m and 3.p – Design System Components and Storybook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://unpkg.com/solid-ui@3.1.3-12/dist/theme.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3, h4 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 0.4rem;
+        }
+        .subtitle {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 0.97em;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        ul li {
+            margin: 15px 0;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .release strong {
+            display: block;
+            margin-bottom: 0.4em;
+        }
+        .release ul {
+            margin: 0.4em 0 0.4em 1.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.4em 1em;
+            background: #205c8c;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95em;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #174a73;
+            text-decoration: none;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+
+        solid-ui-provider {
+            display: flex;
+            flex-direction: column;
+            margin: 1.25rem 0;
+            padding: 1.25rem 1.5rem;
+            background: var(--solid-ui-color-slate-50, #f8fafc);
+            border: 1px solid var(--solid-ui-color-slate-200, #e2e8f0);
+            border-radius: 8px;
+        }
+
+        solid-ui-provider > p {
+            margin: 0.75rem 0 0;
+            color: var(--solid-ui-color-gray-500, #6a7282);
+            font-size: var(--solid-ui-font-size-sm, 0.875rem);
+        }
+
+        solid-ui-guard[data-state-loggedin] {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem 1rem;
+            padding: 0.75rem 1rem;
+            background: #fff;
+            border: 1px solid var(--solid-ui-color-slate-200, #e2e8f0);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        }
+
+        solid-ui-guard[data-state-loggedin] > p {
+            margin: 0;
+            color: var(--solid-ui-color-gray-700, #364153);
+            font-size: var(--solid-ui-font-size-md, 1rem);
+            font-weight: 700;
+        }
+
+        solid-ui-guard[data-state-loggedin] > solid-ui-avatar {
+            --size: 2.25rem;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 2px solid var(--solid-ui-color-white, #fff);
+            box-shadow: 0 0 0 1px var(--solid-ui-color-slate-200, #e2e8f0);
+        }
+
+        solid-ui-guard[data-state-loggedin] > solid-ui-logout-button {
+            margin-left: auto;
+        }
+    </style>
+
+    <script type="module" src="https://unpkg.com/solid-ui@3.1.3-12/dist/components.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestones 3.m and 3.p – Design System Components and Storybook</h1>
+        <p class="subtitle"><strong>July 2026</strong> · By <a href="https://noeldemartin.com/" target="_blank">Noel De Martin</a></p>
+        <p>After a few months at work, we now have a Design System for SolidOS!</p>
+        <p>There is still some work ahead of us (see milestone 3n), but these 2 milestones leave us with a robust base to build on.</p>
+        <p>Other than purely Design System work, we've also improved accessibility and started preparing for theming (see milestone 3o).</p>
+
+        <h2>Milestone Goals</h2>
+        <ul>
+            <li>Accessibility of <code>solid-ui</code> components.</li>
+            <li>Create a Storybook-like reusable elements/components library - update and fix the existing one.</li>
+        </ul>
+
+        <h2>The Design System</h2>
+        <p>After an initial review of the SolidOS stack, it was clear that there was a lot of room for improvement in how the UI is built. Some parts of the codebase used modern Web Components based on <a href="https://lit.dev/" target="_blank">Lit</a>, whilst others used <code>lit-html</code> to render the HTML imperatively. Some parts even called native browser APIs directly (<code>document.createElement()</code>, etc.). There is nothing inherently wrong with those, but the lack of consistency made it hard to navigate the codebase, and also hindered our ability to apply holistic improvements.</p>
+        <p>After some discussions, we arrived at the conclusion to migrate everything to Web Components built with Lit. We drew a lot of inspiration from <a href="https://webawesome.com/" target="_blank">Web Awesome</a>, and ended up incorporating it as a dependency. All the components <a href="https://github.com/SolidOS/solid-ui/issues/773" target="_blank">have been built with accessibility in mind from the start</a>, and we've made sure that they can work as drop-in replacements for native elements (such as participating in forms and relying on native APIs as much as possible).</p>
+        <p>This process is still ongoing, but today's announcement marks an important milestone because we've completed all the fundamental building blocks.</p>
+        <p>However, this work goes beyond a simple change in technology. It also marks a change towards a Design System mindset. Instead of rebuilding UIs from scratch every time, we'll be taking advantage of these reusable pieces to create consistent UIs out of the box. And the good news is that you can use them too! Because <code>solid-ui</code> is now a Web Component library, it can easily be used outside of the SolidOS stack. In fact, I'm going to embed an example right here:</p>
+
+        <solid-ui-provider>
+            <solid-ui-guard>
+                <solid-ui-account slot="guest"></solid-ui-account>
+                <solid-ui-account slot="initializing"></solid-ui-account>
+
+                <solid-ui-avatar></solid-ui-avatar>
+                <p>You're logged in!</p>
+                <solid-ui-logout-button></solid-ui-logout-button>
+            </solid-ui-guard>
+            <p>(inspect the source of the page to see how this works!)</p>
+        </solid-ui-provider>
+
+        <p>At the moment, we haven't released a stable version, because we'll need to make some tweaks as we keep updating the rest of the UI. But as you can see with the snippet above, this is already available in a prerelease (no guarantees of stability, but ready for tinkering and experimenting).</p>
+
+        <h2>Storybook and documentation</h2>
+        <p>An important part of all this work was to create a suite of <a href="https://storybook.js.org/" target="_blank">Storybook</a> examples. We had used it before, but it had been outdated for a while and we used the opportunity to update to the latest version and rethink our approach to writing stories.</p>
+        <p>Now, these serve both as documentation and developer sandboxes to test edge-cases and different environments (viewport size, theme, auth state, etc.).</p>
+        <p>You can find an online version of the Storybook here: <a href="https://solidos.github.io/solid-ui/examples/storybook/" target="_blank">Solid UI Storybook</a>.</p>
+        <p>Some particularly interesting ones are:</p>
+
+        <ul>
+            <li><a href="https://solidos.github.io/solid-ui/examples/storybook/?path=/docs/basic-ui-combobox--docs" target="_blank">Combobox</a>: It provides both JavaScript and HTML-driven APIs to render async options, besides participating in forms like a native form control.</li>
+            <li><a href="https://solidos.github.io/solid-ui/examples/storybook/?path=/docs/solid-account--docs" target="_blank">Account</a>: Encapsulates auth session status and actions. This component is a good example of how the Design System tackles state management and takes advantage of global state (all powered by <a href="https://lit.dev/docs/data/context/" target="_blank">Lit context</a>).</li>
+            <li><a href="https://solidos.github.io/solid-ui/examples/storybook/?path=/docs/advanced-dialogs--docs" target="_blank">Dialogs</a>: Shows a new approach to working with dialogs that introduces a more declarative API. This is also closer to how native browser APIs work, such as <code>alert()</code> or <code>confirm()</code>.</li>
+        </ul>
+
+        <h2>Other improvements</h2>
+        <p>Those were the most relevant improvements, but we've also used the opportunity to improve other things:</p>
+        <ul>
+            <li>Migrated <code>solid-ui</code> and other repositories to <a href="https://vite.dev/" target="_blank">Vite</a> (they were using Webpack before). Besides modernizing the toolchain, this also allowed us to consolidate multiple configuration files (<code>jest.config.js</code>, <code>webpack.config.js</code>, <code>webpack.dev.config.js</code>, etc.) into one (<code>vite.config.ts</code>). We also improved the build config to produce better bundles (supporting tree-shaking, ESM, CJS, CDNs, etc.).</li>
+            <li>Created the <code>solidos-toolkit</code> package. This allows us to reuse different Vite configurations and plugins across repositories. It should also simplify the development of 3rd party panes.</li>
+            <li>Consolidated pane sandboxes into a reusable Vite plugin, also included in <code>solidos-toolkit</code>. Previously, most pane repositories had the same <code>dev/</code> folder with copy-pasted code to work on a pane during development. This "pane dev sandbox" is also a great example of the flexibility of Web Components, because its UI is built using the same Design System components for authenticating with Solid.</li>
+            <li>Started migrating some panes to the Design System, like the Header in <code>solid-panes</code> or the Add Contact modal in <code>contacts-pane</code>.</li>
+            <li>Made some small improvements to the login UX, such as displaying a loading state when the authentication process is initializing (it just displayed the "logged out" view before, which could be misleading).</li>
+        </ul>
+
+        <a class="back-btn" href="https://solidos.solidcommunity.net/">← Back</a>
+
+        <div class="footer">SolidOS NLnet Grant Milestones 3.m and 3.p &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1d9924862a',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1d9924862a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -9,9 +9,23 @@ sources:
     id: data-conventions
   - resource: ../../raw/user-guide-legacy/README.md
     id: legacy-user-guide
+  - resource: ../../raw/meetings/2022_09_21.md
+    id: 2022-09-21
+  - resource: ../../raw/meetings/2023_11_15.md
+    id: 2023-11-15
+  - resource: ../../raw/meetings/2026_05_06.md
+    id: 2026-05-06
+  - resource: ../../raw/meetings/2026_07_29.md
+    id: 2026-07-29
+  - resource: ../../raw/meetings/2026_09_09.md
+    id: 2026-09-09
+  - resource: ../../raw/meetings/2026_09_16.md
+    id: 2026-09-16
+  - resource: ../../raw/meetings/2026_11_04.md
+    id: 2026-11-04
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#Pod
@@ -33,6 +47,16 @@ The `solidos` README says users get into the Solid ecosystem once they create a 
 - **Legacy guide (old interface), other people’s Pods:** to view another person’s Pod, its origin must be added as a trusted app on the user’s own profile. [src: raw/user-guide-legacy/README.md]
 
 The 2026-11 meeting and the source-pane README do not define Pod. Whether the new interface changes anything about how Pods are presented is not documented. The alternative label “Personal Online Data” is not supported by the raw sources.
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2022-09-21:** an XSS concern was raised about uploaded HTML or JS files; it matters only if pods share a domain, so per-pod subdomains or disallowing JS were suggested. [src: raw/meetings/2022_09_21.md]
+- **2023-11-15:** one identity can have multiple pods in CSS 7. [src: raw/meetings/2023_11_15.md]
+- **2026-05-06:** a private pod root without a profile URL gives an error rather than a landing page; the team weighed this against revealing which URLs exist (403 versus 404) and made no decision. [src: raw/meetings/2026_05_06.md]
+- **2026-07-29:** the navbar shows "Home" and the pod name on your own profile, and on someone else's profile their WebID and a "Go back to your Pod" button; viewing another user's pod should be read-only. [src: raw/meetings/2026_07_29.md]
+- **2026-09-09, 2026-09-16:** users broke pods by deleting the profile-card OIDC issuer triple; a guard was added in Pivot and a CSS component and PR now refuse WebID or issuer deletion. [src: raw/meetings/2026_09_09.md] [src: raw/meetings/2026_09_16.md]
+- **2026-11-04:** by default a pod on solidcommunity.net is viewable, and the team wants users told about this at pod creation. [src: raw/meetings/2026_11_04.md]
 
 ## Related concepts
 Broader: [SolidOS](solidos.md).

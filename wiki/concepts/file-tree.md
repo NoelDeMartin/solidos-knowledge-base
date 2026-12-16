@@ -5,9 +5,11 @@ description: In the legacy guide (old interface), the file tree is the Folder vi
 sources:
   - resource: ../../raw/user-guide-legacy/README.md
     id: legacy-user-guide
+  - resource: ../../raw/meetings/2026_08_19.md
+    id: 2026-08-19
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#FileTree
@@ -26,6 +28,11 @@ The legacy guide (old interface) does not use the term “file tree”. It descr
 - **Your storage:** selecting “Your storage” displays a folder view of the user’s storage. [src: raw/user-guide-legacy/README.md]
 
 Whether the new-interface file explorer keeps a tree, and any 2026-11 description of a file tree: not documented. The label “Resource tree” is not found in the raw sources.
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2026-08-19:** the "open in new tab" icon stays on tree items. [src: raw/meetings/2026_08_19.md]
 
 ## Related concepts
 Broader: [File explorer](file-explorer.md).

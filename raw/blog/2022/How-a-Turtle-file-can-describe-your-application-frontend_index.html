@@ -1,0 +1,99 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2022/How%20a%20Turtle%20file%20can%20describe%20your%20application%20frontend/index.html
+last_modified: "Wed, 20 Jul 2022 09:29:42 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+note: "Embedded base64 data: URIs replaced by a placeholder."
+---
+
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>How a Turtle file can describe your application frontend</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="https://dokie.li/media/css/basic.css" media="all" rel="stylesheet" title="Basic" />
+    <link href="https://dokie.li/media/css/dokieli.css" media="all" rel="stylesheet" />
+    <script src="https://dokie.li/scripts/dokieli.js"></script>
+  </head>
+
+  <body about="" prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# owl: http://www.w3.org/2002/07/owl# xsd: http://www.w3.org/2001/XMLSchema# dcterms: http://purl.org/dc/terms/ dctypes: http://purl.org/dc/dcmitype/ foaf: http://xmlns.com/foaf/0.1/ pimspace: http://www.w3.org/ns/pim/space# cc: https://creativecommons.org/ns# skos: http://www.w3.org/2004/02/skos/core# prov: http://www.w3.org/ns/prov# mem: http://mementoweb.org/ns# qb: http://purl.org/linked-data/cube# schema: http://schema.org/ void: http://rdfs.org/ns/void# rsa: http://www.w3.org/ns/auth/rsa# cert: http://www.w3.org/ns/auth/cert# wgs: http://www.w3.org/2003/01/geo/wgs84_pos# bibo: http://purl.org/ontology/bibo/ sioc: http://rdfs.org/sioc/ns# doap: http://usefulinc.com/ns/doap# dbr: http://dbpedia.org/resource/ dbp: http://dbpedia.org/property/ sio: http://semanticscience.org/resource/ opmw: http://www.opmw.org/ontology/ deo: http://purl.org/spar/deo/ doco: http://purl.org/spar/doco/ cito: http://purl.org/spar/cito/ fabio: http://purl.org/spar/fabio/ oa: http://www.w3.org/ns/oa# as: https://www.w3.org/ns/activitystreams# ldp: http://www.w3.org/ns/ldp# solid: http://www.w3.org/ns/solid/terms# acl: http://www.w3.org/ns/auth/acl# dio: https://w3id.org/dio# rel: https://www.w3.org/ns/iana/link-relations/relation#" typeof="schema:CreativeWork sioc:Post prov:Entity">
+    <main>
+      <article about="" typeof="schema:Article">
+
+      <h1>How a Turtle file can describe your application frontend</h1>
+
+
+
+
+<p>Like most of our community members I am a developer. Over the past years, I specialised in Semantic Web, particularly I got proficient in SKOS based Knowledge Graphs enriched with custom ontologies. RDF all the way! Frontend frameworks are not my strong suit and I would choose a RDF based solution anyday.</p>
+<p>As you might already get the feeling (and because the title gives it away), I am building up a story lobbying for having frontends built in RDF. So I was pretty flabbergasted when I found out this is already possible! Let me show you exactly how. </p>
+<p>A short note about my goal.</p>
+<p>I have a Pod with my data on it and I want to create an application to showcase some of this data. I know RDF modelling, basic HTML and CSS. How can I do this? The screenshots in Figure 1 exemplify what I want to achieve. I need to  get from RDF to a HTML page.</p>
+<p align="center">
+<img src="rdfToUi.jpg" width="75%" />
+<br />
+<span>Figure 1: Ramen application description in RDF rendered as a Web App with HTML & CSS</span>
+</p>
+
+<p>Let’s get into the technical details. To help me achieve my goal, my colleague from <a href="https://github.com/SolidOS/solidos">SolidOS</a>, <a href="https://github.com/jeff-zucker">Jeff Zucker,</a> created a prototype library written in JS. Jeff’s prototype library is built on top of a <a href="https://github.com/SolidOS">SolidOS stack</a> library, the <a href="https://github.com/SolidOS/solid-ui">solid-ui</a>. (Solid-ui is part of what most of the community knows as <a href="https://github.com/SolidOS/mashlib">mashlib</a>.) Jeff’s lib, called <a href="https://github.com/jeff-zucker/solid-ui-components">solid-ui-components, adds</a> some fancy elements, like accordions (the menus on the left in the HTML page), and a seamless loading of RDF resources to make it possible to build easy and fast cool frontends.</p>
+<p>Solid-ui-components and solid-ui both can interpret and translate to HTML a frontend RDF resource. This particular RDF resource we call a <i>form</i>. A <i>form</i> describes how the application looks like through using the <a href="https://www.w3.org/ns/ui">UI ontology</a> created by <a href="https://github.com/timbl">Sir Tim Berners-Lee</a>. Hence the UI is written in Turtle. A snippet example is shown in Figure 2.<span> </span></p>
+
+<p align="center">
+        <img src="AccordionInRDF.png" width="75%" />
+<br />
+<span>Figure 2: An accordion element for the frontend menu filled with a SPARQL query</span>
+</p>
+
+<p>The menu items are dynamically filled by making use of a SPARQL engine like Comunica. The <a href="https://github.com/comunica/comunica">Comunica JS lib</a> can be imported directly in HTML. An alternative is to not use Comunica at all, case in which there is a default packed SPARQL query engine for basic querying (packed in <a href="https://github.com/linkeddata/rdflib.js/">rdflib</a>, a dependency of <a href="https://github.com/SolidOS/mashlib">mashlib</a> and <a href="https://github.com/SolidOS/solid-ui">solid-ui)</a>.</p><p>The rest of the application is a basic one page HTML and CSS. I didn't even write my own CSS but I used an existing framework called <a href="https://simplecss.org/">Simple CSS</a>. </p><p>The one page HTML application is now deployed on my own Pod provisioned at <a href="https://solidcommunity.net/">solidcommunity.net</a>. But it can, as well, be deployed on your favourite hosting platform. </p><p>All the needed data is on my Pod but that is not mandatory. The raw data and the <i>form</i> could be on any other Pod (the app needs to have access and for now it does not make use of any ACL or ACP process).  Visit the resulting demo application on my Pod over at <a href="https://timea.solidcommunity.net/HelloWorld/index.html">Solid Hello Worlds</a>.</p><p>This shows me yet again, the future is closer than we think, we just have to be brave to imagine it. </p><p>Pod on!</p><p><b>Next reading in this series -> </b>Frontends that let you edit the data: <a href="https://solidos.solidcommunity.net/public/2022/RDF%20forms%20for%20Solid/">RDF forms for Solid</a>.</p><p>Resources:</p><ul><li><span>Find the complete project, split up in different use cases and using different prototype libraries, on </span><a href="https://github.com/timea-solid/SolidHelloWorlds">my GitHub repository.</a><span> I go into more details about the used data model too.</span></li><li>Also visit the SolidOS team blogs over at the <a href="https://solidos.solidcommunity.net/">project Pod</a><span> where we share the latest prototypes and use cases.</span></li><li>For getting in touch with the SolidOS team, find us chatting each day on our <a href="https://gitter.im/solid/solidos">SolidOS Gitter channel</a><span>.</span></li></ul><dl id="document-modified">
+      <dt>Modified</dt>
+      <dd><time content="2022-07-20T09:29:41.129Z" datatype="xsd:dateTime" datetime="2022-07-20T09:29:41.129Z" property="schema:dateModified">2022-07-20</time></dd>
+    </dl>
+        <dl id="document-published">
+      <dt>Published</dt>
+      <dd><time content="2022-07-20T09:29:41.129Z" datatype="xsd:dateTime" datetime="2022-07-20T09:29:41.129Z" property="schema:datePublished">2022-07-20</time></dd>
+    </dl>
+
+
+        <dl id="document-language"><dt>Language</dt><dd><span content="en" lang="" property="dcterms:language" xml:lang="">English</span></dd></dl>
+        
+        <dl id="document-status"><dt>Document Status</dt><dd prefix="pso: http://purl.org/spar/pso/" rel="pso:holdsStatusInTime" resource="#c150af80-1dc0-4b2d-8a81-6108cca342c3"><span rel="pso:withStatus" resource="http://purl.org/spar/pso/published" typeof="pso:PublicationStatus">Published</span></dd></dl>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        </article>
+    </main>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f19596f09f6',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f19596f09f6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

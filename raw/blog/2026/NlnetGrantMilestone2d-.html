@@ -1,0 +1,142 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NlnetGrantMilestone2d-.html
+last_modified: "Mon, 18 May 2026 08:43:31 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestone 2.d – Gather requirements, feasibility of technical solution, implementation of said technical solution in profile pane</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background:  #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding:  0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3, h4 {
+            color:  #205c8c;
+        }
+        h1 {
+            margin-bottom: 1rem;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin:  1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding:  1em;
+            margin:  2em 0 1em 0;
+            border-radius: 4px;
+        }
+        . footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding:  0.5em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestone 2.d – Gather requirements, feasibility of technical solution, implementation of said technical solution in profile pane</h1>
+        <p><strong>January 2026</strong>, and here we are with a new release. Milestone 2.d focuses on everything CSS in mashlib and started adding accessibility to the profile-pane. Requirements have been discussed, and prototypes were implemented to make sure the work covers all community aspects.</p>
+
+        <h2>How SolidOS has been thus far</h2>
+        <p>In previous releases of SolidOS, a lot of effort was already contributed towards consolidating the existing styling. There were JavaScript files loading style, inline styles, jss and some ns.ui, which I cannot remember what they did.  This work was reported in <a href="https://github.com/SolidOS/solidos/issues/224" target="_blank">this ticket</a>. In any case, that was where the SolidOS styling task was left before the grant. And of course, the panes and all repos have a lot of CSS, debatable if their location is correct or not. </p>
+
+        <h2>Milestone 2.d Work</h2>
+        <p>The work of this milestone contained 3 goals:</p>
+        <ul>
+            <li>gather requirements</li>
+            <li>decide in the team which technical solution is best by showcasing with prototypes what is possible</li>
+            <li>implement decided technological solution</li>
+        </ul>
+
+        <h2>Requirements</h2>
+        <p><a href="https://github.com/SolidOS/solidos/discussions/229">A discussion</a> was opened in the SolidOS GitHub repo where everyone could contribute to the discussion. Dissemination and further discussions happened on the SolidOS Matrix channel and in a weekly team meeting.</p>
+        <p>Next, I report on the conclusions.</p>
+        <p>High-level gathered requirements for SolidOS are:</p>
+        <ul>
+            <li>longevity (W3C standards)</li>
+            <li>accessibility (WCAG 2.2 compliant)</li>
+            <li>reusability</li>
+            <li>developer adoption (use in React/Vue/Svelte/etc.)</li>
+        </ul>
+        <p>The longevity requirement is undebatable.</p>
+        <p>Accessibility is a requirement by the grant, which involves using HTML5 and ARIA. </p>
+        
+        <h3>Reusability</h3>
+        <p><strong>solid-ui</strong> was always envisioned as an HTML elements library dedicated to Solid functionality. Example: a list built based on a given predicate to more complex widgets like a login window. These HTML elements will have styles that can be themed to look like the app they are used in.</p>
+        <p><strong>solid-panes</strong> are mini applications, such as profile dashboard, file explorer, and contacts. They use solid-ui HTML elements and add more HTML functionality where needed. They also have their own style elements for extra elements it implements. For example, the QR code in the profile card. Like solid-ui, the entire pane's style will be able to be themed to look like the app they are used in.</p>
+
+        <h3>Developer adoption</h3>
+        <p>To make it easy for developers to reuse solid-ui HTML elements and maybe an entire pane, they need to be easy to add into their existing frameworks (React/Vue/Svelte/etc.) or use in simple HTML. </p>
+
+        <h2>Prototyping</h2>
+        <p>Different approaches were considered, directly prototyping in profile-pane what is possible. It was easy, together with these CSS decisions, to also implement accessibility features.</p>
+        <p>First, we tried to implement CSS modules in profile-pane. See the corresponding <a href="https://github.com/SolidOS/profile-pane/pull/100" target="_blank">closed PR</a>. This did not work because the entire build needed to use ESM modules for all repos. We are not ready for this. Another approach was the usage of Shadow DOM. This work was consolidated in <a href="https://github.com/SolidOS/profile-pane/pull/346" target="_blank">this closed PR</a>. This was not accepted by the team because it would create too much overhead on each pane. These prototypes were important to flesh out the requirements. At the same time, both of these approaches brought in technical implementation overhead that the team was not comfortable with.</p>
+
+        <h2>Chosen technical solution</h2>
+        
+        <h3>CSS solution</h3>
+        <p>In the end, changes will be introduced gradually to the above requirements. The panes, such as profile-pane will consolidate their CSS in dedicated style files which are directly imported in JavaScript, TypeScript, respectively, and released together with the lib of the repository. Later, solid-ui will possibly make use of Web Components for non-native HTML elements, which need to encapsulate solid-tailored features while preserving accessibility too.</p>
+        <p>Panes will make use of an overall SolidOS theme which, for now, resides in the mashlib repository. Attempts were made to create a light and a dark theme that automatically switch based on the user's OS preference. This will be rolled out later. For the future, we will consider a dedicated SolidOS or even a Solid theme repo.  This choice only influences local development of panes, and for now, a copy of the light SolidOS theme is added to the dev folders of the panes, to make sure we get to see something when developing locally (<code>npm run start</code>). The choice was to have a fast solution for this milestone and debate later about a more holistic approach (a goal which is part of the grant work in a following milestone).</p>
+
+        <h3>Accessibility</h3>
+        <p>On the accessibility topic: profile-pane got a minimal facelift, just a few elements were rearranged while the heavier work was in HTML, moving everything to HTML5 with ARIA labels and CSS (focus, keyboard navigation to just name a few). A test library was added to signal WCAG standard violations in the future. We chose to work with the <strong>axe</strong> library.</p>
+        <p>All this work was tracked in a single <a href="https://github.com/SolidOS/solidos/issues/225" target="_blank">GitHub issue:  #225</a>.</p>
+
+        <h2>Conclusion</h2>
+        <p>The profile dashboard is now <strong>WCAG 2.1 fully compliant</strong>. SolidOS has an agreed technical solution for the CSS usage. Minor dependency and vulnerability updates were also considered. Rdflib is now on the latest version too: <strong>2.3.5</strong>!</p>
+
+        <h2>Ideas for the Future</h2>
+        <ul>
+            <li>Create a dedicated theme repository</li>
+        </ul>
+
+        <h2>And finally…</h2>
+        <div class="release">
+            <strong>Mashlib 2.1.0 is out!</strong><br>
+<a href="https://github.com/SolidOS/mashlib/releases/tag/v2.1.0">Release notes for v2.1.0</a><br>
+<a href="https://github.com/SolidOS/mashlib/releases/tag/v2.1.2">Bug fix version in v2.1.2</a><br>
+            Profile-pane has a major release (3.0.0) with this work. Solid-panes and mashlib have minor releases.
+        </div>
+
+        <div class="footer">SolidOS NLnet Grant Milestone 2.d &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f207e5023bc',t:'MTc5NzQyMzQxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f207e5023bc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

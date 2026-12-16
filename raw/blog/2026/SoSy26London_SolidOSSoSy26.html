@@ -1,0 +1,701 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/SoSy26London/SolidOSSoSy26.html
+last_modified: "Mon, 01 Jun 2026 08:58:39 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolidOS – Latest Advancements & Next Steps · Solid Symposium 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<link rel="stylesheet" href="packages/tokens/src/light.css">
+<link rel="stylesheet" href="packages/tokens/src/dark.css">
+<style>
+/* ═══════════════════════════════════════════════════════
+   PRESENTATION ALIASES — built on SolidOS tokens
+   (light.css / dark.css imported above provide the base)
+   ═══════════════════════════════════════════════════════ */
+:root,
+html[data-theme="dark"] {
+  /* Presentation-specific aliases mapped to SolidOS tokens */
+  --bg-primary:        var(--color-background, #1e1e1e);
+  --bg-secondary:      var(--color-section-bg, #1a1a1a);
+  --bg-card:           var(--color-card-bg, #2a2a2a);
+  --bg-card-border:    var(--color-border, #444);
+
+  --color-primary-light:   var(--color-primary, #B388FF);
+  --color-primary-lighter: var(--lavender-300, #e6dcff);
+  --color-primary-muted:   var(--color-primary-alpha-light, rgba(124, 77, 255, 0.15));
+
+  --color-secondary-light: var(--color-secondary, #4FC3F7);
+
+  --color-gold:            var(--color-accent, #FFE082);
+  --color-gold-muted:      rgba(255, 224, 130, 0.15);
+
+  --color-green:           var(--color-success, #69F0AE);
+  --color-green-muted:     var(--color-success-alpha, rgba(105, 240, 174, 0.15));
+
+  --color-error-muted:     rgba(255, 82, 82, 0.18);
+
+  --text-heading:    #ffffff;
+  --text-body:       var(--color-text, #e0e0e0);
+  --text-secondary:  var(--color-text-muted, #bbb);
+  --text-muted:      var(--color-text-secondary, #999);
+
+  --gradient-text:  linear-gradient(135deg, var(--color-primary, #B388FF) 0%, var(--color-secondary, #4FC3F7) 60%, var(--color-accent, #FFE082) 100%);
+  --gradient-bg:    radial-gradient(ellipse at 20% 20%, var(--color-primary-alpha-light, rgba(124,77,255,0.15)) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 80%, rgba(79,195,247,0.10) 0%, transparent 60%),
+                    var(--color-background, #1e1e1e);
+
+  --shadow-glow:    var(--box-shadow-focus, 0 0 0 5px rgba(124,77,255,0.35));
+  --shadow-card:    var(--box-shadow-overlay, 0 4px 24px rgba(0,0,0,0.4));
+  --radius:         var(--border-radius-lg, 0.75em);
+  --radius-pill:    999px;
+  --font-mono:      'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* Light theme overrides — SolidOS light.css lives on :root, but our dark.css wins
+   when data-theme=dark is set. When the user switches to light, we flip the
+   presentation aliases to light-appropriate values. */
+html[data-theme="light"] {
+  --bg-primary:        var(--color-background, #F8F9FB);
+  --bg-secondary:      var(--gray-100, #F3F4F6);
+  --bg-card:           var(--color-card-bg, #FFFFFF);
+  --bg-card-border:    var(--color-border, #E5E7EB);
+
+  --color-primary-light:   var(--color-primary, #7C4DFF);
+  --color-primary-lighter: var(--lavender-900, #7c4cff);
+  --color-primary-muted:   var(--color-primary-alpha-light, rgba(124,77,255,0.1));
+
+  --color-secondary-light: var(--color-secondary, #0077B6);
+
+  --color-gold:            var(--yellow-700, #A65F00);
+  --color-gold-muted:      rgba(166, 95, 0, 0.1);
+
+  --color-green:           var(--color-success, #00C853);
+  --color-green-muted:     var(--color-success-alpha, rgba(0,200,83,0.1));
+
+  --color-error-muted:     rgba(176, 0, 32, 0.08);
+
+  --text-heading:    var(--color-text-heading, #000);
+  --text-body:       var(--color-text-primary, #364153);
+  --text-secondary:  var(--color-text-secondary, #4A5565);
+  --text-muted:      var(--gray-500, #6A7282);
+
+  --gradient-text:  linear-gradient(135deg, var(--color-primary, #7C4DFF) 0%, var(--color-secondary, #0077B6) 60%, var(--yellow-700, #A65F00) 100%);
+  --gradient-bg:    radial-gradient(ellipse at 20% 20%, var(--color-primary-alpha-light, rgba(124,77,255,0.08)) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 80%, rgba(0,119,182,0.06) 0%, transparent 60%),
+                    var(--color-background, #F8F9FB);
+
+  --shadow-glow:    var(--box-shadow-focus, 0 0 0 5px rgba(124,77,255,0.25));
+  --shadow-card:    var(--box-shadow, 0 2px 16px rgba(30,15,60,0.08));
+}
+
+/* ═══════════════════════════════════════════════════════
+   THEME TOGGLE
+   ═══════════════════════════════════════════════════════ */
+#theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 13px;
+  font-family: system-ui, sans-serif;
+  color: var(--text-body);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+#theme-toggle:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
+}
+
+/* ═══════════════════════════════════════════════════════
+   REVEAL.JS OVERRIDES
+   ═══════════════════════════════════════════════════════ */
+.reveal-viewport {
+  background: var(--gradient-bg) !important;
+  transition: background 0.4s ease;
+}
+
+.reveal {
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  font-size: 28px;
+  color: var(--text-body);
+}
+
+.reveal .slides section {
+  padding: 20px 40px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  color: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-shadow: none;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  margin: 0 0 0.5em 0;
+}
+.reveal h1 { font-size: 2.2em; }
+.reveal h2 { font-size: 1.6em; color: var(--color-primary-light); }
+.reveal h3 { font-size: 1.1em; color: var(--text-heading); }
+.reveal h4 { font-size: 0.88em; }
+
+.reveal p {
+  color: var(--text-body);
+  line-height: 1.6;
+  margin: 0.55em 0;
+}
+.reveal strong { color: var(--color-primary-lighter); }
+
+.reveal ul {
+  list-style: none;
+  padding-left: 1.4em;
+  text-align: left;
+  margin: 0.6em 0;
+}
+.reveal ul li {
+  position: relative;
+  margin: 0.42em 0;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+.reveal ul li::before {
+  content: "●";
+  position: absolute;
+  left: -1.4em;
+  color: var(--color-primary-light);
+  font-size: 0.62em;
+  top: 0.28em;
+}
+
+.reveal .progress {
+  background: rgba(167,139,250,0.1);
+  height: 4px;
+}
+.reveal .progress span {
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-secondary-light));
+}
+.reveal .controls { color: var(--color-primary-light); }
+
+/* ── Slide number ── */
+.reveal .slide-number {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  letter-spacing: 0.08em;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+}
+.reveal .slide-number a { color: var(--text-muted); text-decoration: none; }
+
+/* ── Utilities ── */
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+.divider { color: var(--text-muted); margin: 0 6px; }
+.slide-label {
+  font-size: 0.5em;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENTS
+   ═══════════════════════════════════════════════════════ */
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.feature-card:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-glow);
+}
+
+.two-col   { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);                    gap: 20px; margin-top: 28px; }
+.three-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);    gap: 18px; margin-top: 28px; }
+
+.pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.58em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.pill-done { background: var(--color-green-muted);  border: 1px solid var(--color-green);          color: var(--color-green); }
+.pill-wip  { background: var(--color-gold-muted);   border: 1px solid var(--color-gold);            color: var(--color-gold); }
+.pill-next { background: rgba(103,232,249,0.12);    border: 1px solid var(--color-secondary-light); color: var(--color-secondary-light); }
+.pill-idea { background: var(--color-primary-muted);border: 1px solid var(--color-primary-light);   color: var(--color-primary-lighter); }
+
+.roadmap-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 15px 20px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  text-align: left;
+  transition: border-color 0.2s;
+}
+.roadmap-row:hover { border-color: var(--color-primary-light); }
+
+.icon-wrap {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 9px;
+  background: var(--color-primary-muted);
+  border: 1px solid var(--bg-card-border);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.constraint-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 24px;
+  border-radius: var(--radius);
+  background: var(--color-error-muted);
+  border: 1px solid rgba(248,113,113,0.22);
+}
+
+.feature-card p, .roadmap-row p { color: var(--text-body); }
+.feature-card .sub, .roadmap-row .sub { color: var(--text-secondary); }
+
+.screenshot-box {
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-card-border);
+  display: flex;
+  align-items: center; justify-content: center;
+  font-size: 0.65em;
+  font-style: italic;
+  color: var(--text-muted);
+  padding: 20px;
+  text-align: center;
+}
+
+.code-block {
+  border-radius: var(--radius);
+  background: #12101e;
+  border: 1px solid var(--bg-card-border);
+  padding: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  line-height: 1.9;
+  text-align: left;
+}
+</style>
+</head>
+<body>
+
+<button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme">
+  <span id="toggle-icon">☀️</span>
+  <span id="toggle-label">Light mode</span>
+</button>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ══════════════ SLIDE 0 · Title ══════════════ -->
+<section>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;text-align:center;padding:40px;box-sizing:border-box;">
+    <p style="font-size:0.65em;color:var(--text-secondary);letter-spacing:0.12em;text-transform:uppercase;margin:0 auto 24px;">
+      Solid Symposium 2026 &nbsp;·&nbsp; London &nbsp;·&nbsp; 01.05.2026</p>
+
+    <!-- SolidOS logo -->
+    <div style="width:160px;height:160px;margin:0 auto 32px;display:flex;align-items:center;justify-content:center;">
+      <img src="https://solidos.solidcommunity.net/profile/solidos-logo-v5.svg" alt="SolidOS logo" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 40px rgba(124,58,237,0.45));"/>
+    </div>
+
+    <h1 class="gradient-text" style="font-size:2.8em;margin:0 auto 14px;">SolidOS</h1>
+    <h3 style="color:var(--text-secondary);font-weight:400;font-size:1.15em;margin:0 auto 44px;">Latest Advancements &amp; Next Steps</h3>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:0.6em;color:var(--text-muted);">
+      <span style="font-size:1.1em;color:var(--text-body);">Timea Turdean</span>
+      <a href="https://timea.solidcommunity.net/profile/card#me"
+         style="color:var(--color-primary-light);font-family:var(--font-mono);font-size:0.88em;text-decoration:none;border-bottom:1px solid rgba(167,139,250,0.35);">
+        https://timea.solidcommunity.net/profile/card#me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SLIDE 1 · What is SolidOS ══════════════ -->
+<section>
+  <h2>What is SolidOS?</h2>
+  <div class="two-col">
+    <div class="feature-card fragment">
+      <p style="text-align:center;font-size:0.7em;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-primary-light);margin-bottom:6px;">For Users</p>
+      <svg width="58" height="58" viewBox="0 0 58 58" fill="none" style="display:block;margin:0 auto 12px;">
+        <rect x="5" y="7" width="48" height="34" rx="4" fill="var(--color-primary-muted)" stroke="var(--color-primary-light)" stroke-width="2.5"/>
+        <path d="M21 51h16M29 41v10" stroke="var(--color-primary-light)" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="11" y="13" width="36" height="22" rx="2" fill="rgba(167,139,250,0.07)"/>
+        <line x1="16" y1="19" x2="32" y2="19" stroke="var(--color-primary-light)" stroke-width="1.5" opacity="0.5" stroke-linecap="round"/>
+        <line x1="16" y1="24" x2="26" y2="24" stroke="var(--color-primary-light)" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
+      </svg>
+      <p style="text-align:center;"><strong>An operating environment for your Solid Pod</strong></p>
+      <ul style="font-size:0.76em;color:var(--text-body);line-height:1.7;margin-top:12px;padding-left:18px;">
+        <li>A full file system that can display any file</li>
+        <li>Basic tooling such as WebID editing</li>
+        <li>Domain-specific apps such as an address book</li>
+        <li>Frontend to <a href="https://solidcommunity.net" style="color:var(--color-primary-light);font-family:var(--font-mono);text-decoration:none;border-bottom:1px solid rgba(167,139,250,0.35);">solidcommunity.net</a></li>
+      </ul>
+    </div>
+    <div class="feature-card fragment">
+      <p style="text-align:center;font-size:0.7em;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-secondary-light);margin-bottom:6px;">For Developers</p>
+      <svg width="58" height="58" viewBox="0 0 58 58" fill="none" style="display:block;margin:0 auto 12px;">
+        <circle cx="29" cy="17" r="10" fill="rgba(103,232,249,0.12)" stroke="var(--color-secondary-light)" stroke-width="2.5"/>
+        <circle cx="11" cy="45" r="8"  fill="rgba(103,232,249,0.08)" stroke="var(--color-secondary-light)" stroke-width="2"/>
+        <circle cx="47" cy="45" r="8"  fill="rgba(103,232,249,0.08)" stroke="var(--color-secondary-light)" stroke-width="2"/>
+        <path d="M29 27L11 37M29 27l18 10" stroke="var(--color-secondary-light)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p style="text-align:center;"><strong>Community-built &amp; open source</strong></p>
+      <ul style="font-size:0.76em;color:var(--text-body);line-height:1.7;margin-top:12px;padding-left:18px;">
+        <li>Community-built and open source since 2018</li>
+        <li>App builder through its panes system</li>
+        <li>Raw data control</li>
+        <li>A UI design system and web components</li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px;color:var(--color-primary-light);" class="fragment">
+    The reference implementation of what a Solid-based OS can feel like.</p>
+</section>
+
+<!-- ══════════════ SLIDE 2 · Where we started ══════════════ -->
+<section>
+  <h2>Where We Started</h2>
+  <div style="margin-top:28px;max-width:820px;margin-left:auto;margin-right:auto;display:flex;flex-direction:column;gap:14px;">
+    <div class="constraint-row fragment">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+        <circle cx="12" cy="12" r="11" stroke="var(--color-error)" stroke-width="2"/>
+        <path d="M7 7l10 10M17 7L7 17" stroke="var(--color-error)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span style="font-size:0.9em;">Powerful functionality buried under a steep learning curve</span>
+    </div>
+    <div class="constraint-row fragment">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+        <circle cx="12" cy="12" r="11" stroke="var(--color-error)" stroke-width="2"/>
+        <path d="M7 7l10 10M17 7L7 17" stroke="var(--color-error)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span style="font-size:0.9em;">UI littered with a lot of errors</span>
+    </div>
+    <div class="constraint-row fragment">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+        <circle cx="12" cy="12" r="11" stroke="var(--color-error)" stroke-width="2"/>
+        <path d="M7 7l10 10M17 7L7 17" stroke="var(--color-error)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span style="font-size:0.9em;">Accessibility was an afterthought, not a foundation</span>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:40px;font-size:1.05em;color:var(--color-gold);" class="fragment">
+    <strong>Only Power Users know its potential.</strong></p>
+</section>
+
+<!-- ══════════════ SLIDE 3 · This is for everyone ══════════════ -->
+<section>
+  <h2>This Is for Everyone</h2>
+  <div style="margin-top:56px;text-align:center;">
+    <p class="fragment" style="font-size:1.45em;line-height:1.65;color:var(--text-body);font-style:italic;max-width:840px;margin:0 auto;">
+      "Make SolidOS the OS that <em style="color:var(--color-primary-light);">anyone</em> can use —<br>not just the people who already understand Linked Data."</p>
+    <div class="fragment" style="margin-top:48px;display:flex;justify-content:center;align-items:center;gap:20px;font-size:0.65em;color:var(--text-muted);flex-wrap:wrap;">
+      <span>Funded by</span>
+      <span style="color:var(--color-primary-light);font-weight:700;font-size:1.15em;">NLnet Foundation</span>
+      <span class="divider">·</span>
+      <span style="color:var(--color-primary-light);font-weight:700;font-size:1.15em;">Open Data Institute</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SLIDE 4 · NLnet grant milestones ══════════════ -->
+<section>
+  <h2>NLnet Grant Milestones</h2>
+  <div style="margin-top:24px;max-width:940px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+    <div class="roadmap-row fragment">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M6 10l3 3 5-5" stroke="var(--color-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="2" y="2" width="16" height="16" rx="3" stroke="var(--color-green)" stroke-width="2"/>
+        </svg>
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:0.84em;">Modernization of stack</strong>
+          <span class="pill pill-done">Done</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-row fragment">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M2 10h16M12 4l6 6-6 6" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 4v12" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:0.84em;">Redesign of main pages and panes</strong>
+          <span class="pill pill-wip">In progress</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-row fragment">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="5" cy="7"  r="2" fill="var(--color-primary-light)"/>
+          <circle cx="10" cy="4" r="2" fill="var(--color-secondary-light)"/>
+          <circle cx="15" cy="8" r="2" fill="var(--color-gold)"/>
+          <circle cx="7"  cy="14" r="2" fill="var(--color-green)"/>
+          <circle cx="13" cy="13" r="2" fill="var(--color-primary-lighter)"/>
+        </svg>
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:0.84em;">A SolidOS design system and UI components</strong>
+          <span class="pill pill-wip">In progress</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-row fragment">
+      <div class="icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="3" y="2" width="12" height="16" rx="1.5" stroke="var(--color-secondary-light)" stroke-width="1.8"/>
+          <path d="M6 7h6M6 10h6M6 13h4" stroke="var(--color-secondary-light)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:0.84em;">Developer and user documentations</strong>
+          <span class="pill pill-next">To do</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fragment" style="margin-top:32px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:0.62em;color:var(--text-muted);flex-wrap:wrap;max-width:940px;margin-left:auto;margin-right:auto;">
+    <span style="letter-spacing:0.14em;text-transform:uppercase;">Current contributors</span>
+    <span class="divider">·</span>
+    <span style="color:var(--text-body);">Alain Bourgeois</span>
+    <span class="divider">·</span>
+    <span style="color:var(--text-body);">Sharon Stratsianis</span>
+    <span class="divider">·</span>
+    <span style="color:var(--text-body);">Timea Turdean</span>
+  </div>
+</section>
+
+<!-- ══════════════ SLIDE · Accessibility ══════════════ -->
+<section>
+  <h2>Accessibility Is a Feature</h2>
+  <div class="three-col" style="margin-top:32px;max-width:940px;margin-left:auto;margin-right:auto;">
+    <div class="feature-card fragment" style="text-align:center;padding:30px 16px;">
+      <div style="font-size:1.9em;margin-bottom:10px;">⌨️</div>
+      <h4 style="color:var(--color-primary-light);margin-bottom:9px;">Keyboard Navigation</h4>
+      <p style="font-size:0.73em;color:var(--text-body);">Every action reachable without a mouse</p>
+    </div>
+    <div class="feature-card fragment" style="text-align:center;padding:30px 16px;">
+      <div style="font-size:1.9em;margin-bottom:10px;">🔍</div>
+      <h4 style="color:var(--color-primary-light);margin-bottom:9px;">Screen Reader Support</h4>
+      <p style="font-size:0.73em;color:var(--text-body);">ARIA landmarks, roles &amp; live regions throughout</p>
+    </div>
+    <div class="feature-card fragment" style="text-align:center;padding:30px 16px;">
+      <div style="font-size:1.9em;margin-bottom:10px;">🎨</div>
+      <h4 style="color:var(--color-primary-light);margin-bottom:9px;">Contrast &amp; Colour</h4>
+      <p style="font-size:0.73em;color:var(--text-body);">WCAG AA across all UI surfaces</p>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:40px;font-size:1.05em;color:var(--color-gold);" class="fragment">
+    <strong>If it's not usable by everyone, it's not truly open.</strong></p>
+</section>
+
+<!-- ══════════════ SLIDE · Design system ══════════════ -->
+<section>
+  <h2>The Design System</h2>
+  <div class="two-col" style="margin-top:24px;align-items:start;max-width:1040px;margin-left:auto;margin-right:auto;">
+    <div class="feature-card" style="text-align:left;">
+      <h3 style="color:var(--color-primary-light);margin-bottom:16px;">One language, everywhere</h3>
+      <ul style="font-size:0.83em;line-height:2.0;">
+        <li>CSS design tokens shared across all panes</li>
+        <li>Light and Dark-mode tokens</li>
+        <li>Icon library</li>
+        <li>Powers this very presentation ✦</li>
+      </ul>
+    </div>
+    <div>
+      <div class="code-block">
+        <span style="color:var(--color-text-muted);opacity:0.6;">/* SolidOS tokens (excerpt) */</span><br>
+        <span style="color:var(--color-secondary-light);">--color-primary</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-gold);">#7C4DFF</span>;<br>
+        <span style="color:var(--color-secondary-light);">--color-secondary</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-gold);">#0077B6</span>;<br>
+        <span style="color:var(--color-secondary-light);">--color-accent</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-gold);">#FFD600</span>;<br>
+        <span style="color:var(--color-secondary-light);">--spacing-md</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-green);">1.25rem</span>;<br>
+        <span style="color:var(--color-secondary-light);">--border-radius-lg</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-green);">0.75rem</span>;<br>
+        <span style="color:var(--color-secondary-light);">--font-size-base</span>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--color-green);">1rem</span>;<br><br>
+        <span style="color:var(--color-text-muted);opacity:0.6;">/* shared light + dark themes */</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SLIDE · See It In Action (live demo) ══════════════ -->
+<section>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;text-align:center;padding:40px;box-sizing:border-box;">
+    <p class="slide-label" style="margin-bottom:18px;">See It In Action</p>
+    <h1 class="gradient-text" style="font-size:1.7em;line-height:1.2;margin:0 auto 28px;">
+      Switch to live SolidOS</h1>
+
+    <p style="font-size:0.68em;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin:0 0 16px;">
+      The 5 levels an OS supports you at</p>
+
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:720px;margin:0 auto;text-align:left;">
+      <div class="fragment" style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--bg-card-border);">
+        <div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--color-primary-muted);color:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8em;">1</div>
+        <div style="flex:1;"><span style="font-weight:600;color:var(--text-heading);font-size:0.8em;">Raw Access</span> <span style="font-size:0.72em;color:var(--text-secondary);">— Total control</span></div>
+      </div>
+      <div class="fragment" style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--bg-card-border);">
+        <div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--color-primary-muted);color:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8em;">2</div>
+        <div style="flex:1;"><span style="font-weight:600;color:var(--text-heading);font-size:0.8em;">Generic Data Browsers</span> <span style="font-size:0.72em;color:var(--text-secondary);">— Explore &amp; forge</span></div>
+      </div>
+      <div class="fragment" style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--bg-card-border);">
+        <div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--color-primary-muted);color:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8em;">3</div>
+        <div style="flex:1;"><span style="font-weight:600;color:var(--text-heading);font-size:0.8em;">Data Mashups</span> <span style="font-size:0.72em;color:var(--text-secondary);">— Compose &amp; combine</span></div>
+      </div>
+      <div class="fragment" style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--bg-card-border);">
+        <div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--color-primary-muted);color:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8em;">4</div>
+        <div style="flex:1;"><span style="font-weight:600;color:var(--text-heading);font-size:0.8em;">Basic Tooling</span> <span style="font-size:0.72em;color:var(--text-secondary);">— Essentials</span></div>
+      </div>
+      <div class="fragment" style="display:flex;align-items:center;gap:16px;padding:12px 18px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--bg-card-border);">
+        <div style="flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--color-primary-muted);color:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8em;">5</div>
+        <div style="flex:1;"><span style="font-weight:600;color:var(--text-heading);font-size:0.8em;">Domain-Specific Apps</span> <span style="font-size:0.72em;color:var(--text-secondary);">— Specialized</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SLIDE · Get involved ══════════════ -->
+<section>
+  <h2>Get Involved</h2>
+  <div class="three-col" style="margin-top:32px;max-width:1040px;margin-left:auto;margin-right:auto;">
+    <div class="feature-card fragment" style="text-align:center;padding:30px 20px;">
+      <div style="font-size:1.8em;margin-bottom:10px;">🧪</div>
+      <h4 style="color:var(--color-primary-light);margin-bottom:9px;">Test &amp; Give Feedback</h4>
+      <p style="font-size:0.73em;color:var(--text-body);">Try SolidOS and tell us what works —<br>and what doesn't.</p>
+      <p style="margin-top:14px;font-size:0.62em;font-family:var(--font-mono);">
+        <a href="https://matrix.to/#/#solid_solidos:gitter.im" style="color:var(--color-primary-lighter);text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.35);">matrix.to/#/#solid_solidos:gitter.im</a>
+      </p>
+    </div>
+    <div class="feature-card fragment" style="text-align:center;padding:30px 20px;">
+      <div style="font-size:1.8em;margin-bottom:10px;">🐛</div>
+      <h4 style="color:var(--color-primary-light);margin-bottom:9px;">File Issues</h4>
+      <p style="font-size:0.73em;color:var(--text-body);">Accessibility gaps, broken flows,<br>UX friction — we want to hear it.</p>
+      <p style="margin-top:14px;font-size:0.62em;font-family:var(--font-mono);">
+        <a href="https://github.com/solidos/solidos/issues" style="color:var(--color-primary-lighter);text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.35);">github.com/solidos/solidos/issues</a>
+      </p>
+    </div>
+    <div class="feature-card fragment" style="text-align:center;padding:30px 20px;">
+      <div style="font-size:1.8em;margin-bottom:10px;">💬</div>
+      <h4 style="color:var(--color-primary-light);margin-bottom:9px;">Join the Chat</h4>
+      <p style="font-size:0.73em;color:var(--text-body);">Weekly community calls.</p>
+      <p style="margin-top:14px;font-size:0.62em;font-family:var(--font-mono);overflow-wrap:anywhere;word-break:break-word;">
+        <a href="https://solidos.solidcommunity.net/Team/team%20meetings/schedule.html" style="color:var(--color-primary-lighter);text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.35);">solidos.solidcommunity.net<wbr>/Team/team-meetings/schedule</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SLIDE · Closing ══════════════ -->
+<section>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;text-align:center;padding:40px;box-sizing:border-box;">
+    <div style="width:96px;height:96px;margin:0 auto 32px;display:flex;align-items:center;justify-content:center;">
+      <img src="./solidos.svg" alt="SolidOS logo" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 28px rgba(124,58,237,0.4));"/>
+    </div>
+    <h2 style="font-size:1.05em;color:var(--text-secondary);font-weight:400;margin-bottom:20px;">
+      SolidOS isn't just a browser for your Pod.</h2>
+    <h1 class="gradient-text" style="font-size:1.65em;line-height:1.3;margin:0 auto;">
+      It's proof that the web can feel like yours.</h1>
+    <div style="margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:0.62em;font-family:var(--font-mono);">
+      <a href="https://solidos.solidcommunity.net/" style="color:var(--color-primary-lighter);text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.4);">solidos.solidcommunity.net</a>
+      <a href="https://github.com/solidos/solidos" style="color:var(--color-primary-lighter);text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.4);">github.com/solidos/solidos</a>
+      <a href="https://solidproject.org" style="color:var(--color-primary-lighter);text-decoration:none;border-bottom:1px solid rgba(196,181,253,0.4);">solidproject.org</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+  // ── Theme toggle ──────────────────────────────────────
+  function toggleTheme() {
+    var html  = document.documentElement;
+    var isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('toggle-icon').textContent  = isDark ? '🌙' : '☀️';
+    document.getElementById('toggle-label').textContent = isDark ? 'Dark mode' : 'Light mode';
+  }
+
+  // ── Reveal — hash:false and no plugins avoids SecurityError in sandboxed iframe ──
+  try {
+    Reveal.initialize({
+      hash:       false,
+      controls:   true,
+      progress:   true,
+      slideNumber: 'c/t',
+      center:     true,
+      transition: 'slide',
+      margin:     0.08,
+      plugins:    []
+    });
+  } catch(e) {
+    console.warn('Reveal init note:', e.message);
+  }
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f226d06be5f',t:'MTc5NzQyMzQxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f226d06be5f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

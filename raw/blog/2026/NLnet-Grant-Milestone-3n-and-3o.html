@@ -1,0 +1,170 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NLnet%20Grant%20Milestone%203n%20and%203o.html
+last_modified: "Fri, 02 Oct 2026 14:56:00 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestones 3.n and 3.o</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3, h4 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 0.4rem;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .release strong {
+            display: block;
+            margin-bottom: 0.4em;
+        }
+        .release ul {
+            margin: 0.4em 0 0.4em 1.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.4em 1em;
+            background: #205c8c;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95em;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #174a73;
+            text-decoration: none;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestones 3.n and 3.o</h1>
+        <p><strong>October 2026</strong> – By Timea Turdean</p>
+
+        <p>In summer we released our <a href="https://solidos.solidcommunity.net/public/2026/NLnet%20Grant%20Milestone%203m%20and%203p.html" target="_blank">SolidOS Design System</a>, laying down the architectural decisions on which we continue developing. This release focused on a lot of backend improvements but not only. We replaced and extended the Design System elements in some of our panes. The heaviest work was done on profile-pane and file explorer, giving the overall mashlib a facelift yet again.</p>
+
+        <h2>Milestone Goals</h2>
+        <ul>
+            <li>Use the previously created design system web components in existing panes</li>
+            <li>Create new web components for any new elements that needed refactoring</li>
+            <li>Improve styling and harden code of existing web components</li>
+            <li>Release a first web components version</li>
+            <li>Decide on the theme system hosting and implement it — including icon usage and improvements, and implement themes (as CSS) for SolidOS and the Solid community</li>
+        </ul>
+
+        <p>There were also some significant updates not part of the NLnet grant:</p>
+        <ul>
+            <li>Switch Inrupt authentication library with the new <code>usvdl</code> one — <a href="https://github.com/SolidOS/mashlib/releases#release-v2.3.3" target="_blank">Mashlib v2.3.3</a></li>
+            <li>Improving <a href="https://github.com/orgs/SolidOS/projects/2/views/14?sliceBy%5Bvalue%5D=v3.0.0" target="_blank">profile design and code</a></li>
+            <li>Moving to a staging development process</li>
+            <li>Orchestrating CI and CD</li>
+        </ul>
+
+        <h2>Work on Next and Previous Milestones</h2>
+        <p>In parallel with the work reported here, several other tracks are underway:</p>
+        <ul>
+            <li><a href="https://github.com/orgs/SolidOS/projects/2/views/19?sliceBy%5Bvalue%5D=v3.0.0" target="_blank">Hardening existing web components and creating new ones</a></li>
+            <li><a href="https://github.com/orgs/SolidOS/projects/2/views/17?sliceBy%5Bvalue%5D=v3.0.0" target="_blank">RDF forms refactoring</a></li>
+            <li><a href="https://github.com/orgs/SolidOS/projects/2/views/16?sliceBy%5Bvalue%5D=v3.0.0" target="_blank">A new mashlib layout</a></li>
+            <li><a href="https://github.com/orgs/SolidOS/projects/2/views/15?sliceBy%5Bvalue%5D=v3.0.0" target="_blank">The entire file explorer with all the underlying panes</a></li>
+        </ul>
+        <p>Stay tuned for further releases that showcase more of this work.</p>
+
+        <p>Before jumping into the work done, we want to mention that the NLnet project plan was restructured to better reflect the amount of work. We had to drop the meeting, issue, chat and address book panes from the project scope in order to do a great job on the file explorer, which is central to the SolidOS user experience.</p>
+
+        <h2>Milestone 3.n – Use Solid-UI Components in Other Panes</h2>
+        <p>This work was started back at the beginning of summer together with the architecting of the Design System. While this refactoring work will take a long time to finish, we completed it from the perspective of the grant goal: the panes under the project are now using the new web components.</p>
+        <p>All tickets are listed <a href="https://github.com/orgs/SolidOS/projects/2/views/18?sliceBy%5Bvalue%5D=v3.0.0" target="_blank">here</a>.</p>
+        <p>What was replaced or done:</p>
+        <ul>
+            <li>A new header web component with new login and buttons</li>
+            <li>A menu component</li>
+            <li>Combo boxes in profile pane</li>
+            <li>Dialogs in profile and login</li>
+            <li>Photo capture web component</li>
+            <li>Updated styling according to design on existing components</li>
+            <li>Bug fixes</li>
+        </ul>
+
+        <h2>Milestone 3.o – Decide on the Theme System Hosting and Implement It</h2>
+        <p>Since the beginning of the project we tried different ways for theming. We prototyped and the code underwent a lot of changes until we settled on the final architectural decisions.</p>
+        <p>One idea was described in <a href="https://github.com/SolidOS/solidos/issues/230" target="_blank">this ticket</a>: to create a new repository where all style variables would be held, with dedicated CSS variables reused across panes. We even created a <a href="https://github.com/SolidOS/solid-assets" target="_blank">dedicated repo</a> for this. We started creating CSS variables in mashlib in both light and dark theme, which can still be found there.</p>
+        <p>However, with the decision to go with Web Components, this architectural decision changed. The theming itself is now part of the web components themselves — each component comes with a style file that uses CSS variables. You can see an <a href="https://github.com/SolidOS/solid-ui/blob/main/src/components/account/Account.styles.css" target="_blank">example here</a>. And in the <href a="https://solidos.github.io/solid-ui/examples/storybook/">Storybook Design System</a> one can simply switch theming in a component. The theming CSS variables now live in <a href="https://github.com/SolidOS/solid-ui/tree/main/src/styles" target="_blank">solid-ui</a>, and the remaining ones will be moved stepwise from mashlib to solid-ui.</p>
+        <p>One of the most important decisions was on icon sets. We are using <a href="https://github.com/unplugin/unplugin-icons">unplugin-icons</a> which allows us to use hundret of icon sets. We aligned on using <a href="https://lucide.dev/icons/" target="_blank">Lucide Icons</a> and implemented their usage accordingly in web components and beyond. You can see an <a href="https://github.com/SolidOS/solid-ui/blob/d7b8c4c0bae1a6cbec45964ead52de60533f581d/src/components/account/Account.ts#L15" target="_blank">example here</a>.</p>
+        <p>All repos remain backward compatible since we kept the old widgets and components. They will be slowly deprecated with proper announcements and documentation.</p>
+
+        <h2>And finally…</h2>
+        <div class="release">
+            <strong>Releases</strong>
+            <ul>
+                <li><code>solid-ui</code> <a href="https://github.com/SolidOS/solid-ui/releases" target="_blank">v5.0.0 and v5.0.1</a></li>
+                <li><code>profile-pane</code> <a href="https://github.com/SolidOS/profile-pane/releases/tag/v4.0.0" target="_blank">v4.0.0</a></li>
+                <li><code>folder-pane</code> <a href="https://github.com/SolidOS/folder-pane/releases/tag/v4.0.0" target="_blank">v4.0.0</a></li>
+                <li><code>source-pane</code> <a href="https://github.com/SolidOS/source-pane/releases" target="_blank">v4.0.0</a></li>
+                <li><code>solid-panes</code> <a href="https://github.com/SolidOS/solid-panes/releases" target="_blank">v5.0.0</a></li>
+                <li><code>mashlib</code> <a href="https://github.com/SolidOS/mashlib/releases/tag/v3.0.0" target="_blank">v3.0.0</a></li>
+            </ul>
+        </div>
+
+        <a class="back-btn" href="https://solidos.solidcommunity.net/">← Back</a>
+
+        <div class="footer">SolidOS NLnet Grant Milestones 3.n and 3.o &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1e4ea7bc60',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1e4ea7bc60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

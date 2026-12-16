@@ -1,0 +1,161 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NlnetGrantMilestone2eAnd2j.html
+last_modified: "Sat, 18 Apr 2026 15:33:34 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestone 2.e and 2.j – Refactor profile editor and address book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+img {
+max-width: 700px;
+}
+        h1, h2, h3, h4 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 1rem;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding: 0.5em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestone 2.e and 2.j – Refactor profile editor and address book</h1>
+        <p><strong>March 2026</strong> marks the release of two milestones together: profile editor and address book. This is due to the fact that the profile editor, in the profile-pane, makes use of contacts-pane for rendering one's basic profile information. This milestone builds on top of our previous work and refactors usage of local RDF forms which drive parts of the SolidOS frontend. Let's dig in.</p>
+ 
+        <h2>Milestone 2.e and 2.j Goals</h2>
+        <ul>
+            <li>Clean local RDF forms</li>
+            <li>Separate inline CSS styles in dedicated files</li>
+            <li>Locally fix RDF forms style, move to solid-ui in a later milestone</li>
+            <li>Add basic accessibility features</li>
+            <li>Redesign UI</li>
+        </ul>
+ 
+        <p>We tracked the work on several tickets, splitting the technical goals:</p>
+        <ul>
+            <li>Profile editor – <a href="https://github.com/SolidOS/solidos/issues/233" target="_blank">GitHub issue #233</a></li>
+            <li>Address book (contacts-pane) – <a href="https://github.com/SolidOS/solidos/issues/234" target="_blank">GitHub issue #234</a> and <a href="https://github.com/SolidOS/solidos/issues/235" target="_blank">GitHub issue #235</a></li>
+        </ul>
+ 
+        <p>Both the profile-editor and contacts-pane have considerable UI changes. These are still preliminary designs before a final and complete design will be implemented in the next milestone package.</p>
+ 
+        <h2>Profile-editor Changes</h2>
+        <p>The profile editor, even though it uses RDF forms, is now presented in the same card style as the profile view itself.</p>
+        <p>We are now focusing the RDF forms on view function rather than having everything in a long profile editor RDF form.</p>
+        <p>The <code>profileForm.ttl</code> was split into <code>resumeForm.ttl</code> and <code>otherPreferencesForm.ttl</code>; we now have dedicated resume and other preferences UI cards. In addition to splitting the RDF forms, we have also updated labels, rearranged order and removed any duplicated or unused elements — both in the new RDF forms and in <code>socialMedia.ttl</code>. The types of elements and content itself was not changed.</p>
+        <p>In the code, we have an <code>editProfilePane</code> section where each card or view has a dedicated TypeScript file, similar to viewing the profile itself.</p>
+        <p>Since we reuse the same card view as in profile view, we did not need to add anything additionally from the accessibility perspective. Accessibility is handled in CSS, which is also mostly covered by the usage of the theme in place, reworked in the previous milestone.</p>
+ 
+        <h2>Contacts-pane Changes</h2>
+        <p>Since contacts-pane renders the Individual RDF forms part in profile-editor, we also updated the RDF form in use here.</p>
+        <p>From the RDF forms perspective, the individual UI information was contained in <code>forms.ttl</code> and the <code>organizationForm.ttl</code> contained only a <code>ui:Classifier</code>, a drop-down list. These two forms were consolidated into a new <code>individualAndOrganizationForm.ttl</code> file. This is because both the individual and organization UI views contain overlaps in the organization, address and such information. Initially, it was also in the same <code>forms.ttl</code> file but missing the drop-down <code>ui:Classifier</code>.</p>
+        <p>The contacts-pane also contains a local <code>vcard.ttl</code>. In the future this should be pulled in from online.</p>
+        <p>The contacts-pane contains besides the profile UI also the address book pane. The address book contains contacts, and to edit them we make use of the <code>individualAndOrganizationForm.ttl</code> RDF form.</p>
+        <p>The address book had a very old-looking UI which was not rendered from a RDF form. We updated it. It now has a more modern look and feel, better and intuitive functionality and flow, and uses the SolidOS theme. Again, this is a preliminary design very close to the final result.</p>
+        <p>Both new designs were reviewed and tested by the SolidOS team before the final release.</p>
+<p><img src='https://solidos.solidcommunity.net/public/2026/old_new_addressbook.png' alt='old and new Address book  design'/></p>
+ 
+        <h3>Functionality Changes</h3>
+        <ul>
+            <li>Address book was set up to also display a Turtle file describing a type <code>vcard:Group</code>; now it is displayed as a regular Turtle file.</li>
+            <li>One cannot create a new address book from inside an existing type index.</li>
+            <li>Nickname and pronouns are now part of contacts-pane. They are still editable in profile-pane as well.</li>
+        </ul>
+ 
+        <h2>Use of Generative AI</h2>
+        <p>In general, the SolidOS team is using Copilot integrated in Visual Studio Code. Predominantly the free models are in use. For this current milestone we mostly made use of Claude Opus 4.6 and Raptor mini models.</p>
+        <p>Tasks where Generative AI was used:</p>
+        <ul>
+            <li>Separating inline CSS into dedicated CSS style files</li>
+            <li>Tweaking CSS styles</li>
+            <li>Bulk replacing CSS variables with SolidOS theme styles</li>
+            <li>Adding basic ARIA labels</li>
+            <li>Adding axe-core Jest accessibility tests</li>
+            <li>Chasing bugs in upstream SolidOS dependencies (for example, an RDF form label from solid-ui not being displayed in profile editor)</li>
+            <li>The new address book design was initially created by <a href="https://stitch.withgoogle.com" target="_blank">stitch.withgoogle.com</a> but implemented manually and adjusted to fit available address book features</li>
+            <li>Refactoring proposals in contacts-pane for better code readability (not all suggestions were implemented)</li>
+            <li>The only 100% generative AI code is in contacts-pane referring to pop-ups that replace basic <code>alert</code> and <code>confirm</code> pop-ups and according Jest tests. A comment was added in the code to mention this. The actual replacement of <code>alert</code> and <code>confirm</code> was done manually.</li>
+        </ul>
+ 
+        <h2>Conclusion</h2>
+        <p>The profile editor and contacts-pane are now closer to being <strong>WCAG 2.1 fully compliant</strong>. They have separated CSS style files which make use of the SolidOS theme. RDF forms have been cleaned and their CSS style is updated locally.</p>
+ 
+        <h2>Ideas for the Future</h2>
+        <ul>
+            <li>RDF form CSS must be moved to solid-ui, where RDF form UI elements are created</li>
+            <li>Analyse if VCARD ontology could be pulled from online</li>
+            <li>Loading RDF forms functionalities common to more panes can be moved to solid-ui where the RDF forms are (example: <code>rdfFormsHelper.js</code>)</li>
+        </ul>
+ 
+        <h2>And finally…</h2>
+        <div class="release">
+             <strong>Mashlib 2.1.5 is out!</strong><br>
+<a href="https://github.com/SolidOS/mashlib/releases/tag/v2.1.5">Release notes for v2.1.5</a><br>
+            Profile-pane has a new release with this work: 3.1.4<br>
+            Contacts-pane has a new release: 3.0.3<br>
+            solid-ui has a new release: 3.0.6<br>
+            All changes found in the latest mashlib version.
+        </div>
+ 
+        <div class="footer">SolidOS NLnet Grant Milestone 2.e and 2.j &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f210ea8bb0a',t:'MTc5NzQyMzQxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f210ea8bb0a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+ 
+

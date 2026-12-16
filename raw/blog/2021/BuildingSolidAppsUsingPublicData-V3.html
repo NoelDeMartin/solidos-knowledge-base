@@ -1,0 +1,817 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2021/BuildingSolidAppsUsingPublicData-V3.html
+last_modified: "Sun, 16 May 2021 17:52:14 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+note: "Embedded base64 data: URIs replaced by a placeholder."
+---
+
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <script class="__REQUESTLY__SCRIPT" type="text/javascript">(function(namespace) {
+  window[namespace] = window[namespace] || {};
+  window[namespace].responseRules = {};
+
+  let open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method) {
+    this.addEventListener('readystatechange', function() {
+      if (this.readyState === 4 &amp;&amp; window[namespace].responseRules.hasOwnProperty(this.responseURL)) {
+        const responseRule = window[namespace].responseRules[this.responseURL];
+        const {response, id} = responseRule;
+        const responseType = this.responseType;
+        let customResponse;
+
+        customResponse = response.type === 'code' ? responseRule.evaluator({
+            method,
+            url: this.responseURL,
+            requestHeaders: this.requestHeaders,
+            requestData: this.requestData,
+            responseType: this.responseType,
+            response: this.response
+          }) : response.value;
+
+        Object.defineProperty(this, 'response', {
+          get: function () {
+            if (response.type === 'static' &amp;&amp; responseType === 'json') {
+              return JSON.parse(customResponse);
+            }
+            return customResponse;
+          }
+        });
+
+        if (responseType === '' || responseType === 'text') {
+          Object.defineProperty(this, 'responseText', {
+            get: function () {
+              return customResponse;
+            }
+          });
+        }
+
+        window.postMessage({
+          from: 'requestly',
+          type: 'response_rule_applied',
+          id
+        }, window.location.href);
+      }
+    }, false);
+    open.apply(this, arguments);
+  };
+
+  let send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(data) {
+    this.requestData = data;
+    send.apply(this, arguments);
+  };
+
+  let setRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(header, value) {
+    this.requestHeaders = this.requestHeaders || {};
+    this.requestHeaders[header] = value;
+    setRequestHeader.apply(this, arguments);
+  }
+})('__REQUESTLY__')</script><head><script class="__REQUESTLY__SCRIPT" type="text/javascript">(function(namespace) {
+  window[namespace] = window[namespace] || {};
+  window[namespace].responseRules = {};
+
+  let open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method) {
+    this.addEventListener('readystatechange', function() {
+      if (this.readyState === 4 &amp;amp;&amp;amp; window[namespace].responseRules.hasOwnProperty(this.responseURL)) {
+        const responseRule = window[namespace].responseRules[this.responseURL];
+        const {response, id} = responseRule;
+        const responseType = this.responseType;
+        let customResponse;
+
+        customResponse = response.type === 'code' ? responseRule.evaluator({
+            method,
+            url: this.responseURL,
+            requestHeaders: this.requestHeaders,
+            requestData: this.requestData,
+            responseType: this.responseType,
+            response: this.response
+          }) : response.value;
+
+        Object.defineProperty(this, 'response', {
+          get: function () {
+            if (response.type === 'static' &amp;amp;&amp;amp; responseType === 'json') {
+              return JSON.parse(customResponse);
+            }
+            return customResponse;
+          }
+        });
+
+        if (responseType === '' || responseType === 'text') {
+          Object.defineProperty(this, 'responseText', {
+            get: function () {
+              return customResponse;
+            }
+          });
+        }
+
+        window.postMessage({
+          from: 'requestly',
+          type: 'response_rule_applied',
+          id
+        }, window.location.href);
+      }
+    }, false);
+    open.apply(this, arguments);
+  };
+
+  let send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(data) {
+    this.requestData = data;
+    send.apply(this, arguments);
+  };
+
+  let setRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(header, value) {
+    this.requestHeaders = this.requestHeaders || {};
+    this.requestHeaders[header] = value;
+    setRequestHeader.apply(this, arguments);
+  }
+})('__REQUESTLY__')</script><script class="__REQUESTLY__SCRIPT" type="text/javascript">(function(namespace) {
+  window[namespace] = window[namespace] || {};
+  window[namespace].responseRules = {};
+
+  let open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method) {
+    this.addEventListener('readystatechange', function() {
+      if (this.readyState === 4 &amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp; window[namespace].responseRules.hasOwnProperty(this.responseURL)) {
+        const responseRule = window[namespace].responseRules[this.responseURL];
+        const {response, id} = responseRule;
+        const responseType = this.responseType;
+        let customResponse;
+
+        customResponse = response.type === 'code' ? responseRule.evaluator({
+            method,
+            url: this.responseURL,
+            requestHeaders: this.requestHeaders,
+            requestData: this.requestData,
+            responseType: this.responseType,
+            response: this.response
+          }) : response.value;
+
+        Object.defineProperty(this, 'response', {
+          get: function () {
+            if (response.type === 'static' &amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp; responseType === 'json') {
+              return JSON.parse(customResponse);
+            }
+            return customResponse;
+          }
+        });
+
+        if (responseType === '' || responseType === 'text') {
+          Object.defineProperty(this, 'responseText', {
+            get: function () {
+              return customResponse;
+            }
+          });
+        }
+
+        window.postMessage({
+          from: 'requestly',
+          type: 'response_rule_applied',
+          id
+        }, window.location.href);
+      }
+    }, false);
+    open.apply(this, arguments);
+  };
+
+  let send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(data) {
+    this.requestData = data;
+    send.apply(this, arguments);
+  };
+
+  let setRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(header, value) {
+    this.requestHeaders = this.requestHeaders || {};
+    this.requestHeaders[header] = value;
+    setRequestHeader.apply(this, arguments);
+  }
+})('__REQUESTLY__')</script><script class="__REQUESTLY__SCRIPT" type="text/javascript">(function(namespace) {
+  window[namespace] = window[namespace] || {};
+  window[namespace].responseRules = {};
+
+  let open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method) {
+    this.addEventListener('readystatechange', function() {
+      if (this.readyState === 4 &amp;amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp;amp; window[namespace].responseRules.hasOwnProperty(this.responseURL)) {
+        const responseRule = window[namespace].responseRules[this.responseURL];
+        const {response, id} = responseRule;
+        const responseType = this.responseType;
+        let customResponse;
+
+        customResponse = response.type === 'code' ? responseRule.evaluator({
+            method,
+            url: this.responseURL,
+            requestHeaders: this.requestHeaders,
+            requestData: this.requestData,
+            responseType: this.responseType,
+            response: this.response
+          }) : response.value;
+
+        Object.defineProperty(this, 'response', {
+          get: function () {
+            if (response.type === 'static' &amp;amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp;amp; responseType === 'json') {
+              return JSON.parse(customResponse);
+            }
+            return customResponse;
+          }
+        });
+
+        if (responseType === '' || responseType === 'text') {
+          Object.defineProperty(this, 'responseText', {
+            get: function () {
+              return customResponse;
+            }
+          });
+        }
+
+        window.postMessage({
+          from: 'requestly',
+          type: 'response_rule_applied',
+          id
+        }, window.location.href);
+      }
+    }, false);
+    open.apply(this, arguments);
+  };
+
+  let send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(data) {
+    this.requestData = data;
+    send.apply(this, arguments);
+  };
+
+  let setRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(header, value) {
+    this.requestHeaders = this.requestHeaders || {};
+    this.requestHeaders[header] = value;
+    setRequestHeader.apply(this, arguments);
+  }
+})('__REQUESTLY__')</script><script class="__REQUESTLY__SCRIPT" type="text/javascript">(function(namespace) {
+  window[namespace] = window[namespace] || {};
+  window[namespace].responseRules = {};
+
+  let open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method) {
+    this.addEventListener('readystatechange', function() {
+      if (this.readyState === 4 &amp;amp;amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp;amp;amp; window[namespace].responseRules.hasOwnProperty(this.responseURL)) {
+        const responseRule = window[namespace].responseRules[this.responseURL];
+        const {response, id} = responseRule;
+        const responseType = this.responseType;
+        let customResponse;
+
+        customResponse = response.type === 'code' ? responseRule.evaluator({
+            method,
+            url: this.responseURL,
+            requestHeaders: this.requestHeaders,
+            requestData: this.requestData,
+            responseType: this.responseType,
+            response: this.response
+          }) : response.value;
+
+        Object.defineProperty(this, 'response', {
+          get: function () {
+            if (response.type === 'static' &amp;amp;amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp;amp;amp; responseType === 'json') {
+              return JSON.parse(customResponse);
+            }
+            return customResponse;
+          }
+        });
+
+        if (responseType === '' || responseType === 'text') {
+          Object.defineProperty(this, 'responseText', {
+            get: function () {
+              return customResponse;
+            }
+          });
+        }
+
+        window.postMessage({
+          from: 'requestly',
+          type: 'response_rule_applied',
+          id
+        }, window.location.href);
+      }
+    }, false);
+    open.apply(this, arguments);
+  };
+
+  let send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(data) {
+    this.requestData = data;
+    send.apply(this, arguments);
+  };
+
+  let setRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(header, value) {
+    this.requestHeaders = this.requestHeaders || {};
+    this.requestHeaders[header] = value;
+    setRequestHeader.apply(this, arguments);
+  }
+})('__REQUESTLY__')</script><script class="__REQUESTLY__SCRIPT" type="text/javascript">(function(namespace) {
+  window[namespace] = window[namespace] || {};
+  window[namespace].responseRules = {};
+
+  let open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method) {
+    this.addEventListener('readystatechange', function() {
+      if (this.readyState === 4 &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; window[namespace].responseRules.hasOwnProperty(this.responseURL)) {
+        const responseRule = window[namespace].responseRules[this.responseURL];
+        const {response, id} = responseRule;
+        const responseType = this.responseType;
+        let customResponse;
+
+        customResponse = response.type === 'code' ? responseRule.evaluator({
+            method,
+            url: this.responseURL,
+            requestHeaders: this.requestHeaders,
+            requestData: this.requestData,
+            responseType: this.responseType,
+            response: this.response
+          }) : response.value;
+
+        Object.defineProperty(this, 'response', {
+          get: function () {
+            if (response.type === 'static' &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; responseType === 'json') {
+              return JSON.parse(customResponse);
+            }
+            return customResponse;
+          }
+        });
+
+        if (responseType === '' || responseType === 'text') {
+          Object.defineProperty(this, 'responseText', {
+            get: function () {
+              return customResponse;
+            }
+          });
+        }
+
+        window.postMessage({
+          from: 'requestly',
+          type: 'response_rule_applied',
+          id
+        }, window.location.href);
+      }
+    }, false);
+    open.apply(this, arguments);
+  };
+
+  let send = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(data) {
+    this.requestData = data;
+    send.apply(this, arguments);
+  };
+
+  let setRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(header, value) {
+    this.requestHeaders = this.requestHeaders || {};
+    this.requestHeaders[header] = value;
+    setRequestHeader.apply(this, arguments);
+  }
+})('__REQUESTLY__')</script>
+    <meta charset="utf-8" />
+    <title>Building Solid Apps That Use Public Data</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="https://dokie.li/media/css/basic.css" media="all" rel="stylesheet" title="Basic" />
+    <link href="https://dokie.li/media/css/dokieli.css" media="all" rel="stylesheet" />
+    <script src="https://dokie.li/scripts/dokieli.js"></script>
+  </head>
+
+  <body about="" prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# owl: http://www.w3.org/2002/07/owl# xsd: http://www.w3.org/2001/XMLSchema# dcterms: http://purl.org/dc/terms/ dctypes: http://purl.org/dc/dcmitype/ foaf: http://xmlns.com/foaf/0.1/ pimspace: http://www.w3.org/ns/pim/space# cc: https://creativecommons.org/ns# skos: http://www.w3.org/2004/02/skos/core# prov: http://www.w3.org/ns/prov# mem: http://mementoweb.org/ns# qb: http://purl.org/linked-data/cube# schema: http://schema.org/ void: http://rdfs.org/ns/void# rsa: http://www.w3.org/ns/auth/rsa# cert: http://www.w3.org/ns/auth/cert# wgs: http://www.w3.org/2003/01/geo/wgs84_pos# bibo: http://purl.org/ontology/bibo/ sioc: http://rdfs.org/sioc/ns# doap: http://usefulinc.com/ns/doap# dbr: http://dbpedia.org/resource/ dbp: http://dbpedia.org/property/ sio: http://semanticscience.org/resource/ opmw: http://www.opmw.org/ontology/ deo: http://purl.org/spar/deo/ doco: http://purl.org/spar/doco/ cito: http://purl.org/spar/cito/ fabio: http://purl.org/spar/fabio/ oa: http://www.w3.org/ns/oa# as: https://www.w3.org/ns/activitystreams# ldp: http://www.w3.org/ns/ldp# solid: http://www.w3.org/ns/solid/terms# acl: http://www.w3.org/ns/auth/acl# dio: https://w3id.org/dio# rel: https://www.w3.org/ns/iana/link-relations/relation#" typeof="schema:CreativeWork sioc:Post prov:Entity">
+    <main>
+      <article about="" typeof="schema:Article">
+
+  <h1>Building Solid Apps which use Public Data</h1><p>One of the early
+Solid Apps which both looked nice and was definitely useful was Noel de
+Martin's <a href="https://noeldemartin.github.io/media-kraken/">Media Kraken</a>.
+Media Kraken allows you to track the movies you have watched or would like to watch.
+It does this by making a simple database in the user's pod, and tying that
+data to the Internet Movie Data Base, <a href="https://developer.imdb.com/">IMDB</a>.
+To add another movie to your collection, you start typing, and it pulls in from
+IMDB candidate movies which match what you are typing, as you select the the name of
+a movie. When have selected one, then it is represented by IMDB's miniature
+picture of the DVD cover.   It is neat for the base functionality it gives,
+but also one imagines in the future, that as we all share our media collections,
+then we can easily see when you and I  have watched the same thing as it will
+be captured by the same IMDB uri.  The set of public URIs in the IMDB public
+data allows Solid users to coorinate.  Yes, solid is desupposed to be decentralized,
+heer the value of a centralized common data set is clear, and this one is
+public good to which lots of people have contributed.</p>
+
+<img src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-01-04%20at%2012.44.23.png" width="75%" />
+
+<p>Stepping back, this is a great example of how a user's world is made up of
+  data from across what the <a href="https://theodi.org/">ODI</a> calls the
+ <a href="https://theodi.org/about-the-odi/the-data-spectrum/">Data Spectrum</a>.
+  Some of it is public, like  the properties of movies, some of it is shared,
+ like playlists and photos, and some of it is private, like passwords. </p>
+
+ <p> Meanwhile, I've been thinking about the public part of of a Solid user's
+profile, and felt it would be great to put in some details of what one has been
+ up to in one's life as well as the bare contact details it has (as of 2020-12 anyway).
+   Adding this resumée information involves mainly capturing the various
+ projects, companies and organizations one has been involved in, as student,
+  volunteer, employee, and on. And just as with the movies I am tracking,
+  it is useful to tie these organizations into public data.  For several reasons
+   in fact:<br /></p><p></p>
+   <ul><li>To provide a list of names to pick
+from, saving the user time;</li>
+<li>To provide interesting data like
+ pictures and location about the thing selected;</li>
+ <li>To discover
+   which friends has been involved with the same organizations;  </li>
+  <li>In the long term, data analysis of things like trends in, say, gender
+ rights, becomes much more powerful when you have a public web of solid profiles
+ <br /></li></ul>
+
+
+ <h2>Data sources and ontologies: Organization</h2>
+
+ There was a couple of public databases which came to mind, <a href="https://www.dbpedia.org/">DBpedia</a> and
+ <a href="https://www.wikidata.org/wiki/Wikidata:Main_Page">Wikidata</a>.
+   They each have SPARQL endpoints which seemed to work.  Wikidata has a really nice <a href="https://query.wikidata.org/">playground</a> where you can tweak your SPARQL query and test it instantly.  Meanwhile as Solid policy is to
+ use schema.org terms whenever possible, I looked to the class structure of
+ these organizations.   I'm using the term 'organization' as a generic one to
+include companies, universities, projects and so on, partly because that
+matches both with schema.org's <code>
+<a href="https://schema.org/Organization">Organization</a></code>, and also
+Wikidata's <a href="https://www.wikidata.org/wiki/Q43229">Organization</a> which
+ it gives a number to rather than a name.
+ Unfortunately, Wikidata, the main source of public data, and schema.org, the main
+ source of terms systems will be interoperable with, don't completely
+ agree on the structure of subclasses of organization.  Schema.org
+ <a href="https://schema.org/Organization#subtypes">says</a> more specific
+  classes include "<em>Airline, Consortium, Corporation, EducationalOrganization, FundingScheme, GovernmentOrganization, LibrarySystem, LocalBusiness, MedicalOrganization, NGO, NewsMediaOrganization, PerformingGroup, Project, SportsOrganization, and WorkersUnion</em>" including lots of things but not Non-Profit.  I made a <a href="https://www.w3.org/DesignIssues/diagrams/solid/wikidata-classes.svg">sketch</a> of a little part of the wikidata classes. </p>
+
+<p> From the UX point of view it is nice to give the user a choice of mutually
+ distinct classes even when life maybe more complex. So the colored ones seems
+ to be fairly easy to understand and so seemed to partition the space fairly cleanly.</p>
+ <p>I made an executive decision that for now we would assume for now: </p>
+ <pre>solid:InterestingOrganization owl:disjointUnionOf(
+  schema:Corporation
+  schema:EducationalOrganization
+  schema:GovernmentOrganization
+  schema:MedicalOrganization
+  schema:MusicGroup
+  schema:NGO
+  schema:PerformingGroup
+  schema:SportsOrganization
+) .
+</pre>
+<p>In other words be prepared to mint a solid-specific concept of
+  Organization which would involve just those 7 subclasses.  </p>
+  <p>That allows us to make a form field like</p>
+
+<pre>:OrgClassifier a ui:Classifier; ui:label "What sort of organization?"@en;
+ ui:category solid:InterestingOrganization .</pre>
+
+
+<p>which looks something like this:</p>
+<div>
+<img style="margin: 1em;" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-01-04%20at%2018.33.01.png" width="33%" />
+
+<img style="margin: 1em; float:right;" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-01-04%20at%2018.33.18.png" width="33%" />
+</div>
+
+<p><br /></p><p><h3>Data sources and ontologies: Occupation</h3><br /></p><p>What about the connections between people and organizations?  Schema's <a href="https://schema.org/Role">Role</a> class looks interesting, though <a href="http://blog.schema.org/2014/06/introducing-role.html">apparently</a> to be used in a strange way, with incoming and outgoing arcs both "athlete" which is weak.  What existing work is there out there?
+
+  A quick search reveals  Uldis Bojar's 2007 <a href="http://www.rdfs.org/resume-rdf/"<i>>ResumeeRDF</i></a>
+  and of course the <a href="https://linkedin-api.readthedocs.io/en/latest/api.html">LinkedIn API</a>.
+  The latter mentions some enumeration types, like:</p><ul><li><strong>experience</strong>  – A list of experience levels, one or many of “1”, “2”, “3”, “4”, “5” and “6” (internship, entry level, associate, mid-senior level, director and executive, respectively)</li><li><strong>job_type</strong> – A list of job types , one or many of “F”, “C”, “P”, “T”, “I”, “V”, “O” (full-time, contract, part-time, temporary, internship, volunteer and “other”, respectively)</li>
+  </ul>
+  <p>Clearly, as LI is very much the dominant player in the CV space, being able to interoperate with them would be valuable.  We imagine that they have their own carefully curated databases of schools, companies, job types, which is not public and they may regard as the crown jewels not to be shared.
+    In an ideal future world one would be able to sync both ways between one solid CV and Linked In - and their competitors.
+    So a deeper investigation of the LinkedIn API would be a good ideaat some point.</p>
+
+    <p>A CV entry is basically a relationship between people and organizations.
+The address book vcard gives people, augmented/grounded using their WebIds, and
+organizations, augmented/grounded by their public IDs. The start and end date
+there are a few contenders (iCal events, ResumeeRDF) but as schema
+ <a href="https://schema.org/startDate">has</a> <a href="https://schema.org/endDate">that</a>, let's use that.
+ The Solid world is like a bag of chips -- many different languages.
+ Typical documents/databases have terms from many different ontologies.
+ You ignore what you don't understand, or you don't need to use.
+ If a vocabulary you like or are using already you are using has a term, then use it.
+ Don't try to get everything into the same ontology. </p><p>Now the remaining thing we need to model
+    is the relationship between the two: the job, the exact role. The ultimate
+  find here would by an up-to-date list of occupations translated into many languages.
+  Then I could fill in my CV in English and you could set your browser to Arabic
+  and read my CV in Arabic.<br /></p><p>Wikipedia quotes the UK Office for National Statistics
+ as listing 27,966 job titles. (<a href="https://webarchive.nationalarchives.gov.uk/20160108044151/http://www.ons.gov.uk/ons/guide-method/classifications/current-standard-classifications/soc2010/soc2010-volume-2-the-structure-and-index/index.html#1">Check</a> it <code><a href="https://webarchive.nationalarchives.gov.uk/20160108044151/https://ons.gov.uk/ons/guide-method/classifications/current-standard-classifications/soc2010/soc2010-structure--excel-download-.xls">out</a></code> - no Quarterback but Quartermaster and Putter-on (glue) and putter-together (scissors)). Clearly a great resource but UK-culture-specific. Does the <a href="https://www.ilo.org/global/lang--en/index.htm">ILO</a> have something more general? Yup - <a href="https://ilostat.ilo.org/resources/lfs-resources/">about labour surveys</a>, pointers to ICLS whose <a href="https://www.ilo.org/public/libdoc/ilo/1992/92B09_219_engl.pdf">1992 report</a> mentions  "Some 30 countries have already either established, or are
+in the process of creating, a national standard classification of occupations
+similar to <a href="https://warwick.ac.uk/fac/soc/ier/research/classification/isco88/">ISC0-88</a>."
+The latter has a <a href="https://warwick.ac.uk/fac/soc/ier/research/classification/isco88/isco88codes.zip">spreadsheet</a>
+ with 500 posts in 10 categories in English, French and German.
+ There is <a href="https://ec.europa.eu/esco/portal/escopedia/International_Standard_Classification_of_Occupations__40_ISCO_41_">ESCO</a>,
+which is the EU equivalent, ISCO-compatible, more recent and <a href="https://ec.europa.eu/esco/portal/escopedia/International_Standard_Classification_of_Occupations__40_ISCO_41_#Translations_of_ISCO">notes</a>  "<em>ESCO does not adapt the ISCO occupation groups, but the Commission manages translations of ISCO labels in the official languages of the European Union.</em>"  Not to mention "<em>The full ESCO dataset can be downloaded in turtle format from the
+  <a href="https://ec.europa.eu/esco/portal/download/cza%7C" rel="nofollow">ESCO Service Portal</a></em><a href="https://ec.europa.eu/esco/portal/download/cza%7C" rel="nofollow">l</a>", "and each module is available in 26 European languages and <b>in Arabic"</b>. (my emphasis). <a href="https://ec.europa.eu/esco/api/doc/esco_api_doc.html">Restful API</a> ...at https://ec.europa.eu/esco/api/ ... including search by name substring. Examples:</p><p></p><ul><li><em>Art Director</em><a href="https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/cb93fd23-1f51-4495-867a-936c1967066b&amp;language=en"> in JSON</a>.</li><li><a href="http://data.europa.eu/esco/occupation/cb93fd23-1f51-4495-867a-936c1967066b">The URI of the object actually gives 500 error</a> - so not strictly linked data</li><li><a href="https://ec.europa.eu/esco/api/search?language=en&amp;type=occupation&amp;text=softw">/esco/api/search?language=en&type=occupation&text=softw</a> - occupations including "softw"</li></ul><p></p><p>A SPARQL endpoint would be nicer.. There is the <a href="https://data.europa.eu/euodp/en/sparql">EU Open Data Portal SPARQL service</a>.  Does it have ESCO?</p><p>Is this ESCO stuff available in fact in wikidata? There are <a href="https://query.wikidata.org/#%23ESCO%20pairs%0ASELECT%20%3Fitem%20%3FitemLabel%20%3Fesco%20%3FescoLabel%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP4652%20%3Fesco.%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cen%22.%20%7D%0A%7D">251 mentions</a> of <a href="https://www.wikidata.org/wiki/Property:P4652">ESCO IDs</a> in wikidata.  Not typically in 27 languages.  Can we use wikidata Profession? 126 subclasses, pretty mixed, and 105k transitive closure subclasses including things like Mayor of Halifax! So nothing like as clean, international, or complete. The ESCO occupations seem to be the ones to pick.</p><p>Looking through the <a href="https://www.hropenstandards.org/">open HR</a> and finding the JDX work on job opening exchange, that <a href="https://www.uschamberfoundation.org/sites/default/files/U.S.%20Chamber%20Foundation_JDXJobSchema%2B_ForPublicComment.pdf">mentions</a>, when talking about job classification "Industry code identifying the primary activity at the location of employment (e.g., <a href="https://www.census.gov/cgi-bin/sssd/naics/naicsrch">NAICS</a> in the U.S. and ESCO in the EU)" but  NAICS seems to have codes for <i>industry</i> types, not job types.</p><p>Now we have to figure out the shape for the resumes entry itself, and its discovery. A <a href="https://gitter.im/solid/solidos?at=5ff7199d9632f63d87013f1c">discussion</a> in Gitter suggested that a CV should be a different resource from one's profile. Down the road, we may have a different CV shared within each <a href="https://solidos.solidcommunity.net/public/Roadmap/Tasks/state.ttl#Iss1607793129359">community</a>, but for now let's focus on a primary public one which everyone will be able to see with your profile.</p>
+
+<img src="https://www.w3.org/DesignIssues/diagrams/solid/CV-entry.svg" width="95%" />
+
+<p><br /></p><p><strong>The</strong> Linked In APIs for
+<a href="https://docs.microsoft.com/en-us/linkedin/shared/references/v2/profile/position?context=linkedin/consumer/context">position</a>,
+ organization etc use linked-in defined URNs for things like language codes.<br />
+</p><p><h3>Adding to the SolidOS UX</h3><br /></p><p></p><p></p><p>Where to add this to SolidOS?
+      The plan is to extend the contacts management in the Address Book to be much smarter about Organizations.
+Already we are in a good place in a way, in that we use the vCARD ontology fo
+storing stuff about Individual, Organizations, and groups of them.
+So a new contact is either an Individual or an Organization already, and it looks
+as though we can treat vcard:Organization class
+as being just the same as the schema one and the wikidata one.  </p>
+<p>The plan is to make a user workflow in which when you add an organization to
+  your contacts, adding UX to tie the Organization in your contacts to the public data where we can.
+  Should we include project which are public Github, Gitlab, etc projects?
+  Yes but later.  Then add a resume form on the profile editor and a resumee rendering on the profile.  How about an "Add this to my CV" button any time we are looking at an organization? Maybe.</p><p><h3>Changing the Contacts data for an Organization.</h3></p><p>This is now (2021-04-02) done. You can press on the search icon, and type in the name of the organization to auto-complete using Wikidata.  When you find a public data instance of the organization in question, then some of that data is displayed under the new ID you have found.  So the contacts display makes it very clear the provenance of data: what you have stored in your contacts and what is wikidata.  You can (on a good day - subject to browser CORS etc) drag an image from the public data into your vcard to keep a link to it.</p><p>This is reasonable at this stage when we are editing, though, it may be more useful to merge all the information in to one view.</p><p>@@ screen shot</p><p>
+    <h2>Deciding on the shape</h2></p><p>There actually is a whole W3C <a href="https://www.w3.org/TR/vocab-org/">standard ontology about Organizations</a>. This includes relationships of different organizations, and different people with organizations.  It also spends some time thinking about and helping with modeling problems, like moving between the simple triple that a person is an employee of a company to the fact that they had a given role during a given time.  the org:Membership N-ary form does the latter, and is what we use.  (See the diagram above).  So an element in the CV data will look like</p><pre><code> &lt;#episode1&gt; org:member &lt;#me&gt;; org:organization  &lt;#MIT&gt;;<br /></code><code>   org:role: esco:SoftwareEngineer;<br /></code><code>   schema:startDate 2000-01-01^^xsd:date; <br /></code><code>   schema:endDate 2010-12-31^^xsd:date .</code></pre>
+    <h3>Ordered or unordered?</h3><p>In fact in a CV there are a bunch of these.
+ Should they be just all linked by org:member arcs to the person, leaving them
+as an unordered set, or should we allow the user to make the CV in their profile as an ordered list?
+The writer may prefer to present the various phases in their life
+to the reader in a specific order -- or should in fact the reader have
+the option of sorting them in any way?
+This was a hard one, and may be reversed later. If the list is ordered then
+it looks like:</p>
+<pre>( &lt;#episode1&gt; &lt;#episode2&gt; ) org:member &lt;#me&gt;.
+</pre><p>which stretches the semantics of<code> org:member</code> which is defined
+to have a org:Membership as its subject, not a Collection/List/Array thing.</p>
+<pre> &lt;#me&gt; org:isMemberOf ( &lt;#episode1&gt; &lt;#episode2&gt; ) .</pre>
+<p>If we don't have the ordered list, then when we display these, we can decide
+to order them --- first current positions by most recent start date at the top,
+and then former positions by most recent  start date (or end date?).
+  Theer may be smarts in the display collapsing life episodes with different
+  roles at the same company together of course.<i> "MIT: undergrad 200-2004, grad student 2004-2008".
+    Extra points for </i><i>"MIT: undergrad 200-2004, grad student 2007-present".  </i>
+  </p><p>Ok, lets go with unordered.  Of course writers can also select the
+
+    style of profile display they want, just as they can chose the colors of it.
+      And readers in their preferences can say how they would like all CVs
+    they read to be displayed. And  the readers in the end must win.
+    The writer are fundamentally publishing data, not documents, and for accessibility
+     alone, but also the power of of re-use, readers have the last word. </p><h3>The form</h3>
+<pre>  :involvementWithOrganizationsForm a ui:Multiple;
+      ui:label "Involvement with Organization";
+      ui:property org:member; ui:reverse true; # link back from role to member
+      ui:ordered false; # Allow user to order CV secions rather than force date order? No.
+      ui:part :membershipForm.
+
+  :membershipForm a ui:Group; ui:parts ( :orgField :roleNameField :orgField :startField :endField ).
+
+      :startField a ui:DateField; ui:property schema:startDate; ui:label "Starting"@en, "Début"@fr.
+      :endField   a ui:DateField; ui:property schema:endDate;   ui:label "Ending"@en, "Fin"@fr.
+      :orgField a ui:Choice; ui:label "Organization"@en, "Organization"@fr; ui:canMintNew true;
+          ui:from vcard:Organization; ui:property org:organization.
+     :roleNameField a ui:SingleLineTextField; ui:property vcard:role; ui:size 60 .
+
+
+</pre>><div>
+  <p>Let's add to the form an AutoComplete form which uses the ESCO list of occupations:</div>
+    <pre>
+:escoOccupationField a ui:AutocompleteField;
+      ui:label "occupation"; ui:size 60;
+      ui:property org:Role;
+      ui:dataSource :ESCO_Occupation_DataSource;
+       ui:targetClass schema:Occupation .
+
+     :ESCO_Occupation_DataSource a ui:DataSource;
+        schema:name "ESCO";
+        ui:targetClass schema:Occupation ;
+        schema:logo "https://ec.europa.eu/esco/portal/static_resource2/images/logo/logo_en.gif";
+
+        ui:searchByNameURI "https://ec.europa.eu/esco/api/search?language=$(language)&type=occupation&text=$(name)".
+</pre><p>Note the <tt>ESCO_Occupation_DataSource</tt> Data Source object which tells the autocomplete form
+where to get the data from.  Specifically it has to know (with searchByNameURI)
+ the URI template for searching for occupations by name. So code up the Autocomplete form field, the widget it uses, and the public data access,
+ and here you go:</p>
+ <div>
+ <img src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-04-26%20at%208.42.31.png" width="75%" />
+</div>
+<p>As you type in the occupation, the autocomplete suggestions are displayed in a list</p>
+<div>
+ <img src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-04-26%20at%208.43.22.png" width="75%" />
+</div><p>which get shorter as you type more</p>
+<div>
+ <img src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-04-26%20at%208.43.38.png" width="75%" />
+</div>
+<p>until there is only one left.  Then you press the green check mark to save the data. Bingo.
+</p>
+<h4>Using Wikidata</h4>
+<p>The Wikidata-based form fields were similar, but different in that Wikidata has
+   a SPARQL endpoint, which ESCO does not (yet?).
+   Wikidata is less organized. A <a href="https://suchanek.name/work/publications/eswc-2020-yago.pdf">
+     2020 paper about YAGO 4</a> discusses the different levels of organization and disorganization
+     in the various public Knowledge Bases. YAGO4 looks like a good one,
+     and we may fold that in, but for now we will continue with Wikidata.
+   </p><p>
+     The whole design of the autocomplete system is affected by the fact the query takes
+     a certain amount of time, compared with having everything in memory.
+     One parameters is how many characers you let the user type before
+     you even do the first query.  This is at the moment set at 4, so that
+     you might expect to cut the total number of things down to those which start
+     with those letters.  The search we do is a subtring search do that
+     one can start with the second word rather than having to know exactly
+     what the first word is ("Beatles" or "The Beatles"?
+     "University of Oxford" or "Oxford University").
+     Should the threshold number of characters be made a paremeter in the
+     AutocompleteField of the form?  Here for completeness is a state diagram
+     for the widget, though this note is supposed to be more about the public data
+     than autocomplete.
+
+        </p>
+        <img src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/AutocompleteStates.svg" width="95%" />
+
+
+
+        <p>
+Wikidata has a lot of Organizations which we can use
+for that part of the CV entry, but the clases are less organized.
+One trick is to get the SPARQL query engine itself to find all the subclasses
+of the target class, and then to find instances of of those classes.
+A problem though can be the time it takes the query to run, and you might end up
+with thousands of very small subclasses which contain hardly anything.
+Wikidata does have labels for things in lots of languages and it also has a
+non-standard but useful SPARQL extension to request labels to be automatically filtered
+according one's preferred languages.   You have to think of this when you
+set the LIMIT for the query -- the number you are asking
+to be sent back. If you are doing the language filtering yourself, then the
+LIMIT has to be an order of magnitude bigger.
+</p><p>
+One way to make the system work better with many organizations in the public data
+was to get the user to select which subclass of organization it is, from the list
+above of subclassses "solid:InterestingOrganization",
+so there will be fewer to chose from, smaller results from the SPARQL query.
+Then for each subclass where
+you could expect Wikidata to have instances, there is a separate
+version of the autocomplete field, targetting a different corresponding Wikiidata class.
+</p><p>
+Here is form field and data source for finding a Corporation by name.
+<pre>
+  :CorporationAutocomplete a ui:AutocompleteField;
+       ui:label "Corporation in wikidata";
+       ui:size 60;
+       ui:targetClass  &lt;http://www.wikidata.org/entity/Q6881511&gt;; # Enterprise
+       ui:property solid:publicId; ui:dataSource :WikidataInstancesByName.
+
+  :WikidataInstancesByName a ui:DataSource ;
+    schema:name "Wikidata instances by name";
+    ui:endpoint "https://query.wikidata.org/sparql" ;
+    ui:searchByNameQuery """SELECT ?subject ?name
+    WHERE {
+      ?klass wdt:P279* $(targetClass) .
+      ?subject wdt:P31 ?klass .
+      ?subject rdfs:label ?name.
+      FILTER regex(?name, "$(name)", "i")
+    } LIMIT $(limit) """ .
+</pre>
+Here the API URI template has been
+replaced witha SPARQL query template
+and a SPARQL endpoint.
+
+Note the targetClass is here given on the form feild
+rather than the Data Source, as this allows the data
+source to be shared by different Fields with differnt target classes.
+</p>
+<p>Here are the forms which form part of the "Edit my profile" function.</p>
+<p>Here is our test individual filling in a current role editing their profile:</p>
+<div>
+  <img width="90%" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-05-16%20at%2018.05.48.png" />
+</div>
+<p>They add a past role or two, and also a hopeful future role:</p>
+<div>
+  <img width="90%" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-05-16%20at%2018.10.53.png">
+</div>
+<p>People who go any check them out can then see thisin the view of profile</p>
+<div style="margin: auto;">
+  <img width="40%" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-05-16%20at%2018.15.45.png">
+  <img width="40%" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-05-16%20at%2018.13.39.png">
+  <!-- img width="50%" src="https://solidos.solidcommunity.net/public/2021/01%20Building%20Solid%20Apps%20which%20use%20Public%20Data%20-%20Examples/Screen%20Shot%202021-05-16%20at%2018.14.43.png">
+-->
+</div>
+<p>That was added to a hand-coded view of the profile data done using React.</p>
+<p>So we have a profile editor using a form which captures the data, and establishes
+  identity of organizations, occupations and skills -- and languages -- using public data,
+  and we have a tweak to the profile to add a card for the CV data.
+  That is more or less what we were aiming for, to time to conclude the rambling breadcrumbs
+  we are leaving. There is one part of the use of pulic linked data though which we need to
+  mention, though it wasn;t necessray to do what we just did.  That is, we need to
+  provide functionality to actually read daat about these things now the user has selected them!
+  We can't just use HTTP "GET" on those URIs.
+
+<h3>Replacing the GET</h3>
+<p>
+  So we have shown how we have built an Autocomplete form field for allowing a user to
+  select a public object from the public data world and link to it from their Solid pod.
+  Once we have these public data objects, ESCO occupations or Wikidata Organizations,
+  or whatver, we do have to treat them differently from the normal Solid things
+  in our pod.  In the Solid linked data world, the convention is that if you look
+  the URI of something, you get can a reasonable quantity of data you are likely to
+  be reasonably interested in. This is not the case for most public data things.
+  Some do not support HTTP GET at all; some do but give you a huge amount of data,
+  or give you stuff but not what you want.
+</p><p>
+  So just as we use API URI templates and SPARQL query templates to search by name,
+  we can use them also to
+  basically look up the URI.  Here is an example.  Note how CONSTRCT allows you to convert from
+  the internal vocabulary of the server to the common
+   vocaularies we want to use in the Solid ecosystem.
+
+<pre>
+  prefix vcard: &lt;http://www.w3.org/2006/vcard/ns#&gt;
+  CONSTRUCT
+  {  wd:Q49108 vcard:fn ?itemLabel.
+  wd:Q49108 rdf:type ?klass. ?klass rdfs:label ?klassLabel; rdfs:comment ?klassDescription .
+  wd:Q49108 schema:logo ?logo;
+     schema:image ?image;
+     schema:logo  ?sealImage;
+     schema:subOrganization  ?subsidiary .
+        ?subsidiary rdfs:label ?subsidiaryLabel .
+   ?supersidiary schema:subOrganization wd:Q49108 .
+        ?supersidiary rdfs:label ?supersidiaryLabel .
+    wd:Q49108 schema:location ?location .
+       ?location  schema:elevation  ?elevation .
+       ?location  wdt:P131  ?region .  ?region rdfs:label ?regionLabel .
+       ?location wdt:P625 ?coordinates .
+       ?location  schema:country  ?country . ?country rdfs:label ?countryLabel .
+  }
+  WHERE
+  {  optional {wd:Q49108 rdfs:label ?itemLabel} .
+    optional {wd:Q49108 wdt:P154 ?logo .}
+    optional {wd:Q49108 wdt:P31 ?klass .}
+    optional {wd:Q49108 wdt:P158  ?sealImage .}
+    optional {wd:Q49108 wdt:P18 ?image .}
+
+    optional { wd:Q49108       wdt:P355 ?subsidiary . }
+    optional { ?supersidiary   wdt:P355 wd:Q49108. }
+
+    optional { wd:Q49108 wdt:P276 ?location .
+
+      optional { ?location  schema:eleveation  ?elevation }
+      optional { ?location  wdt:P131  ?region }
+      optional { ?location wdt:P625 ?coordinates }
+      optional {  ?location  wdt:P17  ?country }
+    }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en,de,it". }
+  }
+</pre>
+With the Autocomplete as a way of introducing public data endpoints into the
+web of linked data on people pods, and with SPARQL construct templates as a way
+doing the lookup, we can now build apps which bridge the two worlds
+of private data and public data.   Our lives are interconnected things private, shared
+and public, and so our data too must be able to represent this.
+</p>
+<img>
+<p>In the time it took to explore this -- and write these breacrumbs for others
+  to follow should they wish --  we looked DBPedia, Wikidata, and ESCO.
+We also found out about another very intersting resource,<a href="">YAGO 4</a>.
+This is a public dataset whch takes the Wikidata instances of things, gives them
+human-readable names insead of numbers, and connects them to the schema.org ontology.
+So maybe future exploraions will use that as a base. Hopefully we will be able to
+pull them in just be writing a new DataSource.
+
+
+</p>
+<p>__________________________________________________________________</p>
+<hr>
+<h3>Notes</h3>
+<ol><li>The <a href="https://www.w3.org/TR/vocab-org/">org ontology</a> spec
+   <a href="https://www.w3.org/TR/vocab-org/img/OrgOntology20130502.png">diagram</a> shows
+   inverse predicates <tt>hasMember</tt> and <tt>member</tt> . This is confusing, but turns
+    out to be a bug fixed in the <a href="https://www.w3.org/2001/sw/wiki/Org_Errata">errata</a>. 
+     So we use member.</li>
+  </ol>
+
+
+
+
+    <h3>Things we thought about but have not done:</h3>
+
+    <ul>
+    <li>A nice pane for public data about an organization, using logos and pictures - and stucture</li>
+    <li>"Add to my CV" button on vcard when any logged in user is looking at an Organization they
+    have in their own address book.  Probably more frsutrating that useful, as you use it so rarely.</li>
+    <li>Possibly, look at adding way to configure rdflib.js to automatically do the right SPARQL instead
+      of looking up public data URIs, which doesn't really work.</li>
+    </ul>
+<div id="authors"><dl id="author-name"><dt>Authors</dt>
+  <dd id="Solid-Open-Source-Operating-System" inlist="" rel="bibo:authorList" resource="https://solidos.solidcommunity.net/profile/card#me">
+  <img alt="" height="32" rel="schema:image" src="https://solidos.solidcommunity.net/profile/solidos-logo-v5.svg" width="32" /> <a href="https://solidos.solidcommunity.net/profile/card#me" rel="schema:url"> Solid Open Source Operating System</a></dd>, Tim BL</dl></div>
+        <dl id="document-modified">
+      <dt>Modified</dt>
+      <dd><time content="2021-04-26T07:02:26.527Z" datatype="xsd:dateTime" datetime="2021-04-26T07:02:26.527Z" property="schema:dateModified">2021-04-26</time></dd>
+    </dl>
+
+        <dl id="document-language"><dt>Language</dt><dd>English</dd></dl>
+        <dl id="document-license"><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="schema:license" title="Creative Commons Attribution-NonCommercial 4.0 International">CC BY-NC 4.0</a></dd></dl>
+        <dl id="document-status"><dt>Document Status</dt><dd prefix="pso: http://purl.org/spar/pso/" rel="pso:holdsStatusInTime" resource="#98e45be5-bb7a-4ece-a1d2-e97a36bb042f">Draft</dd></dl></article>
+    </main>
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f176dfe8b2c',t:'MTc5NzQyMzQwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f176dfe8b2c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -11,9 +11,15 @@ sources:
     id: legacy-user-guide
   - resource: ../../raw/docs/solid-panes/docs/conventions.md
     id: data-conventions
+  - resource: ../../raw/meetings/2022_06_29.md
+    id: 2022-06-29
+  - resource: ../../raw/meetings/2025_01_22.md
+    id: 2025-01-22
+  - resource: ../../raw/meetings/2026_08_05.md
+    id: 2026-08-05
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#ContentType
@@ -35,6 +41,13 @@ The raw sources do not define “content type”, but all three use it to decide
 - **Data conventions (mixed interface):** when a Source tool adds a new document to a container, the content type is guessed from the file extension (`source.ttl` becomes Turtle, `source.txt` becomes `text/plain`). [src: raw/docs/solid-panes/docs/conventions.md]
 
 How content types are matched to panes in the new interface beyond these cases: not documented.
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2022-06-29:** code that depends on finding the content type fails on CSS. [src: raw/meetings/2022_06_29.md]
+- **2025-01-22:** the CSS mashlib recipe excluded images and PDF, then added `text/html` so HTML shows directly; an include-list hid containers. [src: raw/meetings/2025_01_22.md]
+- **2026-08-05:** RDF/XML and N3 views must not be editable because edits would not match the source file's content type. [src: raw/meetings/2026_08_05.md]
 
 ## Related concepts
 Broader: [SolidOS](solidos.md).

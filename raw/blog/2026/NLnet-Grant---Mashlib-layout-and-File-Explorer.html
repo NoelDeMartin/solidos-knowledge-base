@@ -1,0 +1,353 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NLnet%20Grant%20-%20Mashlib%20layout%20and%20File%20Explorer.html
+last_modified: "Mon, 02 Nov 2026 10:29:27 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant – Mashlib layout &amp; file explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3, h4 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 0.4rem;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            margin-top: 1.6rem;
+            margin-bottom: 0.6rem;
+        }
+        ul {
+            margin: 0.5rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .release strong {
+            display: block;
+            margin-bottom: 0.4em;
+        }
+        .label {
+            margin: 0.8rem 0 0;
+            font-weight: 600;
+            font-size: 0.95em;
+            color: #444;
+        }
+        .shot {
+            border: 2px dashed #b8d4f0;
+            background: #f1f8ff;
+            border-radius: 6px;
+            color: #205c8c;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin: 1rem 0;
+            font-size: 0.95em;
+        }
+        .figure {
+            margin: 1rem 0;
+        }
+        .figure img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 0 0.6rem 0;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.4em 1em;
+            background: #205c8c;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95em;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #174a73;
+            text-decoration: none;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant – Mashlib layout &amp; file explorer</h1>
+        <p><strong>November 2026</strong> – By Timea Turdean &amp; Sharon Stratsianis</p>
+
+        <p>This work concludes the final layout of Mashlib. At the same time, we did significant work on the Pod's file explorer and storage.</p>
+
+        <p>Work not part of the NLnet grant was also released:</p>
+        <ul>
+            <li>Updated design of the address book, which uses the new solid-ui web components</li>
+        </ul>
+
+        <h2>Final Mashlib Layout</h2>
+        <p>Over the past months we have gradually changed how mashlib looks, which is what a user sees when they first visit SolidOS. We noticed that the initial design we commissioned at the beginning of the year wasn't doing SolidOS justice. There was a hiccup in the user experience when viewing one's own Pod versus someone else's. Maybe you recall that we also had a collapsible left-side menu at some point. This does not exist anymore. As with complex topics and interfaces, one might need to try a few versions before it really accomplishes what it was meant to do. The improvement of the login dialog was also done in this work.</p>
+        <p>We eagerly await more user feedback. But for now, we, as the SolidOS team, conclude the final design, at least for the grant work.</p>
+        <p>This milestone work was tracked on <a href="https://github.com/SolidOS/solidos/issues/295" target="_blank">these tickets</a>.</p>
+        <p>Let's take a walk down memory lane of how it used to look and how it morphed. A user guide will follow, but we hope it is intuitive enough to navigate without.</p>
+
+        <h3>SolidOS 2024</h3>
+        <div class="figure"><img src="images/solidos-2024.png" alt="SolidOS 2024"></div>
+        <h3>SolidOS 2025</h3>
+        <div class="figure"><img src="images/solidos-2025-profile.png" alt="SolidOS 2025 profile view"><img src="images/solidos-2025-menu.png" alt="SolidOS 2025 menu"></div>
+        <h3>SolidOS 2026 on mobile</h3>
+        <div class="figure"><img src="images/solidos-2026-mobile.png" alt="SolidOS 2026 on mobile"></div>
+
+        <h2>File Explorer</h2>
+        <p>This is by far one of the most complex areas we needed to address in the SolidOS redesign. The complexity stems from several factors:</p>
+        <ul>
+            <li>the work spans multiple panes, each with its own functionality and considerations (e.g. data panes, the source pane, the sharing pane, etc.)</li>
+            <li>the layout has undergone a significant change, moving from inline resource displays to a dedicated viewing area on the right-hand side of the page, where selected resources are consistently displayed from the top</li>
+            <li>perhaps most importantly, a Solid Pod is fundamentally different from the traditional file explorers we are familiar with in conventional operating systems</li>
+        </ul>
+        <p>As part of this work, we have taken the opportunity to extend the business logic API (solid-logic), whose functionality is available not only to SolidOS but also to other applications and consumers. We have also developed reusable web components that can be used both within SolidOS and independently by other applications.</p>
+        <p>The work is progressing well, and we feel it is important to share what has been achieved so far, particularly as users will already begin to notice significant improvements to the UI and UX. While the redesign is not yet complete, there is already a substantial amount of new work to showcase.</p>
+        <p>This is the ticket where we track all the work for the <a href="https://github.com/SolidOS/solidos/issues/242" target="_blank">File Explorer</a>.</p>
+        <p>This is what it looked like originally:</p>
+        <div class="figure"><img src="images/file-explorer-original.png" alt="Original file explorer"></div>
+
+        <h2>Progress per Pane</h2>
+
+        <h3>Folder Pane</h3>
+        <p><a href="https://github.com/SolidOS/solidos/issues/362" target="_blank">Main ticket #362</a></p>
+        <p class="label">Work completed</p>
+        <ul>
+            <li>New layout (<a href="https://github.com/SolidOS/solidos/issues/429" target="_blank">#429</a>, <a href="https://github.com/SolidOS/folder-pane/issues/243" target="_blank">#243</a>)</li>
+            <li>File explorer header for all non-pane or container resources (<a href="https://github.com/SolidOS/source-pane/issues/169" target="_blank">#169</a>)</li>
+            <li>3 dot menu (<a href="https://github.com/SolidOS/solid-panes/issues/731" target="_blank">#731</a>)</li>
+            <li>3 dot menu with mobile awareness (<a href="https://github.com/SolidOS/solid-panes/issues/733" target="_blank">#733</a>)</li>
+            <li>Make mobile friendly (<a href="https://github.com/SolidOS/folder-pane/issues/254" target="_blank">#254</a>)</li>
+            <li>Open in new tab (<a href="https://github.com/SolidOS/solid-ui/issues/916" target="_blank">#916</a>)</li>
+            <li>Also made <code>browse.html</code> use the new layout (<a href="https://github.com/SolidOS/mashlib/issues/474" target="_blank">#474</a>)</li>
+            <li>Make all panes mobile friendly after the restructure, as much as possible without touching the external panes (<a href="https://github.com/SolidOS/solidos/issues/378" target="_blank">#378</a>)</li>
+            <li>Improve access denied message (<a href="https://github.com/SolidOS/solidos/issues/386" target="_blank">#386</a>)</li>
+            <li>Collapsible/expandable sidebar (<a href="https://github.com/SolidOS/solidos/issues/384" target="_blank">#384</a>)</li>
+        </ul>
+        <p class="label">In progress</p>
+        <ul>
+            <li>Pane icons need updating; additional icons are also needed for the resources themselves, for instance each different instance of a file from the human readable pane</li>
+            <li>3 dot menu (not all features are implemented yet; delete and make public/private (type indexing) still need to be discussed)</li>
+            <li>Search (needs testing and refining)</li>
+            <li>Add back the drag and drop feature</li>
+            <li>Add creator</li>
+        </ul>
+
+        <h3>Source Pane</h3>
+        <p><a href="https://github.com/SolidOS/source-pane/issues/168" target="_blank">Main ticket #168</a></p>
+        <p class="label">Work completed</p>
+        <ul>
+            <li>New layout (<a href="https://github.com/SolidOS/source-pane/issues/171" target="_blank">#171</a>)</li>
+            <li>Code editor with syntax highlighting</li>
+            <li>Pane registry layout and theme (<a href="https://github.com/SolidOS/source-pane/issues/172" target="_blank">#172</a>)</li>
+        </ul>
+        <p class="label">In progress</p>
+        <ul>
+            <li>JSON – not working yet (<a href="https://github.com/SolidOS/solid-panes/issues/181" target="_blank">#181</a>)</li>
+            <li>Improve style of errors (<a href="https://github.com/SolidOS/source-pane/issues/18" target="_blank">#18</a>)</li>
+            <li>Accessibility (<a href="https://github.com/SolidOS/source-pane/issues/179" target="_blank">#179</a>)</li>
+        </ul>
+
+        <h3>Sharing Dialog</h3>
+        <p><a href="https://github.com/SolidOS/solid-panes/issues/673" target="_blank">Main ticket #673</a></p>
+        <p class="label">Work completed</p>
+        <ul>
+            <li>Reworked from a pane into a standalone dialog</li>
+            <li>General view (<a href="https://github.com/SolidOS/solid-ui/issues/887" target="_blank">#887</a>)</li>
+            <li>People with access (<a href="https://github.com/SolidOS/solid-panes/issues/676" target="_blank">#676</a>)</li>
+            <li>Overall card and structure (<a href="https://github.com/SolidOS/solid-ui/issues/873" target="_blank">#873</a>)</li>
+        </ul>
+        <p class="label">In progress</p>
+        <ul>
+            <li>Finalise the design for advanced access-control features, including folder-only and contents-only permissions on containers, and how default permissions are communicated to users</li>
+            <li>Layout and theme (<a href="https://github.com/SolidOS/solid-panes/issues/680" target="_blank">#680</a>)</li>
+        </ul>
+
+        <h3>Human Readable Pane</h3>
+        <p>Supported formats: Dokieli, HTML, plain text, PDF, MP4, Markdown, JSON and Word.</p>
+        <p class="label">Work completed</p>
+        <ul>
+            <li>Fixed bugs with Dokieli and HTML views (<a href="https://github.com/SolidOS/solidos/issues/414" target="_blank">#414</a> and <a href="https://github.com/SolidOS/solidos/issues/415" target="_blank">#415</a>)</li>
+            <li>Updated layouts to fit with the new layout</li>
+            <li>Plain text</li>
+            <li>PDF (<a href="https://github.com/SolidOS/solidos/issues/417" target="_blank">#417</a> and <a href="https://github.com/SolidOS/solidos/issues/426" target="_blank">#426</a>)</li>
+            <li>MP4 (<a href="https://github.com/SolidOS/solidos/issues/419" target="_blank">#419</a>)</li>
+            <li>Markdown (<a href="https://github.com/SolidOS/solidos/issues/427" target="_blank">#427</a>)</li>
+            <li>JSON viewing (<a href="https://github.com/SolidOS/solidos/issues/428" target="_blank">#428</a>)</li>
+        </ul>
+        <p class="label">In progress</p>
+        <ul>
+            <li>Implement new design for PDF (<a href="https://github.com/SolidOS/solidos/issues/418" target="_blank">#418</a>)</li>
+            <li>Markdown extension (<a href="https://github.com/SolidOS/solidos/issues/420" target="_blank">#420</a>)</li>
+            <li>Word capabilities</li>
+            <li>Accessibility</li>
+            <li>Create each format as a web component and restructure under a human readable folder</li>
+            <li>MP4 needs to be investigated, for instance errors from Pod storage restrictions need to be caught and look better to the user</li>
+        </ul>
+
+        <h3>RDFXML &amp; N3 Panes</h3>
+        <p><a href="https://github.com/SolidOS/solid-panes/issues/668" target="_blank">Main ticket #668</a></p>
+        <p class="label">Work completed</p>
+        <ul>
+            <li>Refreshed for the new design by using the Code Editor (currently view-only)</li>
+        </ul>
+        <p class="label">In progress</p>
+        <ul>
+            <li>Mobile</li>
+            <li>Accessibility</li>
+        </ul>
+
+        <h3>Data Content (Data), Internal (Under the Hood) and Default (About) Panes</h3>
+        <p class="label">In progress</p>
+        <ul>
+            <li>Make mobile friendly as much as possible</li>
+            <li>Accessibility</li>
+            <li>Either touch up or possibly remove (internal and default)</li>
+        </ul>
+
+        <h3>Pad Pane</h3>
+        <p><a href="https://github.com/SolidOS/solidos/issues/421" target="_blank">Main ticket #421</a> – nothing has been done so far.</p>
+        <ul>
+            <li>Improve the design</li>
+        </ul>
+
+        <h3>Schedule Pane</h3>
+        <p><a href="https://github.com/SolidOS/solidos/issues/422" target="_blank">Main ticket #422</a> – nothing has been done so far.</p>
+        <ul>
+            <li>Improve the design</li>
+        </ul>
+
+        <h3>Image Pane</h3>
+        <p><a href="https://github.com/SolidOS/solidos/issues/423" target="_blank">Main ticket #423</a></p>
+        <p class="label">Work completed</p>
+        <ul>
+            <li>Slideshow pane fix involving images (<a href="https://github.com/SolidOS/solid-panes/issues/781" target="_blank">#781</a>)</li>
+            <li>Adjusted for new layout and mobile (<a href="https://github.com/SolidOS/solidos/issues/401" target="_blank">#401</a>)</li>
+        </ul>
+        <p class="label">In progress</p>
+        <ul>
+            <li>Accessibility</li>
+        </ul>
+
+        <h3>Form Pane</h3>
+        <p><a href="https://github.com/SolidOS/solidos/issues/424" target="_blank">Main ticket #424</a> – nothing has been done so far.</p>
+        <ul>
+            <li>Fix errors</li>
+            <li>Improve the design</li>
+            <li>Accessibility</li>
+        </ul>
+
+        <h3>Accessibility (all panes)</h3>
+        <p><a href="https://github.com/SolidOS/solidos/issues/425" target="_blank">Main ticket #425</a> – some accessibility has been implemented along the way. A final pass through all panes will be made to ensure everything is fully accessible.</p>
+
+        <h2>Reusable Web Components Created</h2>
+
+        <h3>Code Editor</h3>
+        <p>As part of the work on the Source Pane, a browser-based code editor component was developed using CodeMirror. The component can be embedded by any pane or web component that needs to display and edit text-based resources, providing a consistent editing experience across the SolidOS application.</p>
+
+        <h3>Access Control Dialog</h3>
+        <p>A reusable component for viewing and managing access to Solid resources. Designed to be used both within the SolidOS File Explorer and independently by other applications, it provides a consistent, self-contained interface for managing resource permissions.</p>
+        <p>The dialog integrates with the shared directory-search API to suggest known contacts and groups, while also allowing users to enter a WebID or application URL directly. Changes are collected and validated within the interface before being applied through the shared ACL Logic API.</p>
+
+        <h3>Error State Widget</h3>
+        <p>A standardized error message dialog that can be used consistently throughout SolidOS so that errors look uniform. Created to match the new design.</p>
+
+        <h2>Extension of Solid Logic – Core SolidOS Business Logic</h2>
+        <p>Solid logic is a reusable API that can be used by other consumers outside of SolidOS to work with resources, access control logic, etc.</p>
+
+        <h3>Directory – PeopleSearch</h3>
+        <p>Provides applications with a single way to discover and search people and groups across several Solid data sources: the user's address book contacts, address book groups, FOAF friends, as well as the <a href="https://github.com/solid/catalog" target="_blank">shared catalog from Solid</a>. The data sources included in the search are configurable, allowing applications to choose which sources to use.</p>
+
+        <h3>Resource</h3>
+        <p>We have extended and consolidated the Resource Logic API, providing panes with a consistent set of operations for working with Solid resources, rather than requiring each pane to duplicate HTTP requests, metadata handling and container-specific logic.</p>
+        <p>The API now provides reusable helpers for identifying containers, storage roots, hidden resources, index documents and media types; loading resource content alongside its metadata; retrieving content type, ETag, modification time and WAC-Allow access information; and determining whether a resource can be edited or deleted.</p>
+        <p>This consolidation moves resource-specific logic out of individual panes and into a shared API, providing clearer typed results, more consistent error handling and a common foundation for features such as folder browsing, source editing and access controls.</p>
+
+        <h3>ACL</h3>
+        <p>We have expanded and consolidated the ACL Logic API, bringing together Dokieli's new <a href="https://github.com/dokieli/web-access-control" target="_blank">Web Access Control API</a> with existing ACL functionality from SolidOS.</p>
+        <p>Where possible, we have adopted Dokieli's API to handle access control operations. For functionality not covered by it, we have extracted and refactored the existing ACL logic from solid-ui (previously used by the Sharing Pane) into solid-logic. This makes the functionality available through a shared business logic API, allowing it to be reused by the Sharing Dialog and other applications and consumers beyond SolidOS.</p>
+
+        <h2>Preview of the Latest Version</h2>
+        <h3>Desktop</h3>
+        <div class="figure"><img src="images/latest-desktop.png" alt="Latest version on desktop"></div>
+        <h3>Mobile</h3>
+        <div class="figure"><img src="images/latest-mobile.png" alt="Latest version on mobile"></div>
+
+        <h2>New Pane Designs</h2>
+        <h3>Source Pane</h3>
+        <div class="figure"><img src="images/source-pane.png" alt="Source pane"></div>
+        <h3>Human Readable</h3>
+        <div class="figure"><img src="images/human-readable-pane.png" alt="Human readable pane"></div>
+        <h3>HTML</h3>
+        <div class="figure"><img src="images/html-view.png" alt="HTML view"></div>
+        <h3>RDFXML &amp; N3 Panes</h3>
+        <div class="figure"><img src="images/rdfxml-n3-panes.png" alt="RDFXML and N3 panes"></div>
+        <h3>Sharing Dialog</h3>
+        <div class="figure"><img src="images/sharing-dialog.png" alt="Sharing dialog"></div>
+
+        <p>Based on the user feedback we have received so far, SolidOS can showcase the tremendous reach the NLnet grant has achieved for our team, users, and community. We will finalize the new design implementation and then move into bug fixing but, most importantly, we will move into showcasing the work achieved through documentation and community engagement. Soon, the old SolidOS interface problems will be like they never existed.</p>
+
+        <h2>And finally…</h2>
+        <div class="release">
+            <strong>Release</strong>
+            The new release link will be added here.
+        </div>
+
+        <a class="back-btn" href="https://solidos.solidcommunity.net/">← Back</a>
+
+        <div class="footer">SolidOS NLnet Grant – Mashlib layout &amp; file explorer &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1ccfc7be84',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1ccfc7be84',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+

@@ -1,0 +1,136 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/NLnetGrantMilestone1c.html
+last_modified: "Tue, 30 Jun 2026 15:14:21 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLnet Grant Milestone 1.c – Consolidate RDF Forms</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+            background: #f9f9fa;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h1, h2, h3, h4 {
+            color: #205c8c;
+        }
+        h1 {
+            margin-bottom: 0.4rem;
+        }
+        .subtitle {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 0.97em;
+        }
+        h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        a {
+            color: #2684ff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .release {
+            background: #f1f8ff;
+            border-left: 4px solid #2684ff;
+            padding: 1em;
+            margin: 2em 0 1em 0;
+            border-radius: 4px;
+        }
+        .release strong {
+            display: block;
+            margin-bottom: 0.4em;
+        }
+        .release ul {
+            margin: 0.4em 0 0.4em 1.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.4em 1em;
+            background: #205c8c;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.95em;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #174a73;
+            text-decoration: none;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 2rem;
+        }
+        pre, code {
+            background: #f1f8ff;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            display: inline;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NLnet Grant Milestone 1.c – Consolidate RDF Forms</h1>
+        <p><strong>June 2026</strong></p>
+        <p>We took our time with this task. RDF Forms is a piece of technology which is complex but very dear to the SolidOS team. We wanted to make sure we got this right. But we finally made some decisions and development in hopefully the right direction.</p>
+
+        <h2>Milestone Goals</h2>
+        <ul>
+            <li>Pick up the team discussion about how to further help develop RDF Forms</li>
+            <li>Gather community requirements</li>
+            <li>Make prototypes to decide how to rearchitect RDF Forms</li>
+        </ul>
+
+        <h2>Initial State</h2>
+        <p>RDF Forms is part of the code in the <a href="https://github.com/SolidOS/solid-ui" target="_blank">solid-ui</a> repository. From here it is used in all panes which make use of RDF Forms. We did some code research to find out all the usage; our findings are reported on this <a href="https://github.com/SolidOS/solidos/issues/246" target="_blank">GitHub ticket</a>.</p>
+        <p>The SolidOS team was talking about separating this part of the code into its own repository already back in 2022 — see <a href="https://github.com/SolidOS/solid-ui/issues/510" target="_blank">this ticket</a>.</p>
+        <p>In 2021, Jeff Zucker created <a href="https://github.com/jeff-zucker/solid-ui-components" target="_blank">solid-ui-components</a> to build on top of the RDF forms in solid-ui. This was not possible at the time directly in solid-ui.</p>
+
+        <h2>What Changed Since the Above-Mentioned Investigation</h2>
+        <p>Initially, we were on the same page: to extract RDF forms into its own repository. Sir Tim kicked off the work with <a href="https://github.com/SolidOS/solid-ui/pull/743" target="_blank">this PR</a>.</p>
+        <p>Meanwhile, we removed RDF forms from profile-pane to accommodate the new design more quickly. Long term, we are considering going back to using RDF Forms. We also consolidated RDF forms usage in contacts-pane. As mentioned in <a href="https://solidos.solidcommunity.net/public/2026/NlnetGrantMilestone2eAnd2j.html" target="_blank">Milestone 2.e</a>, we cleaned out the ontologies in both profile and contacts pane.</p>
+
+        <h2>New Solid-UI Architecture</h2>
+        <p>In <a href="https://solidos.solidcommunity.net/public/2026/NlnetGrantMilestone2d-.html" target="_blank">Milestone 2.d</a> we gathered requirements and decided that the technical solution for our needs is Web Components. In the past months, solid-ui was heavily refactored to start using web components. You will hear more about this in the coming milestone reports.</p>
+        <p>At the Solid Symposium earlier in May 2026, the SolidOS team interfaced with Angelo's <a href="https://github.com/pod-os/PodOS" target="_blank">PodOS</a> and with Jeff's <a href="https://github.com/jeff-zucker/sol-components" target="_blank">Web Components</a>. The knowledge transfer from Jeff to the team was recorded and made available <a href="https://vimeo.com/1195872192?share=copy&fl=sv&fe=ci" target="_blank">online</a>.</p>
+        <p>After these exchanges and long team conversations (see the <a href="https://solidos.solidcommunity.net/public/SolidOS%20team%20meetings/" target="_blank">2026 team meeting notes</a>) we decided that our RDF forms should actually also become Web Components — RDF-driven Solid Web Components. Solid-ui will contain, in the end, three types of components: typical HTML Web Components but with SolidOS theming and accessibility, HTML Web Components with dedicated Solid behaviour such as login, and RDF-driven Solid Web Components.</p>
+        <p>At the moment we are prototyping <a href="https://github.com/SolidOS/solid-ui/pull/798" target="_blank">these new RDF-driven web components</a>. The completion of this work is part of Milestone 3.p. More about this later.</p>
+
+        <h2>Conclusion</h2>
+        <p>After several prototypes, long discussions, knowledge transfers and deliberation, the team decided to leave RDF forms in solid-ui and rearchitect the code to use the Web Components technology standard.</p>
+
+        <a class="back-btn" href="https://solidos.solidcommunity.net/">← Back</a>
+
+        <div class="footer">SolidOS NLnet Grant Milestone 1.c &copy; 2026</div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f1fcb9029a7',t:'MTc5NzQyMzQxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f1fcb9029a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -9,9 +9,21 @@ sources:
     id: navigation-design
   - resource: ../../raw/docs/solid-panes/README.md
     id: solid-panes-readme
+  - resource: ../../raw/meetings/2025_03_19.md
+    id: 2025-03-19
+  - resource: ../../raw/meetings/2026_04_22.md
+    id: 2026-04-22
+  - resource: ../../raw/meetings/2026_05_20.md
+    id: 2026-05-20
+  - resource: ../../raw/meetings/2026_06_24.md
+    id: 2026-06-24
+  - resource: ../../raw/meetings/2026_08_19.md
+    id: 2026-08-19
+  - resource: ../../raw/meetings/2026_10_14.md
+    id: 2026-10-14
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#Storage
@@ -33,6 +45,15 @@ The legacy guide (old interface) says the “Your storage” menu item gives an 
 - **Legacy guide (old interface), second option:** after navigating to another person’s Pod and logging in, the user is asked to authorize that Pod to access their Pod; if authorized, the other store appears as a new option in the dropdown header menu. [src: raw/user-guide-legacy/README.md]
 
 The 2026-11 meeting and the source-pane README do not describe storage. A maintainer states that the new-interface Storage menu item replaces the old “Your storage” item everywhere; no raw file says this yet (TODO: unsourced). See [Storage menu item](storage-menu-item.md).
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2026-04-22, 2026-05-20:** in the new design "Storage" was renamed "All Files" (2026-04-22) and on 2026-05-20 "All files" is used for storage while "Dashboard" mainly exposes preferences, type indexes and public/private settings. [src: raw/meetings/2026_04_22.md] [src: raw/meetings/2026_05_20.md]
+- **2026-06-24:** opening Storage directly shows the plain view with no heading and no tab bar; a "Storage" tab sits in the tab bar under the profile heading. [src: raw/meetings/2026_06_24.md]
+- **2026-08-19:** a WebID with several `pim:storage` triples gets one menu item per storage; in the new menu your own profile shows your storage(s) and another profile shows theirs. [src: raw/meetings/2026_08_19.md]
+- **2026-10-14:** the profile heading is hidden when viewing your own Storage. [src: raw/meetings/2026_10_14.md]
+- **2025-03-19:** a missing `space:Storage` header after the NSS to CSS migration was being fixed. [src: raw/meetings/2025_03_19.md]
 
 ## Related concepts
 Broader: [SolidOS](solidos.md).

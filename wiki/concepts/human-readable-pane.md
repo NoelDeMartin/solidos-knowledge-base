@@ -5,9 +5,17 @@ description: The human-readable pane renders text-oriented content (HTML, Markdo
 sources:
   - resource: ../../raw/meetings/2026_11_25.md
     id: meeting-2026-11-25
+  - resource: ../../raw/meetings/2025_02_05.md
+    id: 2025-02-05
+  - resource: ../../raw/meetings/2026_02_11.md
+    id: 2026-02-11
+  - resource: ../../raw/meetings/2026_06_03.md
+    id: 2026-06-03
+  - resource: ../../raw/meetings/2026_11_18.md
+    id: 2026-11-18
 generated:
-  by: agent/claude-sonnet-5.5
-  at: "2026-12-09T14:33:04+01:00"
+  by: agent/copilot
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#HumanReadablePane
@@ -28,6 +36,14 @@ All claims are from the 2026-11-25 meeting (period 2026-11, new interface). A co
 - **Word (.docx):** the key decisions say docx rendering should move to a dedicated office pane in a separate branch, kept open for several releases and not part of the grant work goal. The detailed discussion records this as a proposal that needs more discussion, and a maintainer noted docx is not a text content type and could not be deleted (an XML issue raised years ago). [src: raw/meetings/2026_11_25.md]
 
 The legacy guide does not mention a human-readable pane: not documented for the old interface.
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2025-02-05:** mashlib 1.10.3 renders private HTML on CSS servers in the human-readable pane. [src: raw/meetings/2025_02_05.md]
+- **2026-02-11:** the pane gained a dynamic icon for dokieli, markdown and HTML. [src: raw/meetings/2026_02_11.md]
+- **2026-06-03:** representations are chosen by content type or by the `index.ttl` app type (contacts, chat, issue). [src: raw/meetings/2026_06_03.md]
+- **2026-11-18:** Markdown and document panes were merged into it, PDF is already in it, merging the image pane was proposed but is not urgent, and it is the only pane with content-type-dependent icons. [src: raw/meetings/2026_11_18.md]
 
 ## Related concepts
 Broader: [Pane](pane.md).

@@ -1,0 +1,120 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2022/RDF%20forms%20for%20Solid/index.html
+last_modified: "Fri, 22 Jul 2022 13:05:09 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>index</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link href="https://dokie.li/media/css/basic.css" media="all" rel="stylesheet" title="Basic" />
+    <link href="https://dokie.li/media/css/dokieli.css" media="all" rel="stylesheet" />
+    <script src="https://dokie.li/scripts/dokieli.js"></script>
+  </head>
+
+  <body about="" prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# owl: http://www.w3.org/2002/07/owl# xsd: http://www.w3.org/2001/XMLSchema# dcterms: http://purl.org/dc/terms/ dctypes: http://purl.org/dc/dcmitype/ foaf: http://xmlns.com/foaf/0.1/ pimspace: http://www.w3.org/ns/pim/space# cc: https://creativecommons.org/ns# skos: http://www.w3.org/2004/02/skos/core# prov: http://www.w3.org/ns/prov# mem: http://mementoweb.org/ns# qb: http://purl.org/linked-data/cube# schema: http://schema.org/ void: http://rdfs.org/ns/void# rsa: http://www.w3.org/ns/auth/rsa# cert: http://www.w3.org/ns/auth/cert# wgs: http://www.w3.org/2003/01/geo/wgs84_pos# bibo: http://purl.org/ontology/bibo/ sioc: http://rdfs.org/sioc/ns# doap: http://usefulinc.com/ns/doap# dbr: http://dbpedia.org/resource/ dbp: http://dbpedia.org/property/ sio: http://semanticscience.org/resource/ opmw: http://www.opmw.org/ontology/ deo: http://purl.org/spar/deo/ doco: http://purl.org/spar/doco/ cito: http://purl.org/spar/cito/ fabio: http://purl.org/spar/fabio/ oa: http://www.w3.org/ns/oa# as: https://www.w3.org/ns/activitystreams# ldp: http://www.w3.org/ns/ldp# solid: http://www.w3.org/ns/solid/terms# acl: http://www.w3.org/ns/auth/acl# dio: https://w3id.org/dio# rel: https://www.w3.org/ns/iana/link-relations/relation#" typeof="schema:CreativeWork sioc:Post prov:Entity">
+    <main>
+      <article about="" typeof="schema:Article">
+
+      <h1>RDF forms for Solid</h1>
+
+<p>This blog post is part of a series of posts on the topic of <em>Linked Data driven frontends</em><i>. </i>In the previous post we talked about <a href="https://solidos.solidcommunity.net/public/2022/How%20a%20Turtle%20file%20can%20describe%20your%20application%20frontend/">How a Turtle file can describe you application frontend</a>. While the previous post will satisfy a number of use cases, there are also use cases that require the user to be able to EDIT the data on the Pod. This brings us to the topic of user forms.<br /></p>
+
+<p>Everyone is familiar with paper forms needed to fill in for any bureaucratic process: getting a visa, registering for your first ID, tax returns and so on. This is what we mean by forms. And yes they are also used for collecting data, and in online forms one can also delete data. Basically, we are looking for easy & customizable Pod interfaces for doing CRUD operations.</p>
+
+<p>In the <a href="https://forum.solidproject.org/search?q=form">Solid community forum</a> you come across such prototype solutions already. The SolidOS team also has one. If you have a Pod on <a href="https://solidcommunity.net/">solidcommunity.net</a> you have seen and used it already. For example: the Solid profile editing form shown in Figure 1.
+</p>
+<p align="center">
+        <img src="BasicPodForm.png" width="75%" />
+<br />
+<span>Figure 1: Solid profile editing form - snippet from solidcommunity.net frontend</span>
+</p>
+
+<p>Let’s get technical. </p>
+<p>Like in <a href="https://solidos.solidcommunity.net/public/2022/How%20a%20Turtle%20file%20can%20describe%20your%20application%20frontend/">the previous blog post</a>, you have some raw RDF data and you want it displayed in an editable frontend form like in Figure 2. How can you do this?</p>
+<p align="center">
+        <img src="rawRDFtoForm.jpg" width="75%" />
+<br />
+<span>Figure 2: An edit form for editing the RDF data about the application called Ramen</span>
+</p>
+
+<p><a href="https://github.com/timbl">Sir Tim Berners-Lee</a> created a piece of code part of the <a href="https://github.com/SolidOS/solid-ui">solid-ui library</a>, we call it the solid-ui forms library, which does exactly this. Written in JS, it interprets the <a href="https://www.w3.org/ns/ui">UI ontology </a>(also created by Tim) and creates HTML snippets. This code is meant as a prototype, an example of what is possible with Semantic Web in Solid. It is driving part of the frontend for <a href="https://solidcommunity.net/">solidcommunity.net</a>. </p>
+<p>To create such a frontend you need an RDF resource which makes use of the UI ontology. This RDF resource we simply call a <i>form. </i>A snippet of the <i>form</i> which creates the frontend for editing the project name, description and author in my <a href="https://timea.solidcommunity.net/HelloWorld/src/editDataPage/editData.html">Solid Hello Worlds demo</a> is shown in Figure 3. </p>
+<p align="center">
+        <img src="RDFformSnippet.png" width="75%" />
+<br />
+<span>Figure 3: A form snippet using the UI ontology to create the edit form on the frontend of Figure 2</span>
+</p>
+
+<p>So the <i>form</i> is what describes how the frontend looks like and what data it should use. Then this <i>form</i> is rendered as HTML. The result can look like the screenshot in Figure 2.</p><p>With data as RDF we can go even further with our frontends. While Figure 1 is simply editing strings (labels) one can, with <i>forms</i> one can also edit <i>things </i>(skos:concepts, NamedNodes). For example in Figure 2 on the right screenshot there is a multi-select field under Technical stack. That field is autocomplete with skos:concepts classified as Solid libraries in the specially created Knowledge Graph for the demo. Either you select an existing Solid library or you can create a new one. In the background, according triples with relations are created in the Knowledge Graph.<br /></p>
+
+<p>Let’s briefly highlight what the <a href="https://github.com/SolidOS/solid-ui/blob/main/Documentation/FormsReadme.md">solid-ui forms library</a> achieves.</p>
+
+<ol><li aria-level="1"><p>It showcases an easy and customizable way to create frontends to edit Solid data directly on the Pod.</p></li><li aria-level="1"><p>It does not require any coding (beyond basic HTML and CSS if you want styling), It only requires the creation of the <i>form </i>resource file which uses the UI ontology with the available UI elements.</p></li><li aria-level="1"><p>You make use of an existing JS library (<a href="https://github.com/SolidOS/solid-ui">solid-ui form)</a> which can simply be imported into your HTML.</p></li><li aria-level="1"><p>By design, there is no ‘Save’ button on the resulting frontend form. The data is autosaved in real time after each edit.</p></li></ol><p>The SolidOS team is working on solutions that make it easier for anyone in the community to create such RDF <i>forms </i>that can be embedded in a HTML page. A starting point, for the solid-ui forms, is the <a href="https://github.com/SolidOS/solid-ui/blob/main/Documentation/FormsReadme.md">GitHub readme</a>. It contains examples and links to the inspirational code. </p><p>And if you want to hear from <a href="https://github.com/timbl">Sir Tim Berners Lee</a> himself, he gave the SolidOS team a presentation on the available UI elements some time ago. The video is available <a href="https://www.dropbox.com/s/o1j439jivyb0hkw/solid-operating-system%20on%202021-12-01%2018-29.mp4?dl=0">here</a>.<br /></p><p>What alternatives are there?</p><p>In researching and using these solutions, community members made us aware of some alternative solutions (and we are sure there are even more). This topic was discussed in the past a lot actually. <a href="http://www.markbaker.ca/2003/05/RDF-Forms/">Mark Baker’s website</a> lists some related work. A more recent work is from <a href="https://rdf-form.danielbeeke.nl/">Daniel Beke</a>, called rdf-form. Our community member <a href="https://github.com/phochste">Patrick Hochstenbach</a> built <a href="https://github.com/phochste/FormViewer">FormsViewer</a>, a Svelte form viewer app based on<a href="https://danielbeeke.nl"> Daniël Beeke</a>'s<a href="https://github.com/danielbeeke/rdf-form"> rdf-form</a>.</p><p>Then there is a whole category of solutions build around <a href="https://ruben.verborgh.org/blog/2019/06/17/shaping-linked-data-apps/">Shapes</a> such as <a href="https://www.w3.org/TR/shacl/)">SHACL</a> and <a href="https://shexspec.github.io/primer/">ShEx</a>: Jesse Wright's <a href="https://github.com/schimatos/shacl-form-react">schimatos</a>; <a href="https://www.topquadrant.com/products/topbraid-composer/">TopBraid Composer</a> from TopQuadrant based on<a href="https://www.topquadrant.com/products/topbraid-composer/"> </a>Holger Knublauch's SHACL extension, <a href="https://datashapes.org/forms.html">Dash</a> and (probably) on <a href="https://uispin.org/ui.html">SPARQL Web Pages</a>; Prud'hommeaux <a href="https://github.com/ericprud/shex-form">shex-form</a>; Martin Maillard's <a href="https://github.com/zazuko/shacl-forms">shacl forms</a>.</p>
+
+<p>All in all, this topic of doing basic CRUD operations on Pod data is, as the name says: basic. And still there is not one way that seems to spearhead in the community. We wonder what is missing?</p>
+
+<p>Write us your thoughts on the <a href="https://forum.solidproject.org/">Solid forum</a> so we can complete our example list. Also keep an eye on the according <a href="https://github.com/SolidLabResearch/Challenges/issues/19">SolidLab Challenge</a> and let us know what your thoughts are on the topic.</p>
+
+<p>Pod on!</p>
+
+<p>Resources:</p>
+
+<ul><li><span>Find the complete project, split up in different use cases and using different prototype libraries, on </span><a href="https://github.com/timea-solid/SolidHelloWorlds">my GitHub repository.</a><span> I go into more details about the used data model too.</span></li><li>Also visit the SolidOS team blogs over at the <a href="https://solidos.solidcommunity.net/">project Pod</a><span> where we share the latest prototypes and use cases.</span></li><li>For getting in touch with the SolidOS team, find us chatting each day on our <a href="https://gitter.im/solid/solidos">SolidOS Gitter channel</a><span>.</span></li></ul>
+
+<div id="authors">
+<dl id="author-name">
+<dt>Authors</dt>
+<dd id="Patrick-Hochstenbach" inlist="" rel="bibo:authorList" resource="https://hochstenbach.solidcommunity.net/profile/card#me">
+<span about="" rel="schema:author"><span about="https://hochstenbach.solidcommunity.net/profile/card#me" typeof="schema:Person">
+<img alt="" height="32" rel="schema:image" src="https://www.gravatar.com/avatar/a81d8885f87689c7428f64cad77d1bda?s=400" width="32" /> 
+<a href="https://hochstenbach.solidcommunity.net/profile/card#me" rel="schema:url"> 
+<span about="https://hochstenbach.solidcommunity.net/profile/card#me" property="schema:name">Patrick Hochstenbach</span>
+</a>
+</span>
+</span>
+</dd>
+
+<dd id="Jesse-Wright" inlist="" rel="bibo:authorList" resource="https://id.inrupt.com/jeswr">
+<span about="" rel="schema:author"><span about="https://id.inrupt.com/jeswr" typeof="schema:Person">
+<img alt="" height="32" rel="schema:image" src="https://avatars.githubusercontent.com/u/63333554?v=4" width="32" /> 
+<a href="https://id.inrupt.com/jeswr" rel="schema:url"> 
+<span about="https://id.inrupt.com/jeswr" property="schema:name">Jesse Wright</span>
+</a>
+</span>
+</span>
+</dd>
+
+<dd id="Timea-Turdean" inlist="" rel="bibo:authorList" resource="https://timea.solidcommunity.net/profile/card#me">
+<span about="" rel="schema:author"><span about="https://timea.solidcommunity.net/profile/card#me" typeof="schema:Person">
+<img alt="" height="32" rel="schema:image" src="https://timea.solidcommunity.net/profile/18238146_10155235814682370_4572264504492849633_o.jpg" width="32" /> 
+<a href="https://timea.solidcommunity.net/profile/card#me" rel="schema:url"> 
+<span about="https://timea.solidcommunity.net/profile/card#me" property="schema:name">Timea Turdean</span>
+</a>
+</span>
+</span>
+</dd>
+</dl>
+</div>
+
+        <dl id="document-modified">
+      <dt>Modified</dt>
+      <dd><time content="2022-07-20T09:28:05.099Z" datatype="xsd:dateTime" datetime="2022-07-20T09:28:05.099Z" property="schema:dateModified">2022-07-20</time></dd>
+    </dl>
+
+        <dl id="document-language"><dt>Language</dt><dd><span content="en" lang="" property="dcterms:language" xml:lang="">English</span></dd></dl>
+        
+        <dl id="document-status"><dt>Document Status</dt><dd prefix="pso: http://purl.org/spar/pso/" rel="pso:holdsStatusInTime" resource="#9658c586-593b-461d-8fd8-ddbcc4ac72c3"><span rel="pso:withStatus" resource="http://purl.org/spar/pso/draft" typeof="pso:PublicationStatus">Draft</span></dd></dl></article>
+    </main>
+  
+
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f19fc3fc4a5',t:'MTc5NzQyMzQxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f19fc3fc4a5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

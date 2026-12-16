@@ -11,9 +11,25 @@ sources:
     id: solid-panes-readme
   - resource: ../../raw/docs/solid-panes/docs/VisualLanguage.html
     id: visual-language
+  - resource: ../../raw/meetings/2022_02_16.md
+    id: 2022-02-16
+  - resource: ../../raw/meetings/2026_06_03.md
+    id: 2026-06-03
+  - resource: ../../raw/meetings/2026_06_10.md
+    id: 2026-06-10
+  - resource: ../../raw/meetings/2026_06_24.md
+    id: 2026-06-24
+  - resource: ../../raw/meetings/2026_08_26.md
+    id: 2026-08-26
+  - resource: ../../raw/meetings/2026_10_14.md
+    id: 2026-10-14
+  - resource: ../../raw/meetings/2026_11_04.md
+    id: 2026-11-04
+  - resource: ../../raw/meetings/2026_12_02.md
+    id: 2026-12-02
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#SharingPane
@@ -43,6 +59,17 @@ The legacy guide (old interface) describes a Sharing view that displays and upda
 - It shows, for a folder or data resource, the groups Owners, Editors, Posters, Submitters and Viewers with their members and permissions. [src: raw/user-guide-legacy/views/sharing/userguide.md]
 - By default resources inherit the permissions of the parent folder; separate sharing is set with a dedicated button and reset with “Stop specific sharing for this folder/file”. [src: raw/user-guide-legacy/views/sharing/userguide.md]
 - Access can be given to users, groups, bots, authenticated agents, trusted applications or everyone, and entities are moved between groups by drag and drop. [src: raw/user-guide-legacy/views/sharing/userguide.md]
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2022-02-16:** the sharing pane did not always open, probably because of the CSS 401 error; unauthenticated users cannot open it. [src: raw/meetings/2022_02_16.md]
+- **2026-06-03:** the sharing pane exists because raw ACL editing is dangerous; it is a simplified helper that does not cover every case. [src: raw/meetings/2026_06_03.md]
+- **2026-06-10:** the new sharing design was incomplete (no groups or "everyone") and feedback went to the designer. [src: raw/meetings/2026_06_10.md]
+- **2026-06-24:** "Sharing" was removed from the global dropdown because it applies to a specific resource. [src: raw/meetings/2026_06_24.md]
+- **2026-08-26:** "Sharing" was renamed "manage access". [src: raw/meetings/2026_08_26.md]
+- **2026-10-14, 2026-11-04:** the new pane was to be merged to staging for testing (2026-10-14); the new managed-access pane was deferred from release 3.1.0 and the old pane put back in staging (2026-11-04). [src: raw/meetings/2026_10_14.md] [src: raw/meetings/2026_11_04.md]
+- **2026-12-02:** the sharing pane was reported merged; general access is limited to "folder and contents" for the first release and shows only viewer. [src: raw/meetings/2026_12_02.md]
 
 ## Related concepts
 Broader: [Pane](pane.md).

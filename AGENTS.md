@@ -102,7 +102,7 @@ Triggered by a maintainer, or by a schedule once enabled.
 
 1. Read `config/sources.ttl` and `wiki/log.md`. List raw files not yet ingested. Treat anything not in the log as new, not just anything newer than the watermark.
 2. **Route** (router model): for each new raw file, output a plan: which existing concepts it touches, which pages need updating, and any concept that is missing. Output the plan as a list; do not write pages yet.
-3. **Write** (writer model): update only the pages in the plan. Follow sections 4–6 and 9.
+3. **Write** (writer model): update only the pages in the plan. Follow sections 4–6, 9 and 11.1.
 4. Update `wiki/index.md` (one-line summary per page) and append to `wiki/log.md`.
 5. Update the source's `ingestedThrough` in the PR description. Do not edit `config/` yourself; the maintainer applies it.
 6. Open a PR. In the description list: files ingested, pages changed, conflicts found, concepts proposed.
@@ -176,6 +176,15 @@ why_included: <one line>
 Meetings: `type: meeting`, `url`, `date`, `attendees` (roles only if possible), source pod URL.
 Chats: `type: chat`, `room`, `date range`, `url` if available. Handles are stripped before the file is added.
 Docs and guides: `type: doc`, `url`, `commit`, `interface: old | new | mixed`.
+
+### 11.1 Read the URL before the text
+
+The URL of a raw file (host, path segments, file name, extension, release tag) and its header fields are evidence. Analyse them for **date** and **type** before interpreting the body, and record the result in the raw header (and in the manifest if there is one).
+
+- **Date:** take the year or date from the URL (for example `/2026/2026_12_16.md`, `/2025/Milestone1b.html`, a release tag's publication time) and use it as the document's reference date. Resolve relative wording in the body ("yesterday", "next year", "in May", "next release", "the symposium") against that date, and write the resolved absolute date in the wiki. A recurring event (for example the Solid Symposium, held each May) means its next occurrence after the reference date, unless the text says it already happened.
+- **Conflicts between URL date and body:** if the body names a year or date that contradicts the URL or header date, date the document by the URL, treat the body's year as a probable slip, and say so on the page marked "(inference)". Cite both, and cite any further source that confirms the reading. If URL and body cannot be reconciled, apply section 9 and flag the claim; do not pick silently. If the URL carries no date, write "date not stated".
+- **Type:** the path and extension indicate the kind of source (meeting notes, blog post, release list, issue, `.md` notes versus `.html` pages versus `.ttl` data versus `.pdf`). Use them to choose the raw header type of section 11 and the source authority of section 4, and to decide what is not ingested (images, binaries, data dumps).
+- **Version or scope in the URL** (a tag such as `v3.1.0`, a commit hash, `/old/` or `/new/` folders) sets the scope of the claims taken from that file (section 9).
 
 ## 12. Log format
 

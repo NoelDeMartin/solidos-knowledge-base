@@ -24,7 +24,7 @@ This file is the canonical entry point for knowledge queries. Read it before ans
 Scope in brackets is the `x-solidos-scope.interface` value: new, old (legacy guide) or mixed. Every concept page defines the term with per-claim citations to `raw/`.
 
 - [SolidOS](concepts/solidos.md) [mixed]: the operating system for Solid (Databrowser frontend, webapp, desktop app and software stack); the legacy guide calls the frontend the SolidOS Databrowser Frontend. [src: raw/docs/solidos/README.md] [src: raw/user-guide-legacy/README.md]
-- [mashlib](concepts/mashlib.md) [mixed]: the library (`mashlib.js`) compiling solid-logic, pane-registry, solid-ui and solid-panes; also a versioned release (3.7.2 published in 2026-11). [src: raw/docs/mashlib/README.md] [src: raw/meetings/2026_11_25.md]
+- [mashlib](concepts/mashlib.md) [mixed]: the library (`mashlib.js`) compiling solid-logic, pane-registry, solid-ui and solid-panes; also a versioned release (latest v3.1.2, 2026-11-23). [src: raw/docs/mashlib/README.md] [src: raw/releases/mashlib.md]
 - [Pane](concepts/pane.md) [mixed]: a view in the Databrowser; interface of name, icon, label and render function; registered in the pane registry. [src: raw/meetings/2026_11_25.md] [src: raw/docs/solid-panes/README.md] [src: raw/docs/pane-registry/README.md]
 - [Pane selection](concepts/pane-selection.md) [mixed]: how a pane or view is chosen for a resource: each pane is asked in order and the most specific wins; rules documented per interface. [src: raw/docs/solid-panes/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md]
 - [Source pane](concepts/source-pane.md) [mixed]: Solid-compatible source code editor; "Source view" in the legacy guide. [src: raw/docs/source-pane/README.md]
@@ -61,6 +61,26 @@ Non-concept pages that synthesize the developer documentation in `raw/docs/` (RE
 - [Navigation in solid-panes](analyses/navigation.md): what decides the displayed pane, navbar, heading and explorer header. [src: raw/docs/solid-panes/docs/navigation-design.md]
 - [Forms and visual language](analyses/forms-and-visual-language.md): solid-ui Forms and the databrowser's visual rules. [src: raw/docs/solid-ui/docs/FormsReadme.md] [src: raw/docs/solid-panes/docs/VisualLanguage.html]
 - [Initial knowledge map](analyses/initial-knowledge-map.md): the intended structure of the knowledge base.
+- [SolidOS vision, goals and hot topics](analyses/project-vision.md): the North Star, the old vision page, the Chat and UI/UX topics and the Solid Symposium 2026 talk. [src: raw/docs/project-pod/SolidOSNorthStar.html]
+- [NLnet grant milestones](analyses/nlnet-grant-milestones.md): what each 2025-2026 milestone delivered, release numbers, and the new layout and file explorer. [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
+- [mashlib releases](analyses/mashlib-releases.md): release dates and notes of every mashlib version, and the resolution of the 3.1.0 / 3.7.2 conflict. [src: raw/releases/mashlib.md]
+- [Blog posts on linked-data frontends](analyses/blog-posts-linked-data-frontends.md): public data, RDF-described frontends, RDF forms (2021-2022). [src: raw/blog/2022/RDF-forms-for-Solid_index.html]
+
+### Team meeting digests
+
+Chronological digests of the weekly team meetings in `raw/meetings/` (170 files, 2021-10-20 to 2026-12-16). Each lists decisions, releases, topics, open items and gaps with a citation per bullet. Notes for some weeks are missing in `raw/` (for example 2026-10-21 and 2026-10-28).
+
+- [2021-10 to 2022-05](analyses/meetings-2021-10-to-2022-05.md)
+- [2022-05 to 2022-10](analyses/meetings-2022-05-to-2022-10.md)
+- [2022-10 to 2023-04](analyses/meetings-2022-10-to-2023-04.md)
+- [2023-04 to 2024-01](analyses/meetings-2023-04-to-2024-01.md)
+- [2024-02 to 2026-04](analyses/meetings-2024-02-to-2026-04.md)
+- [2026-04-22 to 2026-05-20](analyses/meetings-2026-04-22-to-2026-05-20.md)
+- [2026-05-26 to 2026-06-10](analyses/meetings-2026-05-26-to-2026-06-10.md)
+- [2026-06-17 to 2026-08-05](analyses/meetings-2026-06-17-to-2026-08-05.md)
+- [2026-08-12 to 2026-09-23](analyses/meetings-2026-08-12-to-2026-09-23.md)
+- [2026-10-07 to 2026-11-18](analyses/meetings-2026-10-07-to-2026-11-18.md)
+- [2026-11-25 to 2026-12-16](analyses/meetings-2026-11-25-to-2026-12-16.md)
 
 ## Workflow
 

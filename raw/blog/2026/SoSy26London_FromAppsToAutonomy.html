@@ -1,0 +1,788 @@
+---
+type: doc
+url: https://solidos.solidcommunity.net/public/2026/SoSy26London/FromAppsToAutonomy.html
+last_modified: "Fri, 01 May 2026 16:20:49 GMT"
+retrieved: 2026-12-16
+interface: not stated
+status: current
+---
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SOSY 2026 conference session on Solid-based operating systems bridging convenience and control in personal data management. Presented by Angelo Veltens and Timea Turdean.">
+    <meta property="og:title" content="From Apps to Autonomy: Operating Systems for True Data Ownership">
+    <meta property="og:description" content="SOSY 2026 conference session exploring how Solid-based operating systems turn data sovereignty from concept to practice.">
+    <meta property="og:type" content="website">
+    <title>From Apps to Autonomy: Operating Systems for True Data Ownership | SOSY 2026</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pod-os/elements/dist/elements/elements.css">
+    <style>
+        :root {
+            /* Design system color tokens - using @pod-os/elements palette */
+            --primary: var(--color-purple-600);
+            --primary-light: var(--color-purple-400);
+            --primary-muted: var(--color-purple-200);
+            --secondary: var(--color-teal-600);
+            --dark: var(--color-grey-800);
+            --dark-muted: var(--color-grey-600);
+            --light: var(--color-slate-50);
+            --light-gray: var(--color-grey-200);
+            --text-muted: var(--color-grey-500);
+            --text-secondary: var(--color-grey-700);
+            /* Refined gradient - less saturated, softer transition */
+            --gradient: linear-gradient(135deg, var(--color-purple-600) 0%, var(--color-cyan-500) 100%);
+            --gradient-subtle: linear-gradient(135deg, rgba(147, 51, 234, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
+            --focus-color: var(--color-amber-500);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--light);
+            color: var(--dark);
+            line-height: var(--line-md);
+        }
+
+        /* Skip link for keyboard navigation */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--dark);
+            color: white;
+            padding: var(--size-2) var(--size-4);
+            text-decoration: none;
+            font-weight: var(--weight-semibold);
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus styles for accessibility */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        /* Text overflow handling */
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .wrap-text {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: var(--size-12) var(--size-8);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Remove decorative pattern overlay - cleaner, more refined */
+
+        .hero-content {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .conference-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: var(--size-2) var(--size-6);
+            border-radius: var(--radius-full);
+            font-size: var(--scale-0);
+            font-weight: var(--weight-medium);
+            margin-bottom: var(--size-8);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .conference-badge a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .conference-badge a:hover {
+            text-decoration: underline;
+        }
+
+        .conference-badge a:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 2px;
+        }
+
+        h1 {
+            font-size: clamp(var(--scale-6), 5vw, var(--scale-9));
+            font-weight: var(--weight-bold);
+            margin-bottom: var(--size-6);
+            line-height: var(--line-xs);
+            text-shadow: var(--shadow-xs);
+        }
+
+        .subtitle {
+            font-size: var(--scale-2);
+            font-weight: var(--weight-regular);
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .session-info {
+            display: inline-flex;
+            flex-direction: column;
+            gap: var(--size-2);
+            margin-top: var(--size-6);
+            padding: var(--size-4) var(--size-6);
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: var(--scale-1);
+            font-weight: var(--weight-medium);
+        }
+
+        .session-info-item {
+            display: flex;
+            align-items: center;
+            gap: var(--size-2);
+        }
+
+        .session-info-item::before {
+            font-size: var(--scale-2);
+        }
+
+        .session-date::before {
+            content: '📅';
+        }
+
+        .session-time::before {
+            content: '🕒';
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--size-8);
+        }
+
+        .speakers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--size-8);
+            padding: var(--size-10) var(--size-8);
+            background: white;
+            margin-top: calc(var(--size-8) * -1);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .speaker {
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+
+        .speaker-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-full);
+            background: var(--light-gray);
+            margin: 0 auto var(--size-4);
+            display: block;
+            object-fit: cover;
+            object-position: top;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .speaker-name {
+            font-size: var(--scale-2);
+            font-weight: var(--weight-semibold);
+            margin-bottom: var(--size-1);
+        }
+
+        .speaker-name a {
+            color: var(--dark);
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+            transition: color var(--transition-base);
+        }
+
+        .speaker-name a:hover {
+            color: var(--primary);
+        }
+
+        .speaker-affiliation {
+            color: var(--text-muted);
+            font-size: var(--scale-0);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .section {
+            padding: var(--size-12) var(--size-8);
+            background: white;
+        }
+
+        .section-title {
+            font-size: var(--scale-3);
+            font-weight: var(--weight-semibold);
+            color: var(--dark);
+            margin-bottom: var(--size-6);
+            display: flex;
+            align-items: center;
+            gap: var(--size-3);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+        }
+
+        .abstract {
+            font-size: var(--scale-2);
+            color: var(--text-secondary);
+            line-height: var(--line-lg);
+            text-align: left;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--size-6);
+            margin-top: var(--size-10);
+        }
+
+        .highlight-card {
+            background: var(--light);
+            padding: var(--size-6);
+            border-radius: var(--radius-lg);
+            border-left: 3px solid var(--primary-light);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .highlight-card h3 {
+            font-size: var(--scale-1);
+            font-weight: var(--weight-semibold);
+            color: var(--dark);
+            margin-bottom: var(--size-2);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .highlight-card p {
+            font-size: var(--scale-0);
+            color: var(--text-muted);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .cta-section {
+            background: var(--dark);
+            color: white;
+            padding: var(--size-12) var(--size-8);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: var(--scale-5);
+            margin-bottom: var(--size-4);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--size-8);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: var(--size-3) var(--size-8);
+            border-radius: var(--radius-full);
+            font-weight: var(--weight-semibold);
+            font-size: var(--scale-1);
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-md);
+            min-height: 44px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: var(--primary-light);
+        }
+
+        .cta-button:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cta-button {
+                transition: none;
+            }
+            
+            .cta-button:hover {
+                transform: none;
+            }
+        }
+
+        footer {
+            background: var(--color-grey-900);
+            color: var(--color-grey-300);
+            padding: var(--size-8);
+            text-align: center;
+            font-size: var(--scale-0);
+        }
+
+        footer p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        footer a {
+            color: var(--color-cyan-300);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer a:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        .solid-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--size-2);
+            margin-top: var(--size-6);
+            padding: var(--size-2) var(--size-4);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            font-size: var(--scale-00);
+        }
+
+        .solid-logo strong {
+            color: var(--primary-muted) !important;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: var(--size-10) var(--size-6);
+            }
+
+            .speakers {
+                padding: var(--size-8) var(--size-4);
+            }
+
+            .section {
+                padding: var(--size-9) var(--size-6);
+            }
+
+            h1 {
+                font-size: clamp(var(--scale-4), 5vw, var(--scale-9));
+            }
+        }
+
+        /* RTL language support */
+        [dir="rtl"] .section-title::before {
+            margin-inline-start: 0;
+            margin-inline-end: var(--size-3);
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .conference-badge {
+                border: 2px solid white;
+            }
+            
+            .cta-button {
+                border: 2px solid white;
+            }
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Agenda styles */
+        .agenda-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: var(--size-6);
+            margin-top: var(--size-2);
+            position: relative;
+        }
+
+        .agenda-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom,
+            var(--primary) 0%,
+            var(--primary-light) 50%,
+            var(--secondary) 100%);
+            border-radius: var(--radius-sm);
+        }
+
+        .agenda-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: var(--size-6);
+            position: relative;
+            padding-left: var(--size-4);
+        }
+
+        .agenda-duration {
+            font-size: var(--scale-1);
+            font-weight: var(--weight-semibold);
+            color: var(--primary);
+            text-align: right;
+            padding-top: var(--size-1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: var(--size-1);
+        }
+
+        .agenda-time {
+            font-size: var(--scale-0);
+            color: var(--text-muted);
+            font-weight: var(--weight-medium);
+        }
+
+        .agenda-duration::after {
+            content: '';
+            position: absolute;
+            right: calc(-1 * var(--size-6) - 4px);
+            top: 12px;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: var(--radius-full);
+            box-shadow: 0 0 0 3px var(--light);
+        }
+
+        .agenda-content {
+            background: white;
+            padding: var(--size-5);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--light-gray);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .agenda-content h3 {
+            font-size: var(--scale-2);
+            font-weight: var(--weight-semibold);
+            color: var(--dark);
+            margin-bottom: var(--size-2);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .agenda-content p {
+            font-size: var(--scale-1);
+            color: var(--text-secondary);
+            margin-bottom: var(--size-3);
+            line-height: var(--line-md);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .agenda-speakers {
+            font-size: var(--scale-0);
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--size-1);
+            align-items: center;
+        }
+
+        .agenda-speakers::before {
+            content: '👤';
+            margin-right: var(--size-1);
+            opacity: 0.7;
+        }
+
+        .agenda-speakers a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: var(--weight-medium);
+            transition: color var(--transition-base);
+        }
+
+        .agenda-speakers a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .agenda-links {
+            margin-top: var(--size-3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--size-2);
+        }
+
+        .agenda-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--size-1);
+            padding: var(--size-1) var(--size-3);
+            background: var(--primary-muted);
+            border: 1px solid var(--primary-muted);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: var(--scale-0);
+            font-weight: var(--weight-medium);
+            transition: all var(--transition-base);
+        }
+
+        .agenda-link:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .agenda-link:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .agenda-timeline::before {
+                left: 30px;
+            }
+
+            .agenda-item {
+                grid-template-columns: 70px 1fr;
+                gap: var(--size-4);
+            }
+
+            .agenda-duration {
+                font-size: var(--scale-0);
+            }
+
+            .agenda-duration::after {
+                right: calc(-1 * var(--size-4) - 4px);
+                width: 10px;
+                height: 10px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .agenda-link {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="hero">
+    <div class="hero-content">
+        <div class="conference-badge">
+            <span aria-hidden="true">🎤</span> <a href="https://sosy2026.eu/" target="_blank" rel="noopener">SOSY 2026 Conference</a>
+        </div>
+        <h1>From Apps to Autonomy</h1>
+        <p class="subtitle">Operating Systems for True Data Ownership</p>
+        <div class="session-info">
+            <div class="session-info-item session-date">
+                <time datetime="2026-05-01">Friday, 1st May 2026</time>
+            </div>
+            <div class="session-info-item session-time">
+                <time datetime="13:40">13:40 – 15:10</time>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="speakers" aria-label="Speakers">
+    <div class="speaker">
+        <img src="https://angelo.veltens.org/profile/me.jpg"
+             alt="Portrait of Angelo Veltens"
+             class="speaker-avatar"
+             loading="lazy">
+        <p class="speaker-name"><a href="https://angelo.veltens.org/profile/card#me" target="_blank" rel="noopener" lang="de">Angelo Veltens</a></p>
+        <p class="speaker-affiliation" lang="de">codecentric AG, Germany</p>
+    </div>
+    <div class="speaker">
+        <img src="https://timea.solidcommunity.net/profile/18238146_10155235814682370_4572264504492849633_o.jpg"
+             alt="Portrait of Timea Turdean"
+             class="speaker-avatar"
+             loading="lazy">
+        <p class="speaker-name"><a href="https://timea.solidcommunity.net/" target="_blank" rel="noopener" lang="ro">Timea Turdean</a></p>
+        <p class="speaker-affiliation">Freelancer, Austria</p>
+    </div>
+</section>
+
+<main id="main-content">
+    <section class="section" aria-labelledby="abstract-heading">
+        <div class="container">
+            <h2 id="abstract-heading" class="section-title">Abstract</h2>
+            <p class="abstract">
+                Even in open ecosystems like Solid, users often face a choice between the convenience of specialized apps and the flexibility of direct data manipulation. Solid-based operating systems and toolboxes aim to bridge this gap, providing a layer that makes personal data both accessible and actionable. By creating a continuum between generic data editing and domain-specific experiences, these systems empower users to shape, combine, and reuse their data while staying in control. The session explores how these foundations help turn data sovereignty from concept to practice.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--light);" aria-labelledby="agenda-heading">
+        <div class="container">
+            <h2 id="agenda-heading" class="section-title">Agenda</h2>
+            <div class="agenda-timeline">
+                <div class="agenda-item">
+                    <div class="agenda-duration">
+                        <div class="agenda-time">13:40</div>
+                        <div>10 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h3>Introduction</h3>
+                        <p>The role and vision of operating systems</p>
+                        <div class="agenda-speakers">
+                            <a href="https://timea.solidcommunity.net/profile/card#me" target="_blank" rel="noopener">Timea Turdean</a>,
+                            <a href="https://angelo.veltens.org/profile/card#me" target="_blank" rel="noopener">Angelo Veltens</a>
+                        </div>
+                        <div class="agenda-links">
+                            <a href="https://angelo.veltens.org/slides/2026/from-apps-to-autonomy/1_introduction/slides.html" class="agenda-link" target="_blank" rel="noopener">
+                                <span aria-hidden="true">📽</span> Slides
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-duration">
+                        <div class="agenda-time">13:50</div>
+                        <div>25 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h3>SolidOS</h3>
+                        <p>Latest advancements and next steps</p>
+                        <div class="agenda-speakers">
+                            <a href="https://timea.solidcommunity.net/profile/card#me" target="_blank" rel="noopener">Timea Turdean</a>
+                        </div>
+                        <div class="agenda-links">
+                            <a href="https://timea.solidcommunity.net/public/SoSy26/SolidOSsosy26.html" class="agenda-link" target="_blank" rel="noopener">
+                                <span aria-hidden="true">📽</span> Slides
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-duration">
+                        <div class="agenda-time">14:15</div>
+                        <div>25 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h3>PodOS</h3>
+                        <p>From generic access to tailor-made dashboards</p>
+                        <div class="agenda-speakers">
+                            <a href="https://angelo.veltens.org/profile/card#me" target="_blank" rel="noopener">Angelo Veltens</a>
+                        </div>
+                        <div class="agenda-links">
+                            <a href="https://angelo.veltens.org/slides/2026/from-apps-to-autonomy/2_pod-os/slides.html" class="agenda-link" target="_blank" rel="noopener">
+                                <span aria-hidden="true">📽</span> Slides
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-duration">
+                        <div class="agenda-time">14:40</div>
+                        <div>30 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h3>Hands-on Session</h3>
+                        <p>Solving an everyday problem with apps and OS</p>
+                        <div class="agenda-speakers">
+                            <a href="https://angelo.veltens.org/profile/card#me" target="_blank" rel="noopener">Angelo Veltens</a>
+                        </div>
+                        <div class="agenda-links">
+                            <a href="https://github.com/angelo-v/sosy26-demo" class="agenda-link" target="_blank" rel="noopener">
+                                <span aria-hidden="true">🧑‍💻</span> Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">Join Us at SOSY 2026</h2>
+        <p>Discover how Solid-based operating systems are reshaping personal data management.</p>
+        <a href="https://sosy2026.eu/" target="_blank" rel="noopener" class="cta-button">
+            Visit Conference Website <span aria-hidden="true">&rarr;</span>
+        </a>
+        <div class="solid-logo">
+            <span>Powered by</span>
+            <strong>Solid</strong>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>
+        Part of <a href="https://sosy2026.eu/" target="_blank" rel="noopener">SOSY 2026</a> <span aria-hidden="true">—</span>
+        Advancing Self-Organizing Systems and Data Sovereignty
+    </p>
+    <p style="margin-top: var(--size-2); color: var(--color-grey-400);">
+        <span aria-hidden="true">©</span> 2026 <span lang="de">Angelo Veltens</span> <span aria-hidden="true">&</span> <span lang="ro">Timea Turdean</span>
+    </p>
+</footer>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad9f2198a68dde',t:'MTc5NzQyMzQxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad9f2198a68dde',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

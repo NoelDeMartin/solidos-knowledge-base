@@ -15,9 +15,15 @@ sources:
     id: legacy-user-guide
   - resource: ../../raw/user-guide-legacy/appendix/userroles.md
     id: legacy-user-roles
+  - resource: ../../raw/meetings/2026_06_03.md
+    id: 2026-06-03
+  - resource: ../../raw/meetings/2026_11_04.md
+    id: 2026-11-04
+  - resource: ../../raw/meetings/2026_11_11.md
+    id: 2026-11-11
 generated:
   by: agent/copilot
-  at: "2026-12-15T18:30:00+01:00"
+  at: "2026-12-16T16:30:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#PaneSelection
@@ -38,6 +44,12 @@ The solid-panes README describes the general mechanism: the pane system can be a
 - **Meeting, 2026-11:** panes are added to a pane registry, and the three prototype registration options are a panes CLI switch at server startup, a query string with a pane URL, and a tool index. [src: raw/meetings/2026_11_25.md]
 - **Source-pane README (mixed interface):** JavaScript files (`.js`, `.mjs`, `.cjs`) offer and prefer Source even when MIME metadata is absent or the server types the file as an LDP container. [src: raw/docs/source-pane/README.md]
 - **Legacy guide (old interface):** if a resource is of a well-known type it is opened automatically in that view, otherwise the user clicks the appropriate icon; the views offered depend on the resource type and on the user’s role(s), and an exception may be made if it makes sharing easier. [src: raw/user-guide-legacy/README.md] [src: raw/user-guide-legacy/appendix/userroles.md]
+
+## Team meeting history (2021-2026)
+Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+
+- **2026-06-03:** a container with `index.html` or `index.ttl` is rendered from that file instead of the default file list, and no way back to the file list was decided. [src: raw/meetings/2026_06_03.md]
+- **2026-11-04, 2026-11-11:** the label is important for choosing a pane, and dynamically loaded panes would be selected by RDF class. [src: raw/meetings/2026_11_04.md] [src: raw/meetings/2026_11_11.md]
 
 ## Related concepts
 Broader: [File explorer](file-explorer.md).

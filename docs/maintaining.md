@@ -47,7 +47,7 @@ Consider removing content from Git history only if a user raises a data privacy 
 
 ## Maintainer web app (GitHub Pages)
 
-`site/` is a static web app with four sections: Vocabulary, Taxonomy (tree, findings from `reports/proposals/`, glossary), Sources and Wiki (counts of raw resources and wiki pages by type, `wiki/known-issues.md` and `wiki/log.md`; marked as AI-generated). The header links to this guide and to the two workflow documents. It is read-only. A schedule change in the Sources view opens a pre-filled GitHub issue (`.github/ISSUE_TEMPLATE/change-update-schedule.yml`); a maintainer edits `config/sources.ttl` by hand.
+`site/` is a static web app with four sections: Vocabulary, Taxonomy (tree, findings from `reports/proposals/`, glossary), Sources and LLM wiki (counts of raw resources and wiki pages by type, `wiki/known-issues.md` and `wiki/log.md`; AI-generated, as the footer of every page says). The header links to this guide and to the two workflow documents. It is read-only. A schedule change in the Sources view opens a pre-filled GitHub issue (`.github/ISSUE_TEMPLATE/change-update-schedule.yml`); a maintainer edits `config/sources.ttl` by hand.
 
 - `scripts/build_site_data.py` reads `config/*.ttl` (rdflib), `wiki/` (frontmatter, glossary, known issues, log), `raw/` (file counts) and `reports/proposals/*.md`, and writes `site/data/*.json` (not committed).
 - `.github/workflows/pages.yml` runs that script and deploys `site/` on every push to `main` that touches its inputs. In the repository settings, set Pages "Source" to "GitHub Actions" once.
@@ -64,7 +64,7 @@ URL: <https://solidos.github.io/knowledge-base/>.
 - `site/**` (the app itself)
 - `config/**` (taxonomy, sources, vocabulary, shapes)
 - `wiki/**` (pages, known issues, log, glossary)
-- `raw/**` (file counts on the Wiki tab)
+- `raw/**` (file counts on the LLM wiki tab)
 - `reports/proposals/**` (the Findings tab)
 - `scripts/build_site_data.py` and the workflow file
 

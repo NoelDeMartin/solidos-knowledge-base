@@ -41,11 +41,19 @@ function route() {
   const maint = parts[0] === "maintainer";
   document.body.dataset.mode = maint ? "maintainer" : "user";
   for (const a of document.querySelectorAll(".mode a")) a.classList.toggle("on", a.dataset.m === document.body.dataset.mode);
-  $("#sub").textContent = maint ? "maintainer view" : "";
   const v = $("#view"); v.replaceChildren(); window.scrollTo(0, 0);
+  { const ai = "AI-generated. These pages are written by AI agents from public SolidOS sources and have not been checked by a human. Every claim links to its source file: check it before you rely on it.";
+    const human = {
+      "taxonomy/tree": "Written and maintained by humans: this page displays config/taxonomy.ttl. The wiki pages it links to are AI-generated.",
+      vocabulary: "Written and maintained by humans: this page displays config/vocab.ttl, config/shapes.ttl and the data in config/. Counts and the graph are computed from them.",
+      sources: "Written and maintained by humans: this page displays config/sources.ttl. Counts are computed from it.",
+    };
+    const key = !maint ? "" : parts[1] === "taxonomy" ? "taxonomy/" + (parts[2] || "tree") : parts[1];
+    $("#foot-text").textContent = human[key] || ai; }
+  { const x = $("#foot-extra"), onWiki = maint && parts[1] === "wiki"; x.textContent = onWiki ? `${D.wiki.pages.filter(p => p.verified).length} of ${D.wiki.pages.length} wiki pages carry a human verification. ` : ""; }
   const subnav = $("#subnav");
   if (!maint) { subnav.hidden = true; return userRoute(v, parts, hash); }
-  const [, sec = "vocabulary", sub = "", arg = ""] = parts;
+  const [, sec = "taxonomy", sub = "", arg = ""] = parts;
   for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("on", a.dataset.s === sec);
   const tabs = SUBTABS[sec]; subnav.hidden = !tabs;
   if (tabs) { subnav.replaceChildren(...tabs.map(([k, label]) => h("a", { href: `#/maintainer/${sec}/${k}`, class: k === (sub || tabs[0][0]) ? "on" : "" }, label))); }
@@ -59,6 +67,60 @@ function route() {
   } else v.append(h("p", { class: "pad" }, "Unknown view."));
 }
 
+/* ---------- vocabulary class graph ---------- */
+function vocabGraph(G) {
+  const NS = "http://www.w3.org/2000/svg", W = 1100, H = 610;
+  const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+  const subtitle = n => (n.kind === "system" ? n.comment : n.defined_here ? "defined here" : "reused") + (n.instances ? ` · ${n.instances}` : "");
+  const nodes = G.nodes.map(n => ({ ...n, w: Math.max(150, n.label.length * 8.6 + 30, subtitle(n).length * 7.4 + 30), h: 62 }));
+  const idx = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
+  // fixed layout for the known classes; anything new goes on a circle
+  const POS = { "wiki page": [520, 70], "raw file": [930, 70], "skos:Concept": [520, 300], "skos:ConceptScheme": [930, 300], "wiki:Source": [130, 540], "rdfs:Resource": [570, 540] };
+  nodes.forEach((n, i) => { const p = POS[n.id]; if (p) { n.x = p[0]; n.y = p[1]; } else { const a = 2 * Math.PI * i / nodes.length; n.x = W / 2 + 350 * Math.cos(a); n.y = H / 2 + 220 * Math.sin(a); } });
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", class: "vgraph" });
+  const defs = el("defs", {}, svg);
+  for (const [id, cls] of [["arr-rdf", "rdf"], ["arr-sys", "sys"]]) { const m = el("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: "auto-start-reverse" }, defs); el("path", { d: "M0 0L10 5L0 10z", class: "arrow " + cls }, m); }
+  // border point of a node's rectangle towards (tx, ty)
+  const edgePt = (n, tx, ty) => { const dx = tx - n.x, dy = ty - n.y, sx = (n.w / 2) / Math.abs(dx || 1e-6), sy = (n.h / 2) / Math.abs(dy || 1e-6), s = Math.min(sx, sy); return [n.x + dx * s, n.y + dy * s]; };
+  const pairSeen = {};
+  const tips = [];
+  for (const e of G.edges) {
+    const a = nodes[idx[e.from]], b = nodes[idx[e.to]], sys = e.kind === "system", cls = sys ? "sys" : "rdf";
+    const key = [e.from, e.to].sort().join("|"); const k = pairSeen[key] = (pairSeen[key] || 0) + 1;
+    const label = e.label + (e.count ? ` · ${e.count}` : "");
+    let lx, ly;
+    if (a === b) {
+      const x = a.x - a.w / 2, y = a.y, r = 46 + 14 * (k - 1);
+      el("path", { d: `M${x} ${y - 14} C${x - r * 1.9} ${y - r - 20}, ${x - r * 1.9} ${y + r + 20}, ${x} ${y + 14}`, class: "edge " + cls, "marker-end": `url(#arr-${cls})` }, svg);
+      lx = x - r * 1.45 - 4; ly = y - 4;
+      tips.push([lx, ly, label, cls, "end"]); continue;
+    } else {
+      const OFFS = [0, 55, -55, 110, -110], off = OFFS[(k - 1) % OFFS.length];
+      const c1 = e.from < e.to ? a : b, c2 = e.from < e.to ? b : a;   // canonical direction so offsets stay on one side
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = c2.x - c1.x, dy = c2.y - c1.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const cx = mx - dy / d * off, cy = my + dx / d * off;
+      const [x1, y1] = edgePt(a, cx, cy), [x2, y2] = edgePt(b, cx, cy);
+      el("path", { d: `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`, class: "edge " + cls, "marker-end": `url(#arr-${cls})` }, svg);
+      lx = (x1 + 2 * cx + x2) / 4; ly = (y1 + 2 * cy + y2) / 4 - 5;
+    }
+    tips.push([lx, ly, label, cls]);
+  }
+  for (const [lx, ly, label, cls, anchor] of tips) { const t = el("text", { x: lx, y: ly, class: "elabel " + cls, "text-anchor": anchor || "middle" }, svg); t.textContent = label; }
+  for (const n of nodes) {
+    const g = el("g", { class: "vnode " + (n.kind === "system" ? "sys" : n.defined_here ? "here" : "ext"), transform: `translate(${n.x - n.w / 2},${n.y - n.h / 2})` }, svg);
+    el("rect", { width: n.w, height: n.h, rx: 10 }, g);
+    const t1 = el("text", { x: n.w / 2, y: 26, "text-anchor": "middle", class: "vt" }, g); t1.textContent = n.label;
+    const t2 = el("text", { x: n.w / 2, y: 47, "text-anchor": "middle", class: "vs" }, g);
+    t2.textContent = subtitle(n);
+    const ti = el("title", {}, g); ti.textContent = `${n.label}\n${t2.textContent}`;
+  }
+  const lg = h("div", { class: "legend", style: "margin-top:8px" },
+    h("span", {}, h("span", { class: "sw here" }), "class defined in vocab.ttl"), h("span", {}, h("span", { class: "sw ext" }), "class reused from another vocabulary"),
+    h("span", {}, h("span", { class: "sw sys" }), "outside RDF (frontmatter, files)"), h("span", {}, "solid edge = property in the Turtle data; dashed = link kept in page frontmatter; number = triples or pages"));
+  return h("div", { class: "card" }, h("h2", {}, "Class graph"),
+    h("p", { class: "muted" }, "Nodes are classes, edges are properties whose value is another resource, counted from config/sources.ttl and config/taxonomy.ttl. The vocabulary itself declares no properties between classes, so these relations come from the data. Datatype properties (title, label, schedule, …) are listed on the cards below."), svg, lg);
+}
+
 /* ---------- vocabulary ---------- */
 function viewVocabulary(v) {
   const V = D.vocabulary, o = V.ontology;
@@ -68,6 +130,7 @@ function viewVocabulary(v) {
     h("div", { class: "muted" }, `version ${o.version || "n/a"} · ${V.defined.length} terms defined in config/vocab.ttl`),
     mdEl("p", o.comment || ""),
     h("p", { class: "muted" }, "Cards show every property used on instances of a class in the data, with how many instances use it, the SHACL cardinality or datatype, and whether the term is defined by this vocabulary or reused from another (skos, dcterms, foaf, owl).")));
+  c.append(vocabGraph(V.graph));
   const cols = h("div", { class: "cols" });
   for (const cl of V.classes) {
     const card = h("div", { class: "card" });
@@ -105,8 +168,8 @@ function viewVocabulary(v) {
 function viewTree(v, initial) {
   const T = D.taxonomy, N = T.nodes, NS = "http://www.w3.org/2000/svg";
   const collapsed = new Set(); let sel = initial && N[initial] ? initial : null, hits = null;
-  const RH = 30, CW = 250, PAD = 24;
-  const q = h("input", { placeholder: "Search label, altLabel, definition…", style: "width:240px" });
+  const RH = 34, CW = 290, PAD = 24;
+  const q = h("input", { placeholder: "Search label, altLabel, definition…", style: "width:340px" });
   const bar = h("div", { class: "bar" }, q,
     h("button", { onclick: () => { collapsed.clear(); draw(); } }, "Expand all"),
     h("button", { onclick: () => { collapsed.clear(); Object.values(N).forEach(n => { if (n.parents.length && n.children.length) collapsed.add(n.id); }); draw(); } }, "Collapse to level 1"),
@@ -136,8 +199,8 @@ function viewTree(v, initial) {
       const g = el("g", { class: "node " + (n.proposed ? "prop" : "cur") + (collapsed.has(id) ? " coll" : "") + (sel === id ? " sel" : "") + (hits && hits.has(id) ? " hit" : "") + (hits && !hits.has(id) ? " dim" : ""), transform: `translate(${X(p.d)},${Y(p.y)})` }, svg);
       const c = el("circle", { r: 6 }, g);
       c.addEventListener("click", e => { e.stopPropagation(); if (n.children.length) { collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); draw(); } });
-      const t = el("text", { x: 11, y: 5 }, g); t.textContent = n.label; t.addEventListener("click", () => select(id));
-      if (collapsed.has(id)) { const k = el("text", { x: 11 + n.label.length * 8.4 + 6, y: 5, class: "cnt" }, g); k.textContent = "+" + count(id); }
+      const t = el("text", { x: 11, y: 6 }, g); t.textContent = n.label; t.addEventListener("click", () => select(id));
+      if (collapsed.has(id)) { const k = el("text", { x: 11 + n.label.length * 9.6 + 6, y: 6, class: "cnt" }, g); k.textContent = "+" + count(id); }
     }
   }
   function chips(ids) { return ids.length ? ids.map(i => h("span", { class: "chip click", onclick: () => select(i) }, N[i].label)) : "—"; }
@@ -291,11 +354,8 @@ function miniMd(text) {
   }
   return root;
 }
-const AI_NOTICE = () => h("div", { class: "notice" }, h("b", {}, "AI-generated and AI-changed content. "),
-  "The wiki pages are written and updated by AI agents only. Pages are never marked verified by an agent, and ", h("b", {}, `${D.wiki.pages.filter(p => p.verified).length} of ${D.wiki.pages.length}`),
-  " pages carry a human verification. Treat everything here as a map into the cited raw sources, not as reviewed fact.");
 function viewWiki(v, sub) {
-  const W = D.wiki, c = h("div", { class: "content" }, AI_NOTICE());
+  const W = D.wiki, c = h("div", { class: "content" });
   if (sub === "known-issues") { c.append(h("div", { class: "card" }, h("p", { class: "muted" }, "Rendered from wiki/known-issues.md (", h("a", { href: blob("wiki/known-issues.md"), target: "_blank", rel: "noopener" }, "source"), ")."), miniMd(W.known_issues))); v.append(c); return; }
   if (sub === "log") { c.append(h("div", { class: "card" }, h("p", { class: "muted" }, "Rendered from wiki/log.md, newest first (", h("a", { href: blob("wiki/log.md"), target: "_blank", rel: "noopener" }, "source"), ")."), miniMd(W.log))); v.append(c); return; }
   const count = (arr, f) => { const m = {}; arr.forEach(x => { const k = f(x) || "(none)"; m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
@@ -304,7 +364,7 @@ function viewWiki(v, sub) {
     return h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, title), g, note ? h("p", { class: "muted" }, note) : null); };
   const nIssues = (W.known_issues.match(/^- /gm) || []).length, nLog = (W.log.match(/^## /gm) || []).length;
   const cited = W.raw.filter(r => r.cited).length;
-  c.append(h("div", { class: "card" }, h("h2", {}, "Wiki overview"), h("p", { class: "muted" }, `Built ${W.generated} from wiki/ and raw/.`),
+  c.append(h("div", { class: "card" }, h("h2", {}, "LLM wiki overview"), h("p", { class: "muted" }, `Built ${W.generated} from wiki/ and raw/.`),
     h("div", { class: "stat" }, ...[[W.pages.length, "wiki pages"], [W.raw.length, "raw files"], [`${cited}/${W.raw.length}`, "raw files cited"], [nIssues, "known-issue items"], [nLog, "log dates"], [W.pages.filter(p => p.stale).length, "past stale_after"]].map(([n, l]) => h("div", {}, h("b", {}, n), l)))));
   const cols = h("div", { class: "cols" });
   cols.append(bars("Raw resources by type", count(W.raw, r => r.folder), "Top folder of raw/. Docs are repository READMEs, specs and guides; blog and meetings come from the project Pod."),
@@ -326,7 +386,7 @@ function viewWiki(v, sub) {
 /* ---------- user view: faceted search ---------- */
 const KIND_LABEL = { concept: "Concept", overview: "Overview", digest: "Meeting digest", faq: "FAQ" };
 const SRC_LABEL = { docs: "Repository docs", meetings: "Team meetings", blog: "Blog posts", releases: "Releases", "user-guide-legacy": "Legacy user guide" };
-const PERSONA_KINDS = { new: ["concept", "faq"], dev: ["concept", "faq", "overview", "digest"] };
+const ALL_KINDS = ["concept", "faq", "overview", "digest"];
 let UX = null;
 
 function userInit() {
@@ -349,10 +409,9 @@ function userInit() {
 
 function readState(hash) {
   const q = new URLSearchParams((hash.split("?")[1] || ""));
-  const persona = q.get("persona") || localStorage.getItem("persona") || "new";
-  const kinds = q.get("kind") ? new Set(q.get("kind").split(",")) : new Set(PERSONA_KINDS[persona] || PERSONA_KINDS.new);
+  const kinds = new Set(q.get("kind") ? q.get("kind").split(",") : ALL_KINDS);
   return {
-    q: q.get("q") || "", persona, kinds, topic: q.get("topic") || "", srcs: new Set((q.get("src") || "").split(",").filter(Boolean)),
+    q: q.get("q") || "", kinds, topic: q.get("topic") || "", srcs: new Set((q.get("src") || "").split(",").filter(Boolean)),
     conflict: q.get("conflict") === "1", issues: q.get("issues") === "1", thin: q.get("thin") === "1",
     from: +q.get("from") || 0, to: +q.get("to") || 0, mashlib: new Set((q.get("mashlib") || "").split(",").filter(Boolean)),
     old: q.get("old") === "1", kindExplicit: !!q.get("kind"),
@@ -360,7 +419,7 @@ function readState(hash) {
 }
 function stateToHash(s) {
   const p = new URLSearchParams();
-  if (s.q) p.set("q", s.q); if (s.persona !== "new") p.set("persona", s.persona);
+  if (s.q) p.set("q", s.q);
   if (s.kindExplicit) p.set("kind", [...s.kinds].join(",")); if (s.topic) p.set("topic", s.topic);
   if (s.srcs.size) p.set("src", [...s.srcs].join(",")); if (s.conflict) p.set("conflict", "1"); if (s.issues) p.set("issues", "1"); if (s.thin) p.set("thin", "1");
   if (s.from) p.set("from", s.from); if (s.to) p.set("to", s.to); if (s.mashlib.size) p.set("mashlib", [...s.mashlib].join(",")); if (s.old) p.set("old", "1");
@@ -409,18 +468,15 @@ function userRoute(v, parts, hash) {
   return viewLanding(v);
 }
 
-const aiNotice = () => h("div", { class: "notice" }, h("b", {}, "AI-generated. "), "These pages are written by AI agents from public SolidOS sources and have not been checked by a human. Every claim links to its source file: check it before you rely on it.");
 
 function viewLanding(v) {
   const X = userInit(), s = readState(location.hash), go = o => { location.hash = stateToHash({ ...s, ...o }); };
   const inp = h("input", { class: "bigsearch", type: "search", placeholder: 'Try "delete a file", "mashlib", "sharing", "Your storage"', value: "" });
   const submit = () => go({ q: inp.value.trim(), topic: "", kindExplicit: false });
   inp.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
-  const persona = h("div", { class: "persona" }, "I am ", ...[["new", "new to SolidOS"], ["dev", "building on SolidOS"]].map(([k, label]) =>
-    h("label", {}, h("input", { type: "radio", name: "persona", value: k, checked: s.persona === k, onchange: () => { localStorage.setItem("persona", k); location.hash = "#/?persona=" + k; renderTiles(); } }), " " + label)));
   const tiles = h("div", { class: "tiles" });
   function renderTiles() {
-    const st = readState(location.hash.includes("persona") ? location.hash : "#/?persona=" + (localStorage.getItem("persona") || "new"));
+    const st = readState("#/");
     const ORDER = ["SolidOSApps", "SolidStandard", "SolidServer", "CI", "Topics"];
     tiles.replaceChildren(...[...D.taxonomy.roots].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(r => {
       const n = X.N[r], c = X.items.filter(i => i.topics.includes(r) && st.kinds.has(i.kind) && !i.old_only).length;
@@ -428,14 +484,13 @@ function viewLanding(v) {
     }));
   }
   renderTiles();
-  const popular = X.items.filter(i => i.kind === "concept").sort((a, b) => b.in.length - a.in.length).slice(0, 10);
-  v.append(h("div", { class: "content" }, aiNotice(),
+  v.append(h("div", { class: "content" },
     h("div", { class: "hero" }, h("h2", {}, "Find your way around SolidOS"),
       h("p", { class: "muted" }, "Search the concepts, overviews, meeting digests and FAQ built from the SolidOS docs, releases, blog posts and team notes. Old names are understood: \"Your storage\" finds the Storage menu item."),
-      persona, h("div", { class: "searchrow" }, inp, h("button", { class: "primary", onclick: submit }, "Search"))),
-    h("h3", {}, "Start from a topic"), tiles,
-    h("h3", {}, "Most connected concepts"), h("div", {}, ...popular.map(p => h("a", { class: "chip", href: "#/item/" + p.id }, p.title))),
-    h("h3", {}, "Common questions"), h("div", {}, ...X.items.filter(i => i.kind === "faq").map(f => h("div", {}, h("a", { href: "#/item/" + f.id }, f.title))))));
+      h("div", { class: "searchrow" }, inp, h("button", { class: "primary", onclick: submit }, "Search"))),
+    h("div", { class: "twocol" },
+      h("section", {}, h("h3", {}, "Start from a topic"), tiles),
+      h("section", {}, h("h3", {}, "Common questions"), h("div", { class: "faqlist" }, ...X.items.filter(i => i.kind === "faq").map(f => h("a", { href: "#/item/" + f.id }, f.title)))))));
   inp.focus();
 }
 
@@ -446,10 +501,8 @@ function viewResults(v, hash) {
   const hiddenOld = scored.filter(r => r.it.old_only && passes({ ...r.it, old_only: false }, s)).length;
   const q = h("input", { type: "search", class: "bigsearch", value: s.q, placeholder: "Search…" });
   q.addEventListener("keydown", e => { if (e.key === "Enter") set({ q: q.value.trim() }); });
-  const persona = h("select", { onchange: e => { localStorage.setItem("persona", e.target.value); set({ persona: e.target.value, kinds: new Set(PERSONA_KINDS[e.target.value]), kindExplicit: false }); } },
-    h("option", { value: "new", selected: s.persona === "new" }, "New to SolidOS"), h("option", { value: "dev", selected: s.persona === "dev" }, "Building on SolidOS"));
   const oldToggle = h("label", { class: "oldtoggle" }, h("input", { type: "checkbox", checked: s.old, onchange: e => set({ old: e.target.checked }) }), " Also show old interface");
-  const top = h("div", { class: "searchbar" }, q, h("button", { class: "primary", onclick: () => set({ q: q.value.trim() }) }, "Search"), persona, oldToggle);
+  const top = h("div", { class: "searchbar" }, q, h("button", { class: "primary", onclick: () => set({ q: q.value.trim() }) }, "Search"), oldToggle);
 
   const facetCount = (except, test) => scored.filter(r => passes(r.it, s, except) && test(r.it)).length;
   const group = (title, ...kids) => h("details", { class: "fgroup", open: true }, h("summary", {}, title), ...kids);
@@ -496,7 +549,7 @@ function viewResults(v, hash) {
   }
   if (res.length > 100) list.append(h("p", { class: "muted" }, "Showing the first 100. Narrow the search with the filters."));
   if (!res.length) list.append(h("p", {}, "Nothing found. Try another spelling (hyphen, space or joined words all work), clear a filter, or ", h("a", { href: "#/" }, "start from a topic"), "."));
-  v.append(h("div", { class: "content wide" }, aiNotice(), top, h("div", { class: "resgrid" }, facets, list)));
+  v.append(h("div", { class: "content wide" }, top, h("div", { class: "resgrid" }, facets, list)));
 }
 
 /* ---- item page ---- */
@@ -568,7 +621,7 @@ async function viewItem(v, id, hash) {
   if (it.thin) caveats.push(h("p", {}, h("b", {}, "Thinly sourced: "), "this page rests on few source files."));
   if (it.issues.length) caveats.push(h("details", {}, h("summary", {}, h("b", {}, `${it.issues.length} open item${it.issues.length > 1 ? "s" : ""} that may be related`), " (matched by name, not verified)"),
     h("ul", {}, ...it.issues.map(x => { const li = h("li"); li.innerHTML = uInline(x, { path: "wiki/known-issues.md" }); return li; }))));
-  v.append(h("div", { class: "content item" }, aiNotice(), back,
+  v.append(h("div", { class: "content item" }, back,
     h("div", { class: "itemgrid" },
       h("article", {}, h("h2", {}, it.title), h("div", {}, h("span", { class: "tag k-" + it.kind }, KIND_LABEL[it.kind]),
         it.n_new ? h("span", { class: "tag i" }, "mentions new interface") : null, it.n_old ? h("span", { class: "tag i" }, "mentions old interface") : null),
@@ -583,6 +636,7 @@ async function viewItem(v, id, hash) {
 }
 
 /* ---------- boot ---------- */
+document.addEventListener("click", e => { const d = $("#docs"); if (d && d.open && !d.contains(e.target)) d.open = false; });
 async function boot() {
   try {
     for (const k of ["meta", "taxonomy", "vocabulary", "sources", "findings", "glossary", "wiki", "user"]) {
@@ -592,7 +646,6 @@ async function boot() {
   $("#guide").href = blob("docs/maintaining.md");
   $("#wfm").href = blob("docs/workflow-maintainers.md");
   $("#wfa").href = blob("docs/workflow-sketch.md");
-  $("#built").textContent = `${Object.keys(D.taxonomy.nodes).length} concepts · ${D.sources.sources.length} sources`;
   document.body.dataset.mode = "user";
   addEventListener("hashchange", route); route();
 }

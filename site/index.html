@@ -8,21 +8,28 @@
 </head>
 <body data-mode="user">
 <header class="top">
-  <h1><a href="#/" class="home">SolidOS knowledge base</a> <span class="sub" id="sub"></span></h1>
-  <nav id="nav" class="m-only" aria-label="Maintainer sections">
-    <a href="#/maintainer/vocabulary" data-s="vocabulary">Vocabulary</a>
-    <a href="#/maintainer/taxonomy/tree" data-s="taxonomy">Taxonomy</a>
-    <a href="#/maintainer/sources" data-s="sources">Sources</a>
-    <a href="#/maintainer/wiki/overview" data-s="wiki">Wiki</a>
-  </nav>
-  <span class="links m-only"><a id="guide" href="#" target="_blank" rel="noopener">Maintainer guide</a> · <a id="wfm" href="#" target="_blank" rel="noopener">Maintainer workflow</a> · <a id="wfa" href="#" target="_blank" rel="noopener">Automated wiki workflow</a></span>
+  <h1><a href="#/" class="home">SolidOS knowledge base</a></h1>
   <span class="mode" aria-label="Audience">
-    <a href="#/" data-m="user">For users</a><a href="#/maintainer/vocabulary" data-m="maintainer">For maintainers</a>
+    <a href="#/" data-m="user">For users</a><a href="#/maintainer/taxonomy/tree" data-m="maintainer">For maintainers</a>
   </span>
-  <span id="built" class="muted m-only"></span>
 </header>
+<nav id="nav" class="navbar m-only" aria-label="Maintainer sections">
+  <a href="#/maintainer/taxonomy/tree" data-s="taxonomy">Taxonomy</a>
+  <a href="#/maintainer/vocabulary" data-s="vocabulary">Vocabulary</a>
+  <a href="#/maintainer/sources" data-s="sources">Sources</a>
+  <a href="#/maintainer/wiki/overview" data-s="wiki">LLM wiki</a>
+  <details class="dd" id="docs">
+    <summary>Docs</summary>
+    <div class="ddmenu">
+      <a id="guide" href="#" target="_blank" rel="noopener">Maintainer guide</a>
+      <a id="wfm" href="#" target="_blank" rel="noopener">Maintainer workflow</a>
+      <a id="wfa" href="#" target="_blank" rel="noopener">Automated wiki workflow</a>
+    </div>
+  </details>
+</nav>
 <nav id="subnav" class="subnav" hidden aria-label="Views"></nav>
 <main id="view"><p class="muted pad">Loading…</p></main>
+<footer class="foot"><span id="foot-extra"></span><span id="foot-text">AI-generated. These pages are written by AI agents from public SolidOS sources and have not been checked by a human. Every claim links to its source file: check it before you rely on it.</span></footer>
 <script src="app.js"></script>
 </body>
 </html>

@@ -158,7 +158,41 @@ def vocabulary():
         classes.append({"term": name, "instances": n, "defined_here": str(cls) in defined,
                         "label": defined.get(str(cls), {}).get("label", ""),
                         "comment": defined.get(str(cls), {}).get("comment", ""), "properties": props})
-    return {"ontology": ontology, "classes": classes, "defined": list(defined.values()), "sparql_constraints": sparql}
+    # class graph: edges are properties whose object is a resource, aggregated by (subject class, property, object class)
+    ANY = "rdfs:Resource"
+    edge_cnt, node_cnt = Counter(), Counter()
+    for g in (sources, tax):
+        types = defaultdict(set)
+        for s, o in g.subject_objects(RDF.type):
+            types[s].add(short(o))
+        for s, p, o in g:
+            if p == RDF.type or not isinstance(o, URIRef):
+                continue
+            for st in (types.get(s) or {ANY}):
+                for ot in (types.get(o) or {ANY}):
+                    edge_cnt[(st, short(p), ot)] += 1
+        for s, ts in types.items():
+            for t in ts:
+                node_cnt[t] += 1
+    nodes = {}
+    def node(t, kind, label=None, comment=""):
+        nodes.setdefault(t, {"id": t, "kind": kind, "label": label or t, "instances": node_cnt.get(t, 0), "comment": comment})
+    for t in node_cnt:
+        node(t, "rdf")
+    node(ANY, "rdf", "Web resource (untyped IRI)")
+    nodes[ANY]["instances"] = 0
+    edges = [{"from": a, "to": c, "label": p, "count": n, "kind": "rdf"} for (a, p, c), n in sorted(edge_cnt.items())]
+    for e in edges:
+        node(e["from"], "rdf"); node(e["to"], "rdf")
+    for t, n in nodes.items():
+        n["defined_here"] = any(d["term"] == t for d in defined.values())
+    # links that exist outside RDF: wiki page frontmatter
+    nodes["wiki page"] = {"id": "wiki page", "kind": "system", "label": "Wiki page (OKF Markdown)", "instances": len([p for p in (ROOT / "wiki").rglob("*.md") if p.read_text(encoding="utf-8").startswith("---")]), "comment": "frontmatter, not RDF", "defined_here": False}
+    nodes["raw file"] = {"id": "raw file", "kind": "system", "label": "Raw file", "instances": len([p for p in (ROOT / "raw").rglob("*") if p.is_file() and not p.name.startswith(("_", ".")) and p.relative_to(ROOT).as_posix() != "raw/README.md"]), "comment": "snapshot under raw/, not RDF", "defined_here": False}
+    edges.append({"from": "wiki page", "to": "skos:Concept", "label": "x-solidos-concept", "count": len(list((ROOT / "wiki" / "concepts").glob("*.md"))), "kind": "system"})
+    edges.append({"from": "wiki page", "to": "raw file", "label": "sources", "count": sum(len(re.findall(r"resource:", p.read_text(encoding="utf-8").split("\n---\n")[0])) for p in (ROOT / "wiki").rglob("*.md") if p.read_text(encoding="utf-8").startswith("---")), "kind": "system"})
+    graph = {"nodes": list(nodes.values()), "edges": edges}
+    return {"ontology": ontology, "graph": graph, "classes": classes, "defined": list(defined.values()), "sparql_constraints": sparql}
 
 
 # ---- sources -----------------------------------------------------------------

@@ -1,14 +1,13 @@
 # SolidOS user view (faceted search)
 
-The landing page of the site, `https://solidos.github.io/knowledge-base/`, is a read-only search for people who use or build on SolidOS. It sits next to the maintainer view in the same app; the header switch "For users | For maintainers" moves between them. Maintainer pages live under `#/maintainer/...` (see [maintaining.md](maintaining.md)); old links such as `#/sources` redirect there.
+The landing page of the site, `https://solidos.github.io/knowledge-base/`, is a read-only search for people who use or build on SolidOS. It sits next to the maintainer view in the same app; the header switch "For users | For maintainers" moves between them. Maintainer pages live under `#/maintainer/...`, with the same header and a navbar for Taxonomy (the default), Vocabulary, Sources, Wiki and a Docs dropdown (see [maintaining.md](maintaining.md)); old links such as `#/sources` redirect there.
 
-All content is written by AI agents from public sources and has not been checked by a human. Every page of the view says so and links each claim to its raw source file.
+All content is written by AI agents from public sources and has not been checked by a human. The footer of every user-view page says so, and each claim links to its raw source file.
 
 ## What a visitor can do
 
 - **Search.** Matches page titles, descriptions and text, and every taxonomy label: `prefLabel` and `altLabel`. Hyphen, space and joined spellings are equal (`context-free`, `context free`, `contextfree`), and old names find the current concept ("Your storage" finds the Storage menu item). A match on a concept's own label ranks first.
-- **Choose an audience.** "New to SolidOS" or "Building on SolidOS". It only changes which kinds of page show by default: newcomers get concepts and the FAQ, developers also get overviews and meeting digests. The choice is kept in the browser.
-- **Start from a topic.** The tiles are the top concepts of `config/taxonomy.ttl`.
+- **Start from a topic or a common question.** The landing page has two columns: topic tiles (the top concepts of `config/taxonomy.ttl`) and the FAQ questions. Results include all kinds of page by default; the kind filter narrows them.
 - **Filter results.** Facets with live counts:
 
 | Facet | Comes from |

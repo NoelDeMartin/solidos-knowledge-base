@@ -92,7 +92,7 @@ When someone asks to remove content, instruct the agent to remove the raw file. 
 | Add a source | Add its metadata to `config/sources.ttl` (all `wiki:Source` properties, a `wiki:updateSchedule`), then ask for an ingest. Raw snapshots are added only during ingest. |
 | Correct a taxonomy definition | Edit `config/taxonomy.ttl`, run `scripts/validate.sh`. Pages that cite the old wording go stale: ask for a lint or targeted update. |
 | Rename or delete a concept IRI | Update every `x-solidos-concept` that points at it in the same PR. The maintainer site Taxonomy tab shows each concept's wiki page. |
-| Check the state of the wiki | Maintainer site: Wiki tab (counts, known issues, log), Taxonomy tab (findings, glossary), Sources tab (last ingested). |
+| Check the state of the wiki | Maintainer site: LLM wiki tab (counts, known issues, log), Taxonomy tab (findings, glossary), Sources tab (last ingested). |
 | Verify a page | Add `verified: [{ by: "human:<handle>", at: "<RFC 3339 timestamp>" }]` to its frontmatter after checking the citations. Agents never do this. |
 
 ## Labels and settings to create once

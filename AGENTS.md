@@ -39,7 +39,7 @@ Ranks are defined in `config/sources.ttl`. Default order:
 - **For "how does it work now":** current technical docs > merged PRs and changelog > closed issues with a linked fix > meeting decisions > legacy user guide > chat.
 - **For "why was it decided":** meeting decisions > issues > chat > docs.
 
-If sources conflict, **do not silently merge**. Record both claims with their sources and scopes (section 9) and flag the page as disputed (`status: draft`, `x-solidos-status: disputed`; see section 5).
+If sources conflict, **do not silently merge**. Record both claims on the page, each with its source and scope (section 9). On a concept page the page stays `stable`: the conflict is about a claim, not about the concept, whose meaning is fixed by its human-written definition in `config/taxonomy.ttl`. If a source contradicts that definition, or shows a word that should be an `altLabel` of the concept, do not change the page to fit it; that is a dispute, and it opens its own proposal PR (section 8). Only a non-concept page in `wiki/analyses/` that compares sources and cannot reconcile them may be set to `status: draft`, with both positions stated in its text.
 
 ## 5. Page format (OKF-compatible)
 
@@ -62,7 +62,6 @@ status: stable           # OKF lifecycle: draft | stable | deprecated (see mappi
 # superseded_by: ../concepts/new-page.md   # only with status: deprecated
 stale_after: 2027-06-01  # RFC 3339 date or date-time
 x-solidos-concept: <IRI from config/taxonomy.ttl>   # links the page to its SKOS concept
-x-solidos-status: current    # current | disputed | legacy
 x-solidos-scope:
   versions: ">=2.0 <3.0"      # which SolidOS versions this describes
   period: 2025-01/2026-11     # optional date range
@@ -70,14 +69,16 @@ x-solidos-scope:
 ---
 ```
 
-Status mapping. OKF treats any `status` other than `stable` as not current, so the wiki states are split in two:
+Status mapping. Concept pages use the OKF `status` field. The only SolidOS status key is `x-solidos-status: disputed`, and it exists only while a dispute PR is open (section 8). OKF treats any `status` other than `stable` as not current, so the wiki states map as follows:
 
-| Wiki state | `status` | `x-solidos-status` | Other |
-|---|---|---|---|
-| Current | `stable` | `current` | |
-| Disputed (section 4) | `draft` | `disputed` | list both claims with sources and scopes |
-| Legacy (section 9) | `stable` | `legacy` | `interface: old` in `x-solidos-scope` |
-| Superseded (section 9) | `deprecated` | omit | `superseded_by` points to the replacement page |
+| Wiki state | `status` | Other |
+|---|---|---|
+| Current | `stable` | a conflicting claim is recorded inline with both sources and scopes (section 4); it does not change the status |
+| Legacy (section 9) | `stable` | `interface: old` in `x-solidos-scope` marks it as legacy |
+| Superseded (section 9) | `deprecated` | `superseded_by` points to the replacement page |
+| Proposed concept (proposal PR open, section 8) | `draft` | the page has no `x-solidos-concept` until the concept is in the taxonomy |
+| Disputed (dispute PR open, section 8) | `draft` | add `x-solidos-status: disputed` and state the claim or word in dispute with its sources; remove the key when the PR is resolved |
+| Unfinished or unreconciled analysis | `draft` | non-concept pages in `wiki/analyses/` only; say in the text why |
 
 Rules:
 
@@ -102,10 +103,11 @@ Triggered by a maintainer, or by a schedule once enabled.
 
 1. Read `config/sources.ttl` and `wiki/log.md`. List raw files not yet ingested. Treat anything not in the log as new, not just anything newer than the watermark.
 2. **Route** (router model): for each new raw file, output a plan: which existing concepts it touches, which pages need updating, and any concept that is missing. Output the plan as a list; do not write pages yet.
+   - **Shared labels.** The same word can be a label of two concepts in `config/taxonomy.ttl` (for example "mashlib" for Mashlib and SolidOS, "Storage" for Pod and Storage menu item). Before tagging a passage with a concept whose label is shared, read the `skos:scopeNote` of every concept that carries that label and choose by what the sentence means, not by the word alone. Do not tag the same mention with both concepts. If the scope notes do not settle it, apply the fallback they state, and list the choice in the plan marked "uncertain" so the PR description can flag it. If a shared label has no scope note, do not guess: list it as a proposal for a human (section 8).
 3. **Write** (writer model): update only the pages in the plan. Follow sections 4–6, 9 and 11.1.
 4. Update `wiki/index.md` (one-line summary per page) and append to `wiki/log.md`.
 5. Update the source's `ingestedThrough` in the PR description. Do not edit `config/` yourself; the maintainer applies it.
-6. Open a PR. In the description list: files ingested, pages changed, conflicts found, concepts proposed.
+6. Open a PR. In the description list: files ingested, pages changed, conflicts found, and links to the proposal PRs opened under section 8. Do not put proposals or disputes inside this PR; each one gets its own.
 
 **Stability check (pilot phase):** the maintainer may ask for the same sources to be ingested three times. Report which entities, page names and claims differ between runs. Differences mean the rules are too loose, so say which rule is ambiguous.
 
@@ -121,7 +123,7 @@ Triggered by a maintainer, or by a schedule once enabled.
 
   A pattern such as `context[-_ ]?free` covers the first group in one search. If a match is found, answer from it and cite it. Say "Not documented" only when the variant search finds nothing for either interface, and name the variants you tried.
 - Answer with citations. Say which scope (version, period and interface: new, old or mixed) the answer applies to.
-- Apply the answer scope rule of section 9: if a source answers for the new interface, give only that answer; if only old-interface material answers, say so and still give it. "Not documented" is the answer only when neither interface has one.
+- Apply the answer scope rule of section 9: if a source answers for the new interface, give only that answer; if only old-interface material answers, say so and still give it. "Not documehttps://solid.github.io/authorization-panel/acp-specification/nted" is the answer only when neither interface has one.
 - Do not modify files during a query. If the answer is worth keeping, propose it as a new page in `wiki/analyses/` via a PR.
 
 ### 7.3 Lint
@@ -134,7 +136,17 @@ Output: update `reports/lint-latest.md`. Open or update GitHub issues labeled `w
 
 ## 8. Concepts
 
-`config/taxonomy.ttl` is maintained by humans. If you find a topic with no concept, a synonym that should be an `altLabel`, or a concept that should be split or merged, **propose it** in the PR description or an issue labeled `propose-concept`. Do not invent concept IRIs. When proposing a concept, also propose its spelling variants (hyphenated, spaced, joined) as `skos:altLabel` values, so that search and routing find it under any form.
+`config/taxonomy.ttl` is maintained by humans and the agent never edits it, not even on a branch. Whenever you find one of the following, **open a separate PR for that one proposal**, not inside the ingest PR:
+
+- **New concept:** a topic with no concept, or a concept that should be split or merged. Label the PR `propose-concept`.
+- **Dispute:** a word that should be an `altLabel` of an existing concept, or a source that contradicts a taxonomy definition. Label the PR `wiki-dispute`.
+
+Open each proposal PR from its template: `.github/PULL_REQUEST_TEMPLATE/propose-concept.md` for a new concept and `.github/PULL_REQUEST_TEMPLATE/wiki-dispute.md` for a dispute (for example `gh pr create --template .github/PULL_REQUEST_TEMPLATE/wiki-dispute.md --label wiki-dispute`). Fill every section; write "none" rather than deleting one. Each proposal PR contains:
+
+1. A description with the proposal as a Turtle snippet (labels, definition, suggested `skos:broader`, and for a new concept its spelling variants as `skos:altLabel` values: hyphenated, spaced, joined), the raw sources with citations, and what the agent assumed. Do not invent concept IRIs: use a placeholder such as `tax:TODO-<name>` and let the maintainer assign the real one.
+2. The affected wiki page or pages on the PR branch, with the status markers of section 5: `status: draft` for a proposed concept (no `x-solidos-concept` yet), and `status: draft` with `x-solidos-status: disputed` for a dispute on an existing concept page.
+
+When the maintainer merges the taxonomy change, the next ingest or lint run sets the pages to `status: stable`, adds `x-solidos-concept` and removes `x-solidos-status`. If the maintainer rejects the proposal, the page is reverted to its previous state or removed in the PR that closes it.
 
 ## 9. Scoped contradictions
 
@@ -144,7 +156,7 @@ Differing statements are **not an error** if their scopes differ.
 - Different scopes: keep both, each labeled with its scope. Where one replaces the other, set `status: deprecated` on the old one and point `superseded_by` to the new one.
 - Most specific scope wins when answering. If scopes are equal, authority order (section 4) decides, and the page notes the disagreement.
 - The new interface is released, but some panes (for certain content types) have not been updated to it yet. Every page about a pane records `x-solidos-scope.interface` as `new`, `old` or `mixed`. Never assume a pane has been updated; if the sources do not say, write "not documented" for the new interface and apply the answer scope rule below.
-- The legacy user guide describes the old interface. Mark every page derived from it `x-solidos-status: legacy` and `interface: old` (in `x-solidos-scope`), with the version it describes. Use it for questions about the old interface or for panes that are still old, and say so in the answer. For a question about the new interface, use it only as the answer scope rule below allows.
+- The legacy user guide describes the old interface. Mark every page derived from it `interface: old` (in `x-solidos-scope`), with the version it describes; keep `status: stable`, because the page is still valid for the old interface. Use it for questions about the old interface or for panes that are still old, and say so in the answer. For a question about the new interface, use it only as the answer scope rule below allows.
 - **Answer scope (every query mode).** If the sources answer a question for the new interface, give only that answer and leave out the old-interface one. If only old-interface material answers it, say so explicitly (for example "Only the old interface is documented; not confirmed for the new interface") and still give that answer, even if you are not sure it is still correct. Write "not documented" only when no source answers it for either interface. Never present old-interface material as new-interface behaviour.
 - Names changed between the interfaces (for example "Your storage" is now "Storage"). Keep both labels and say which interface each belongs to.
 

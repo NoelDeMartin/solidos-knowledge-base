@@ -3,6 +3,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix shape: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/shapes.ttl#> .
 @prefix wiki: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/knowledgebasevocabulary.ttl#> .
 
@@ -42,8 +43,56 @@ shape:ConceptShape a sh:NodeShape ;
   sh:property [
     sh:path skos:definition ;
     sh:minCount 1 ;
+    sh:severity sh:Warning ;
   ] ;
   sh:property [
     sh:path skos:inScheme ;
     sh:minCount 1 ;
+  ] ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:prefixes shape: ;
+    sh:severity sh:Violation ;
+    sh:message "Label {?label} is also a label of another concept ({?other}) ignoring case, and one of the two lacks a scope note starting with \"Disambiguation\". Make the labels unique or add a disambiguation scope note to both concepts." ;
+    sh:select """
+      SELECT $this ?label ?other
+      WHERE {
+        $this (skos:prefLabel|skos:altLabel) ?l1 .
+        ?other (skos:prefLabel|skos:altLabel) ?l2 .
+        FILTER (?other != $this)
+        FILTER (LCASE(STR(?l1)) = LCASE(STR(?l2)) && LANG(?l1) = LANG(?l2))
+        BIND (STR(?l1) AS ?label)
+        FILTER NOT EXISTS {
+          $this skos:scopeNote ?n1 . FILTER STRSTARTS(STR(?n1), "Disambiguation")
+          ?other skos:scopeNote ?n2 . FILTER STRSTARTS(STR(?n2), "Disambiguation")
+        }
+      }
+    """ ;
+  ] ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:prefixes shape: ;
+    sh:severity sh:Violation ;
+    sh:message "Concept has two labels that differ only by case or are the same text ({?a} and {?b}). Keep one." ;
+    sh:select """
+      SELECT $this ?a ?b
+      WHERE {
+        {
+          $this skos:prefLabel ?l1 . $this skos:altLabel ?l2 .
+        } UNION {
+          $this skos:altLabel ?l1 . $this skos:altLabel ?l2 .
+          FILTER (STR(?l1) < STR(?l2))
+        }
+        FILTER (LCASE(STR(?l1)) = LCASE(STR(?l2)) && LANG(?l1) = LANG(?l2))
+        BIND (STR(?l1) AS ?a)
+        BIND (STR(?l2) AS ?b)
+      }
+    """ ;
+  ] .
+
+# Prefixes used by the SPARQL constraints above.
+shape: a owl:Ontology ;
+  sh:declare [
+    sh:prefix "skos" ;
+    sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
   ] .

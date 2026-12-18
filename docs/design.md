@@ -12,10 +12,10 @@ Everything below is added on top of that.
 
 ## Sources and raw material
 
-- **Source authority order.** Conflicts are flagged as disputed, not silently merged.
+- **Source authority order.** Conflicts are recorded inline with both claims, sources and scopes, not silently merged. A source that contradicts a taxonomy definition, a word that belongs in an `altLabel` and a missing concept each open their own proposal PR (labels `wiki-dispute` and `propose-concept`); the affected page is `draft` (and `x-solidos-status: disputed` for a dispute) only while that PR is open.
 - **Per-source handling.** Matrix chats are grouped into threads, issues are hand-picked, meeting notes carry their date.
 - **Reference-or-snapshot rules.** Git docs are referenced by commit hash, pod notes by URL and date, hand-picked material is saved as a text snapshot.
-- **Legacy guide handling.** The old user guide describes the old interface. Its pages are marked `x-solidos-status: legacy`. For a new-interface question it is used only as the answer-scope rule below allows: when nothing documents the new interface, its answer is given and clearly labelled as old-interface.
+- **Legacy guide handling.** The old user guide describes the old interface. Its pages are marked `interface: old` in `x-solidos-scope`. For a new-interface question it is used only as the answer-scope rule below allows: when nothing documents the new interface, its answer is given and clearly labelled as old-interface.
 - **Issue header format.** URL, state, closing PR, version, date, why included.
 - **Watermark per source.** Records how far each source has been ingested. A check also looks for files missing from the log, not just files newer than the watermark.
 
@@ -23,8 +23,8 @@ Everything below is added on top of that.
 
 - **RDF layer in `config/`.** SKOS concept list, sources and schedule config, SHACL shapes, and a small vocabulary of own terms.
 - **Human-owned concepts with stable IRIs.** The agent proposes concepts but never invents them. Pages link to them through an `x-solidos-concept` frontmatter key.
-- **OKF v0.3 bundle.** The bundle root is `wiki/`, and `wiki/index.md` pins `okf_version: "0.3"`. Pages use the OKF fields `type`, `sources`, `generated`, `verified`, `status` and `stale_after`. SolidOS-specific keys are extension keys named `x-solidos-<name>` (`x-solidos-concept`, `x-solidos-status`, `x-solidos-scope`).
-- **Status mapping.** OKF only knows `draft`, `stable` and `deprecated`. Disputed pages are `draft` and legacy pages are `stable`, each with an `x-solidos-status`. Superseded pages are `deprecated` with `superseded_by`.
+- **OKF v0.3 bundle.** The bundle root is `wiki/`, and `wiki/index.md` pins `okf_version: "0.3"`. Pages use the OKF fields `type`, `sources`, `generated`, `verified`, `status` and `stale_after`. SolidOS-specific keys are extension keys named `x-solidos-<name>` (`x-solidos-concept`, `x-solidos-scope`).
+- **Status mapping.** OKF only knows `draft`, `stable` and `deprecated`. Only the OKF `status` is used. Concept pages with a recorded conflict stay `stable`; `draft` is only for non-concept analysis pages that cannot reconcile sources. Legacy pages are `stable` and marked `interface: old` in `x-solidos-scope`, and superseded pages are `deprecated` with `superseded_by`.
 
 ## Governance
 

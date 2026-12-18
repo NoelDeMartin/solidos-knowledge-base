@@ -427,5 +427,19 @@ if [ $ATTESTED_COMPUTATIONS -gt 0 ]; then
   echo -e "  ${BLUE}ℹ${NC}  $ATTESTED_COMPUTATIONS Attested Computation concept(s)"
 fi
 
+# Taxonomy: parse, label uniqueness (case-insensitive) and SHACL shapes (config/shapes.ttl).
+# Uses pyshacl when it is installed; the label rules always run (needs rdflib).
 echo ""
-exit $ERRORS
+echo "Taxonomy (config/taxonomy.ttl):"
+TAXONOMY_ERRORS=0
+if command -v python3 >/dev/null 2>&1 && python3 -c "import rdflib" >/dev/null 2>&1; then
+  python3 "$REPO_ROOT/scripts/check_taxonomy.py" "$REPO_ROOT/config/taxonomy.ttl" || TAXONOMY_ERRORS=1
+else
+  echo -e "  ${YELLOW}○${NC} python3 with rdflib not available: taxonomy check skipped"
+fi
+if [ $TAXONOMY_ERRORS -gt 0 ]; then
+  echo -e "${RED}❌ Taxonomy check failed${NC}"
+fi
+
+echo ""
+exit $((ERRORS + TAXONOMY_ERRORS))

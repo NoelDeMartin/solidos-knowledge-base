@@ -10,70 +10,66 @@
 
 tax:SolidOSTaxonomy a skos:ConceptScheme ;
   skos:prefLabel "SolidOS Wiki Concepts"@en ;
-  skos:hasTopConcept tax:SolidOS .
+  skos:hasTopConcept tax:SolidOSApps, tax:CI, tax:SolidServer, tax:SolidStandard, tax:Topics .
 
-tax:SolidOS a skos:Concept ;
+tax:SolidOSStack a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:topConceptOf tax:SolidOSTaxonomy ;
-  skos:prefLabel "SolidOS"@en ;
-  skos:altLabel "Databrowser"@en, "Data browser"@en, "SolidOS Databrowser"@en ;
-  skos:definition "Current name of the project and its user interface, previously marketed as the Databrowser. Its repository is meant as the documentation entry point for newcomers."@en ;
-  skos:scopeNote "Root concept. The name mashlib is sometimes also used for it."@en .
+  skos:broader tax:SolidOS ;
+  skos:prefLabel "SolidOS stack"@en ;
+  skos:altLabel "Solid stack"@en, "SolidOS repositories"@en, "stack"@en ;
+  skos:definition "The repositories that SolidOS is built from. The solidos README names rdflib.js, solid-logic, mashlib, solid-panes and solid-ui as the stack; mashlib compiles the others into one library."@en .
 
 tax:Mashlib a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
-  skos:related tax:Pane ;
+  skos:broader tax:SolidOSStack ;
   skos:prefLabel "mashlib"@en ;
   skos:definition "Repository and package that aggregates all the panes. Releases are created from it, and it is the package installed on the server."@en ;
-  skos:scopeNote "Sometimes also used as another name for SolidOS."@en .
+  skos:scopeNote "Disambiguation for tagging: \"mashlib\" is also used loosely as another name for SolidOS. Tag Mashlib when the text means the package, library (mashlib.js), repository, a release or version number, or installing or building it. Tag SolidOS when it means the application or interface the user sees. If it cannot be told, tag Mashlib for releases and packaging, SolidOS for everything else, and say the choice is uncertain."@en .
 
 tax:Pane a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:FileExplorer ;
-  skos:related tax:Mashlib ;
+  skos:broader tax:SolidOS ;
   skos:prefLabel "Pane"@en ;
-  skos:altLabel "View"@en, "Data pane"@en ;
+  skos:altLabel "View"@en, "Data pane"@en, "soldios pane"@en ;
   skos:definition "UI component that can be registered in the solid-panes and display data according to its type. Per the 2026-11-25 meeting summary, a pane's interface is a name, an icon, a label and a render function."@en .
 
 tax:Pod a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
+  skos:broader tax:SolidStandard ;
   skos:prefLabel "Pod"@en ;
-  skos:altLabel "Solid Pod"@en , "Personal Online Data"@en .
-
-tax:Storage a skos:Concept ;
-  skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
-  skos:related tax:Pod, tax:FileExplorer ;
-  skos:prefLabel "Storage"@en ;
-  skos:altLabel "Pod storage"@en .
+  skos:altLabel "Solid Pod"@en, "Personal Online Data"@en, "Storage"@en, "Pod storage"@en, "Solid storage"@en ;
+  skos:definition "Where a user's data is stored. Created together with a WebID; the profile links to it."@en ;
+  skos:scopeNote "Disambiguation for tagging: the bare word \"Storage\" is shared with Storage menu item. Tag Pod when it means where data is kept (the user's storage space or Pod on a server, \"Pod storage\", pim:storage, \"my storage\" as data). Tag Storage menu item when it means the menu entry the user clicks (\"click Storage\", \"the Storage item\", \"Your storage\" in the old interface). If the sentence fits both, tag Pod and say the choice is uncertain."@en .
 
 tax:Container a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:Storage ;
+  skos:broader tax:SolidStandard ;
   skos:prefLabel "Container"@en ;
-  skos:altLabel "Folder"@en, "LDP container"@en .
+  skos:altLabel "Folder"@en, "LDP container"@en, "container resource"@en ;
+  skos:definition "A container resource is a hierarchical collection of resources that contains other resources, including containers."@en ;
+  dct:source <https://solidproject.org/TR/protocol#container-resource> .
 
 tax:Resource a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:Storage ;
+  skos:broader tax:SolidStandard ;
   skos:prefLabel "Resource"@en ;
-  skos:altLabel "Data resource"@en, "File"@en .
+  skos:altLabel "Data resource"@en, "File"@en ;
+  skos:definition "A resource is the target of an HTTP request identified by a URI."@en ;
+  dct:source <https://solidproject.org/TR/protocol#resource> .
 
 tax:FileExplorer a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
+  skos:broader tax:Topics ;
   skos:prefLabel "File explorer"@en ;
   skos:definition "SolidOS feature made of a tree on the left and, on the right, a pane that renders the selected item according to its content type of file extension. It is rendered when the Storage menu item is clicked."@en .
 
 tax:StorageMenuItem a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
-  skos:related tax:FileExplorer, tax:Storage ;
+  skos:broader tax:Navbar ;
   skos:prefLabel "Storage menu item"@en ;
   skos:altLabel "Storage"@en, "Your storage"@en ;
-  skos:definition "Menu item that renders the file explorer when clicked. Called \"Your storage\" in the old interface."@en .
+  skos:definition "Menu item that renders the file explorer when clicked. Called \"Your storage\" in the old interface."@en ;
+  skos:scopeNote "Disambiguation for tagging: the bare word \"Storage\" is shared with Pod. Tag Storage menu item when it means the menu entry or screen the user opens (\"click Storage\", \"the Storage item\", \"Your storage\" in the old interface, the file explorer shown after clicking it). Tag Pod when it means where the data is kept (the storage space on a server, \"Pod storage\", pim:storage). If the sentence fits both, tag Pod and say the choice is uncertain."@en .
 
 tax:FileExplorerProvider a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
@@ -95,19 +91,20 @@ tax:HumanReadablePane a skos:Concept ;
   skos:prefLabel "Human-readable pane"@en ;
   skos:definition "Pane for text-oriented content types (HTML, Markdown, JSON, plain text, iframe). Its scope is under discussion: on 2026-11-25 the team decided to keep image and video panes separate."@en .
 
-tax:SharingPane a skos:Concept ;
+tax:ManageAccess a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:Pane ;
-  skos:related tax:AccessControl, tax:Container ;
-  skos:prefLabel "Sharing pane"@en ;
-  skos:altLabel "Manage Access"@en, "Sharing tool"@en, "Sharing view"@en ;
-  skos:scopeNote "Meeting notes list open design items (folder vs contents default, owner lock, role names). Details belong in wiki pages, not here."@en .
+  skos:prefLabel "Manage access"@en ;
+  skos:altLabel "Sharing pane"@en, "Sharing tool"@en, "Sharing view"@en, "Managed access"@en ;
+  skos:definition "The interface to change the access of a Solid resource or container."@en .
 
 tax:AccessControl a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
+  skos:broader tax:SolidStandard ;
   skos:prefLabel "Access control"@en ;
-  skos:altLabel "ACP"@en .
+  skos:altLabel "ACP"@en, "Access control policy"@en, " Access Control Policy Language"@en ;
+  skos:definition "The access control policy standard.@en" ;
+  dct:source <https://solid.github.io/authorization-panel/acp-specification/> .
 
 tax:FileActionsMenu a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
@@ -123,18 +120,9 @@ tax:FileTree a skos:Concept ;
   skos:altLabel "Tree"@en, "Resource tree"@en ;
   skos:definition "Tree on the left side of the file explorer."@en .
 
-tax:ContentType a skos:Concept ;
-  skos:inScheme tax:SolidOSTaxonomy ;
-  skos:broader tax:SolidOS ;
-  skos:related tax:Resource, tax:Pane ;
-  skos:prefLabel "Content type"@en ;
-  skos:altLabel "Resource type"@en ;
-  skos:definition "Type of a resource that, together with whether the selected item is a container or a resource, determines which pane renders it in the file explorer."@en .
-
 tax:PaneSelection a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:FileExplorer ;
-  skos:related tax:Container, tax:Resource, tax:ContentType ;
   skos:prefLabel "Pane selection"@en ;
   skos:definition "Choice of which pane renders the selected item: first by whether it is a container or a resource and, for a resource, by its content type."@en .
 
@@ -150,5 +138,326 @@ tax:VideoPane a skos:Concept ;
   skos:prefLabel "Video pane"@en ;
   skos:definition "Pane for video resources. On 2026-11-25 the team decided it stays separate from the human-readable pane."@en .
 
-# Parked (mentioned in the meeting, not part of the pilot): dynamic panes, preference pane,
-# default branch / staging, NLnet grant, type index, office pane.
+tax:Topics a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:topConceptOf tax:SolidOSTaxonomy ;
+  skos:prefLabel "Topics"@en ;
+  skos:altLabel "Topic"@en, "Work topics"@en, "Hot topics"@en ;
+  skos:definition "Ongoing or planned pieces of work and ideas in the SolidOS project, as opposed to the parts of the product itself."@en .
+
+tax:SolidOSApps a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:topConceptOf tax:SolidOSTaxonomy ;
+  skos:prefLabel "SolidOS Apps"@en ;
+  skos:altLabel "SolidOS applications"@en ;
+  skos:definition "The ways SolidOS is delivered to users: as a web app in the browser and as a desktop app."@en .
+
+tax:SolidOS a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSApps ;
+  skos:prefLabel "SolidOS"@en ;
+  skos:altLabel "SolidOS WebApp"@en, "Databrowser"@en, "Data browser"@en, "SolidOS Databrowser"@en, "SolidOS Databrowser Frontend"@en, "Databrowser Frontend"@en, "SolidOS Frontend"@en, "mashlib"@en ;
+  skos:definition "SolidOS running in the browser: the current name of the project and its user interface, previously marketed as the Databrowser. It is the frontend of Solid servers such as solidcommunity.net. The SolidOS repository is meant as the documentation entry point for newcomers."@en;
+  skos:scopeNote "Disambiguation for tagging: the label \"mashlib\" is shared with Mashlib because sources use it loosely for the app. Tag SolidOS only when the text means the application or interface the user sees. If it means the package or library (mashlib.js), a release or version number, building, installing or the repository, tag Mashlib instead. If it cannot be told, tag Mashlib for releases and packaging, SolidOS for everything else, and say the choice is uncertain."@en .
+
+tax:SolidDesktopApp a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSApps ;
+  skos:prefLabel "Solid Desktop App"@en ;
+  skos:altLabel "SolidOS Desktop App"@en, "Desktop app"@en ;
+  skos:definition "SolidOS packaged as a stand-alone desktop application."@en .
+
+tax:StandaloneWebApp a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSApps ;
+  skos:prefLabel "Stand-alone web app"@en ;
+  skos:altLabel "Standalone web app"@en, "Stand alone web app"@en, "browse.html"@en, "static/browse.html"@en ;
+  skos:definition "SolidOS as a stand-alone web app (static/browse.html) that is not tied to one Solid server's frontend and running on GitHub for now."@en .
+
+tax:CI a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:topConceptOf tax:SolidOSTaxonomy ;
+  skos:prefLabel "CI"@en ;
+  skos:altLabel "Continuous integration"@en, "CI/CD"@en, "Release automation"@en ;
+  skos:definition "Automation around building, testing and releasing the SolidOS repositories, for example the release orchestrator, dependency updates and end-to-end tests."@en .
+
+tax:SolidUI a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSStack ;
+  skos:prefLabel "solid-ui"@en ;
+  skos:altLabel "SolidUI"@en, "Solid UI"@en ;
+  skos:definition "Repository and package of UI building blocks in the SolidOS stack. It contains the Forms code that renders UI-ontology forms, and the design system and primitive styles were imported from it into solid-panes in v3.0.0."@en .
+
+tax:SolidPanes a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSStack ;
+  skos:prefLabel "solid-panes"@en ;
+  skos:altLabel "SolidPanes"@en, "Solid panes"@en ;
+  skos:definition "Repository and package that loads the standard panes into the pane registry and holds the navigation, navbar and layout code. One of the five repositories of the SolidOS stack."@en .
+
+tax:SolidLogic a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSStack ;
+  skos:prefLabel "solid-logic"@en ;
+  skos:altLabel "SolidLogic"@en, "Solid logic"@en ;
+  skos:definition "Core business logic of SolidOS, usable by any web app. It was created to separate Solid logic from UI components and exports, among others, the store, authn and authSession."@en .
+
+tax:PaneRegistry a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Pane registry"@en ;
+  skos:altLabel "pane-registry"@en, "paneRegistry"@en ;
+  skos:definition "Index that holds all loaded panes, whether statically or dynamically loaded. In the standard setup solid-panes registers the normal panes there, and other apps or pane developers can add their own."@en .
+
+tax:SolidStandard a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:topConceptOf tax:SolidOSTaxonomy ;
+  skos:prefLabel "Solid standards"@en ;
+  skos:altLabel "Solid standard"@en, "Solid Protocol"@en, "Solid specification"@en, "Solid spec"@en ;
+  skos:definition "Specifications of the Solid ecosystem that SolidOS implements or relies on, such as the Solid Protocol, authentication and access control."@en ;
+  dct:source <https://solidproject.org/TR/protocol>, <https://solidproject.org/TR/2024/protocol-20240512> .
+
+tax:Authentication a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidStandard ;
+  skos:prefLabel "Authentication"@en ;
+  skos:altLabel "authn"@en, "Auth"@en ;
+  skos:definition "Identifying a user to a server so that access can be granted. In the SolidOS stack it is handled by the authentication library."@en .
+
+tax:AuthenticationLibrary a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidLogic ;
+  skos:prefLabel "Authentication library"@en ;
+  skos:altLabel "authentication-library"@en, "authSession"@en, "Auth library"@en ;
+  skos:definition "Library used by the SolidOS stack for login and sessions (the authn and authSession exports of solid-logic). A migration of the authentication library was decided in 2026-05 and merged into staging."@en .
+
+tax:Fetcher a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidLogic ;
+  skos:prefLabel "Fetcher"@en ;
+  skos:altLabel "fetcher.webOperation"@en, "SolidOS fetcher"@en ;
+  skos:definition "Authenticated fetching inside the stack. Code in the stack should use fetcher.webOperation() and not window.fetch or cross-fetch directly."@en .
+
+tax:Toolkit a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidOSStack ;
+  skos:prefLabel "toolkit"@en ;
+  skos:altLabel "solidos-toolkit"@en, "SolidOS toolkit"@en, "toolkit repo"@en ;
+  skos:definition "Package with shared build and development configuration for panes. In 2026-06 the team decided to merge it into the SolidOS organisation."@en .
+
+tax:DesignSystem a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidUI ;
+  skos:prefLabel "Design system"@en ;
+  skos:altLabel "design-system"@en, "Primitive styles"@en, "Stroybook"@en ;
+  skos:definition "Shared visual language and primitive styles for SolidOS. v3.0.0 of mashlib imported the design system and primitive styles from solid-ui."@en .
+
+tax:WebComponents a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidUI ;
+  skos:prefLabel "Web Components"@en ;
+  skos:altLabel "Web Component"@en, "web-components"@en, "Reusable web components"@en ;
+  skos:definition "Standalone UI elements used to rebuild SolidOS parts, for example a CodeMirror-based code editor, an access control dialog, an error state widget and the planned standalone navbar."@en .
+
+tax:RDFForms a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidUI ;
+  skos:prefLabel "RDF forms"@en ;
+  skos:altLabel "RDF-driven components"@en, "Forms"@en, "UI ontology forms"@en, "UI forms"@en, "RDF-forms"@en ;
+  skos:definition "Forms rendered by solid-ui from descriptions in the UI ontology. The 2026 NLnet work decided to keep them in solid-ui and rebuild them as RDF-driven Web Components."@en .
+
+tax:DataKitchen a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidDesktopApp ;
+  skos:prefLabel "Data-Kitchen"@en ;
+  skos:altLabel "SolidOS Data-Kitchen"@en, "Data Kitchen"@en, "DataKitchen"@en ;
+  skos:definition "Flavour of SolidOS that is a stand-alone desktop app which imports mashlib.js."@en .
+
+tax:Navigation a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Topics ;
+  skos:prefLabel "Navigation"@en ;
+  skos:altLabel "Page chrome"@en, "Navigation design"@en ;
+  skos:definition "The parts of the page that let a user move around SolidOS and decide what it shows when a URL is opened or the page is reloaded: the navbar and the account menu."@en .
+
+tax:Navbar a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Navigation ;
+  skos:prefLabel "Navbar"@en ;
+  skos:altLabel "nav bar"@en, "navigation bar"@en ;
+  skos:definition "Navigation bar at the top of the page. The team wants it to become a standalone web component so the heading can transition between sizes."@en .
+
+tax:AccountMenu a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Navigation ;
+  skos:prefLabel "Account menu"@en ;
+  skos:altLabel "account-menu"@en, "user menu"@en ;
+  skos:definition "Menu of the logged-in user in the page chrome, described together with the navbar in the solid-panes navigation design."@en .
+
+tax:ProfileHeading a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:ProfilePane ;
+  skos:prefLabel "Profile heading"@en ;
+  skos:altLabel "profile-heading"@en, "profile header"@en ;
+  skos:definition "Heading area of the page that shows the profile of what is currently displayed. It decides, with the pane, navbar and file explorer header, what the page shows."@en .
+
+tax:Dashboard a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Dashboard"@en ;
+  skos:altLabel "dash board"@en, "Dashboard pane"@en,  "Your stuff"@en ;
+  skos:definition "Start view of the databrowser that the designers rank among their priorities and that the team links with community use cases. Its design is not part of the NLnet grant."@en .
+
+tax:ProfilePane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Profile pane"@en ;
+  skos:altLabel "profile-pane"@en, "Profile view"@en ;
+  skos:definition "Pane that shows and edits a person's WebID profile. It uses an explicit Edit mode with Save and Cancel, which the source pane copied."@en .
+
+tax:ContactsPane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Contacts pane"@en ;
+  skos:altLabel "contacts-pane"@en, "Address book"@en, "Address book pane"@en, "Addressbook"@en ;
+  skos:definition "Pane that displays a personal contact and address books (vcard:AddressBook)."@en .
+
+tax:SocialPane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Social pane"@en ;
+  skos:altLabel "Friends pane"@en, "Friends list"@en, "social-pane"@en ;
+  skos:definition "Pane for a user's friends. The team lists social designs (with the dashboard and preference pane) as not covered by the NLnet grant."@en .
+
+tax:ChatPane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Chat pane"@en ;
+  skos:altLabel "chat-pane"@en, "Chat"@en, "LongChat"@en, "Long chat"@en ;
+  skos:definition "Pane for chats stored in a Pod (mee:LongChat; messages in one document or in dated documents)."@en .
+
+tax:PreferencePane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Preference pane"@en ;
+  skos:altLabel "preferences pane"@en, "preference-pane"@en, "User preferences"@en ;
+  skos:definition "Pane for a user's preferences. Its styling was moved into separate CSS files in 2026-12."@en .
+
+tax:OfficePane a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Office pane"@en ;
+  skos:altLabel "office-pane"@en, "Word pane"@en, "docx pane"@en ;
+  skos:definition "Planned dedicated pane for Word (.docx) rendering, to move out of the human-readable pane on a separate branch. Whether it will exist is still a proposal."@en .
+
+tax:IssueTracker a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Pane ;
+  skos:prefLabel "Issue tracker"@en ;
+  skos:altLabel "issue-pane"@en, "Issue pane"@en, "Tracker"@en, "Bug tracker"@en ;
+  skos:definition "Pane for issue trackers and bug editing, configured by writing a Turtle config file (typed wf:Tracker). It is very configurable and has no UI to create a tracker yet."@en .
+
+tax:DynamicPanes a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Topics ;
+  skos:prefLabel "Dynamic panes"@en ;
+  skos:altLabel "dynamically loaded panes"@en, "Dynamic pane loading"@en, "Plug-and-play panes"@en, "dynamic-panes"@en ;
+  skos:definition "Idea that panes are loaded dynamically by user preference, with registration by CLI switch, query string or a tool index, instead of being bundled. The current pane registry is judged sufficient for now."@en .
+
+tax:TypeIndex a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidStandard ;
+  skos:prefLabel "Type index"@en ;
+  skos:altLabel "type-index"@en, "typeindex"@en, "Tool index"@en, "Community type index"@en, "Public type index"@en, "Private type index"@en ;
+  skos:definition "Solid registry in the profile (solid:publicTypeIndex, solid:privateTypeIndex) that lists where data of a type is stored in the Pod. Only panes using index.ttl add entries today."@en .
+
+tax:WebID a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidStandard ;
+  skos:prefLabel "WebID"@en ;
+  skos:altLabel "Web ID"@en, "web-id"@en, "WebID profile"@en ;
+  skos:definition "Identity a user creates together with a Pod. The profile document that people get when they dereference it holds the links to the Pod."@en .
+
+tax:Delete a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileActionsMenu ;
+  skos:prefLabel "Delete"@en ;
+  skos:altLabel "Delete resource"@en, "Delete action"@en ;
+  skos:definition "Action that removes a resource or container. In 2026-12 it moved out of the Under the hood pane into the three-dot menu, with a single \"cannot be undone\" confirmation."@en .
+
+tax:Trash a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileExplorer ;
+  skos:prefLabel "Trash"@en ;
+  skos:altLabel "Trash folder"@en, "Trash can"@en, "Move to trash"@en ;
+  skos:definition "Folder in the new file explorer prototype to which items are moved before they can be permanently deleted."@en .
+
+tax:Pin a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:FileActionsMenu ;
+  skos:prefLabel "Pin"@en ;
+  skos:altLabel "Pinning"@en, "Pin to index"@en ;
+  skos:definition "Proposed action to pin files, containers and trackers into a public or private index."@en .
+
+tax:StagingBranchWorkflow a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:CI ;
+  skos:prefLabel "Staging branch workflow"@en ;
+  skos:altLabel "staging branch"@en, "staging"@en, "Default branch"@en, "default-branch"@en ;
+  skos:definition "Workflow in which staging is main plus a prerelease version. Staging was decided as the default branch for all repositories so newcomers' PRs target it and Dependabot can be enabled."@en .
+
+tax:ReleaseOrchestrator a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:CI ;
+  skos:prefLabel "Release orchestrator"@en ;
+  skos:altLabel "release-orchestrator"@en, "Orchestrator"@en ;
+  skos:definition "Automated release process described in the 2026 release how-to. It replaces the manual checklist of the 2022 guidelines, although whether the 2022 script is still used is not documented."@en .
+
+tax:SolidServer a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:topConceptOf tax:SolidOSTaxonomy ;
+  skos:prefLabel "Solid server"@en ;
+  skos:altLabel "Solid-compliant server"@en, "Pod server"@en ;
+  skos:definition "Server that hosts Pods and serves SolidOS. The stack is deployed on Node Solid Server, Community Solid Server or any Solid-compliant server."@en .
+
+tax:CSS a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidServer ;
+  skos:prefLabel "Community Solid Server"@en ;
+  skos:altLabel "CSS"@en, "Community Solid Server (CSS)"@en, "CommunitySolidServer"@en ;
+  skos:definition "Solid server whose strict N3 Patch handling led rdflib.js to prefer SPARQL update. The team tests against several versions."@en .
+
+tax:NSS a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidServer ;
+  skos:prefLabel "Node Solid Server"@en ;
+  skos:altLabel "NSS"@en, "Node Solid Server (NSS)"@en, "node-solid-server"@en ;
+  skos:definition "Older Solid server, released together with mashlib in 2021 to 2023 and still named in the stack README."@en .
+
+tax:JSS a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidServer ;
+  skos:prefLabel "JavaScript Solid Server"@en ;
+  skos:altLabel "JSS"@en, "JavaScript Solid Server (JSS)"@en, "javascript-solid-server"@en ;
+  skos:definition "Solid server reported in 2026 to run SolidOS, adding ACL and payment conditions. One contributor built an LWS-test-suite-passing variant on it."@en .
+
+tax:Pivot a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidServer ;
+  skos:prefLabel "Pivot"@en ;
+  skos:altLabel "Pivot server"@en, "Pivot test server"@en ;
+  skos:definition "Server the team builds and uses for tests, bundling a Community Solid Server version with the latest mashlib."@en .
+
+tax:LWS a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:SolidStandard ;
+  skos:prefLabel "Linked Web Storage"@en ;
+  skos:altLabel "LWS"@en, "Linked Web Storage (LWS)"@en ;
+  skos:definition "Emerging standard that is expected to stay compatible with Solid. It is in its first phase and uses a different patch format. SolidOS may later need DID authentication."@en .
+
+tax:NLnetGrant a skos:Concept ;
+  skos:inScheme tax:SolidOSTaxonomy ;
+  skos:broader tax:Topics ;
+  skos:prefLabel "NLnet grant"@en ;
+  skos:altLabel "NLnet"@en, "NLnet milestones"@en, "NLnet-grant"@en ;
+  skos:definition "Grant that funds the 2025 and 2026 SolidOS work (layout, file explorer, RDF forms). The current grant runs through the end of March 2027 and the follow-up was not awarded."@en .

@@ -4,6 +4,7 @@
 @prefix wiki: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/knowledgebasevocabulary.ttl#> .
 @prefix source: <https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/sources.ttl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 
 # sourceType values do not need to match the exact raw folder structure, but a small mapping helps.
 # sourceType values are: documentation, legacy (for older content), meeting, issue (GitHub issues of a repo), release (GitHub releases of a repo)
@@ -457,3 +458,29 @@ source:mashlib-releases a wiki:Source ;
   wiki:updateSchedule "on-change" ;
   dcterms:modified "2026-12-16"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/mashlib/releases> .
+
+source:solid-protocol a wiki:Source ;
+  dcterms:title "Solid Protocol"@en ;
+  dcterms:description "The Solid Protocol specification (Solid Community Group report, not a W3C Standard). Pinned to version 0.11.0 of 2024-05-12; the URL always serves the latest version, so a newer version is added as a new snapshot, not as an edit."@en ;
+  dcterms:source <https://solidproject.org/TR/protocol> ;
+  dcterms:hasVersion <https://solidproject.org/TR/2024/protocol-20240512> ;
+  owl:versionInfo "0.11.0" ;
+  dcterms:issued "2024-05-12"^^xsd:date ;
+  dcterms:publisher "Solid Community Group" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "Solid Community Group" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-16"^^xsd:date ;
+  foaf:page <https://solidproject.org/TR/protocol> .
+
+source:acp-specification a wiki:Source ;
+  dcterms:title "Access Control Policy (ACP) specification"@en ;
+  dcterms:description "Solid Community Group Editor's Draft of the Access Control Policy specification. The document is dated 2022-09-29; the server reports a last modification of 2023-10-20. It is a draft, so check for a newer draft on each review."@en ;
+  dcterms:source <https://solid.github.io/authorization-panel/acp-specification/> ;
+  dcterms:issued "2022-09-29"^^xsd:date ;
+  dcterms:publisher "Solid Community Group" ;
+  wiki:sourceType "documentation" ;
+  wiki:authority "Solid Community Group" ;
+  wiki:updateSchedule "manual-review" ;
+  dcterms:modified "2026-12-16"^^xsd:date ;
+  foaf:page <https://solid.github.io/authorization-panel/acp-specification/> .

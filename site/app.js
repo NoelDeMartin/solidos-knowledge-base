@@ -286,8 +286,9 @@ function viewSources(v) {
   const c = h("div", { class: "content" });
   c.append(h("div", { class: "card" }, h("h2", {}, "Sources"),
     h("p", { class: "muted" }, `${S.length} sources from config/sources.ttl. Click a bar to filter. "Last ingested" is the date an ingest last read the source's raw files into the wiki (wiki:lastIngested); sources without one have never been ingested. The update schedule cannot be changed here: choosing a new value opens a pre-filled GitHub issue so a maintainer applies it by hand.`)));
-  const charts = h("div", { class: "cols" }); const tableCard = h("div", { class: "card" }); const detail = h("div", { class: "card" }, h("p", { class: "muted" }, "Select a source."));
-  c.append(charts, h("div", { class: "two" }, tableCard, detail)); v.append(c);
+  const charts = h("div", { class: "srcfacets" }); const tableCard = h("div", { class: "card" }); const detail = h("div", { class: "card detail" }, h("p", { class: "muted" }, "Select a source in the list to see its details here."));
+  tableCard.classList.add("srctable");
+  c.append(h("div", { class: "srcgrid" }, charts, tableCard), detail); v.append(c);
   const q = h("input", { placeholder: "Search sources…", style: "width:240px" }); q.addEventListener("input", renderTable);
   const visible = () => { const s = q.value.trim().toLowerCase(); return S.filter(x => (!filt.type || x.type === filt.type) && (!filt.schedule || x.schedule === filt.schedule) && (!filt.authority || x.authority === filt.authority) && (!filt.ingested || x.ingested === filt.ingested) && (!s || (x.title + x.description + x.id + x.url).toLowerCase().includes(s))); };
   function chart(title, key) {
@@ -297,14 +298,16 @@ function viewSources(v) {
       g.append(h("span", { class: "l" + (filt[key] === k ? " on" : ""), onclick: () => { filt[key] = filt[key] === k ? null : k; renderCharts(); renderTable(); } }, k || "(none)"),
         h("span", { class: "b" }, h("i", { style: `width:${100 * n / max}%` })), h("span", {}, n));
     }
-    return h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, title), g);
+    return h("div", { class: "card", style: "margin:0 0 12px" }, h("h3", { style: "margin-top:0" }, title), g);
   }
   function renderCharts() { charts.replaceChildren(chart("By type", "type"), chart("By update schedule", "schedule"), chart("By ingestion", "ingested"), chart("By authority", "authority")); }
   function renderTable() {
     const rows = visible(); const t = h("table", {}, h("tr", {}, ...["Source", "Type", "Schedule", "Last ingested", "Modified"].map(x => h("th", {}, x))));
-    for (const x of rows) t.append(h("tr", { class: "row" + (open === x.id ? " on" : ""), onclick: () => { open = x.id; renderDetail(x); renderTable(); } },
+    for (const x of rows) t.append(h("tr", { class: "row" + (open === x.id ? " on" : ""), onclick: () => { open = x.id; renderDetail(x); renderTable(); detail.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       h("td", {}, x.title, h("div", { class: "muted" }, x.id)), h("td", {}, x.type), h("td", {}, x.schedule), h("td", {}, x.last_ingested || h("span", { class: "warn" }, "never")), h("td", {}, x.modified)));
-    tableCard.replaceChildren(h("div", { class: "bar", style: "padding:0 0 10px;border:0" }, q, h("span", { class: "muted" }, `${rows.length} of ${S.length}`)), t);
+    const sc = tableCard.querySelector(".scrollin"), top = sc ? sc.scrollTop : 0;
+    tableCard.replaceChildren(h("div", { class: "scrollin" }, h("div", { class: "bar", style: "padding:0 0 10px;border:0" }, q, h("span", { class: "muted" }, `${rows.length} of ${S.length}`)), t));
+    tableCard.querySelector(".scrollin").scrollTop = top;
   }
   function renderDetail(x) {
     const sel = h("select", {}, ...D.sources.schedules.map(s => h("option", { value: s, selected: s === x.schedule }, s)));

@@ -54,6 +54,15 @@ th{font-size:16px;color:var(--mut);font-weight:600}tr.row{cursor:pointer}tr.row:
 .gl{padding:8px 0;border-bottom:1px solid var(--line)}.gl b{font-size:16px}
 .warn{color:var(--warn)}
 
+/* ---- sources layout ---- */
+.srcgrid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.srcgrid{align-items:stretch}
+.srctable{position:relative;margin:0;padding:0;overflow:hidden;min-height:320px}
+.srctable .scrollin{position:absolute;inset:0;overflow:auto;padding:14px 16px}
+.srctable table th{position:sticky;top:-14px;background:var(--card);z-index:1}
+.detail{scroll-margin-top:12px}
+@media(max-width:900px){.srcgrid{grid-template-columns:1fr}.srctable{max-height:70vh}.srctable .scrollin{position:static;max-height:70vh}}
+
 /* ---- audience switch ---- */
 body[data-mode=user] .m-only{display:none}
 .mode{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}

@@ -10,6 +10,7 @@
 # sourceType values are: documentation, legacy (for older content), meeting, issue (GitHub issues of a repo), release (GitHub releases of a repo)
 
 # updateSchedule values can be: manual-review, on-change, weekly, monthly, quarterly
+# lastIngested is the date (xsd:date) on which an ingest last read the raw files of a source into the wiki. Absent means never ingested (for example GitHub issues, excluded by decision).
 
 source:project-pod-old-vision a wiki:Source ;
   dcterms:title "SolidOS old vision and main page"@en ;
@@ -19,6 +20,7 @@ source:project-pod-old-vision a wiki:Source ;
   wiki:sourceType "legacy" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "on-change" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.solidcommunity.net/Team/docs/solidos.html> .
 
@@ -30,6 +32,7 @@ source:project-pod-north-star a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.solidcommunity.net/Team/docs/SolidOSNorthStar.html> .
 
@@ -41,6 +44,7 @@ source:project-pod-hot-topic-chat a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "on-change" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.solidcommunity.net/Team/docs/hotTopics/Chat.html> .
 
@@ -52,6 +56,7 @@ source:project-pod-hot-topic-solid-ui a wiki:Source ;
   wiki:sourceType "legacy" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "on-change" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.solidcommunity.net/Team/docs/hotTopics/solidosUI.html> .
 
@@ -63,6 +68,7 @@ source:project-pod-blog-posts a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.solidcommunity.net/public/> .
 
@@ -74,6 +80,7 @@ source:project-pod-team-meetings a wiki:Source ;
   wiki:sourceType "meeting" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "weekly" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.solidcommunity.net/public/SolidOS%20team%20meetings/> .
 
@@ -88,6 +95,7 @@ source:solidos-repo-docs a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/solidos/tree/main/documentation> .
 
@@ -99,6 +107,7 @@ source:solidos-repo-release-how-to a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/solidos/blob/main/RELEASE-HOWTO.md> .
 
@@ -110,6 +119,7 @@ source:solidos-user-guide a wiki:Source ;
   wiki:sourceType "legacy" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://solidos.github.io/userguide/> .
 
@@ -121,6 +131,7 @@ source:activitystreams-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/activitystreams-pane> .
 
@@ -132,6 +143,7 @@ source:chat-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/chat-pane> .
 
@@ -143,6 +155,7 @@ source:contacts-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/contacts-pane> .
 
@@ -154,6 +167,7 @@ source:folder-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/folder-pane> .
 
@@ -166,6 +180,7 @@ source:issue-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/issue-pane> .
 
@@ -178,6 +193,7 @@ source:profile-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/profile-pane> .
 
@@ -189,6 +205,7 @@ source:markdown-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/markdown-pane> .
 
@@ -200,6 +217,7 @@ source:mashlib-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/mashlib> .
 
@@ -211,6 +229,7 @@ source:meeting-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/meeting-pane> .
 
@@ -222,6 +241,7 @@ source:pane-registry-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/pane-registry> .
 
@@ -233,6 +253,7 @@ source:solid-logic-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/solid-logic> .
 
@@ -245,6 +266,7 @@ source:solid-panes-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/solid-panes> .
 
@@ -258,6 +280,7 @@ source:solid-ui-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/solid-ui> .
 
@@ -269,6 +292,7 @@ source:source-pane-repo a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-07"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/source-pane> .
 
@@ -456,6 +480,7 @@ source:mashlib-releases a wiki:Source ;
   wiki:sourceType "release" ;
   wiki:authority "SolidOS team" ;
   wiki:updateSchedule "on-change" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-16"^^xsd:date ;
   foaf:page <https://github.com/SolidOS/mashlib/releases> .
 
@@ -470,6 +495,7 @@ source:solid-protocol a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "Solid Community Group" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-16"^^xsd:date ;
   foaf:page <https://solidproject.org/TR/protocol> .
 
@@ -482,5 +508,6 @@ source:acp-specification a wiki:Source ;
   wiki:sourceType "documentation" ;
   wiki:authority "Solid Community Group" ;
   wiki:updateSchedule "manual-review" ;
+  wiki:lastIngested "2026-12-18"^^xsd:date ;
   dcterms:modified "2026-12-16"^^xsd:date ;
   foaf:page <https://solid.github.io/authorization-panel/acp-specification/> .

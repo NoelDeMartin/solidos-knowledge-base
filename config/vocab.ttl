@@ -33,3 +33,8 @@ wiki:updateSchedule a rdf:Property ;
   rdfs:label "update schedule"@en ;
   rdfs:range xsd:string .
 
+
+wiki:lastIngested a rdf:Property ;
+  rdfs:label "last ingested"@en ;
+  rdfs:comment "Date on which an ingest last read the raw files of this source into the wiki. Absent means the source has never been ingested."@en ;
+  rdfs:range xsd:date .

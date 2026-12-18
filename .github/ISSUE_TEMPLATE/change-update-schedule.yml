@@ -1,0 +1,39 @@
+name: Change source update schedule
+about: Request a new wiki:updateSchedule for a source in config/sources.ttl
+title: "Change update schedule: "
+labels: [source, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer applies this by hand in `config/sources.ttl`. This form is pre-filled by the maintainer web app.
+  - type: input
+    id: source
+    attributes:
+      label: Source id
+      description: The `source:` local name in config/sources.ttl
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current schedule
+    validations:
+      required: true
+  - type: dropdown
+    id: requested
+    attributes:
+      label: Requested schedule
+      options:
+        - manual-review
+        - on-change
+        - weekly
+        - monthly
+        - quarterly
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: Why the source should be ingested on this schedule

@@ -39,3 +39,11 @@ Push to a branch or open a pull request. The GitHub workflows validate the repos
 ### Takedown and Git history
 
 Consider removing content from Git history only if a user raises a data privacy concern about a resource, data, or other information in the repository. Removing a file from the current version does not remove it from earlier commits; a maintainer should assess the concern and decide whether history removal is warranted.
+
+## Maintainer web app (GitHub Pages)
+
+`site/` is a static web app with three sections: Vocabulary, Taxonomy (tree, findings from `reports/proposals/`, glossary) and Sources. It is read-only. A schedule change in the Sources view opens a pre-filled GitHub issue (`.github/ISSUE_TEMPLATE/change-update-schedule.yml`); a maintainer edits `config/sources.ttl` by hand.
+
+- `scripts/build_site_data.py` reads `config/*.ttl` (rdflib), `wiki/glossary.md`, the concept pages' frontmatter and `reports/proposals/*.md`, and writes `site/data/*.json` (not committed).
+- `.github/workflows/pages.yml` runs that script and deploys `site/` on every push to `main` that touches its inputs. In the repository settings, set Pages "Source" to "GitHub Actions" once.
+- Local preview: `python scripts/build_site_data.py && python -m http.server -d site 8000`.

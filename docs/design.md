@@ -15,7 +15,7 @@ Everything below is added on top of that.
 - **Source authority order.** Conflicts are recorded inline with both claims, sources and scopes, not silently merged. A source that contradicts a taxonomy definition, a word that belongs in an `altLabel` and a missing concept each open their own proposal PR (labels `wiki-dispute` and `propose-concept`); the affected page is `draft` (and `x-solidos-status: disputed` for a dispute) only while that PR is open.
 - **Per-source handling.** Matrix chats are grouped into threads, issues are hand-picked, meeting notes carry their date.
 - **Reference-or-snapshot rules.** Git docs are referenced by commit hash, pod notes by URL and date, hand-picked material is saved as a text snapshot.
-- **Legacy guide handling.** The old user guide describes the old interface. Its pages are marked `interface: old` in `x-solidos-scope`. For a new-interface question it is used only as the answer-scope rule below allows: when nothing documents the new interface, its answer is given and clearly labelled as old-interface.
+- **Legacy guide handling.** The old user guide describes the old interface. On concept pages its claims are labeled `old interface` inline; non-concept pages derived from it are marked `interface: old` in `x-solidos-scope`. For a new-interface question it is used only as the answer-scope rule below allows: when nothing documents the new interface, its answer is given and clearly labelled as old-interface.
 - **Issue header format.** URL, state, closing PR, version, date, why included.
 - **Watermark per source.** Records how far each source has been ingested. A check also looks for files missing from the log, not just files newer than the watermark.
 
@@ -23,8 +23,8 @@ Everything below is added on top of that.
 
 - **RDF layer in `config/`.** SKOS concept list, sources and schedule config, SHACL shapes, and a small vocabulary of own terms.
 - **Human-owned concepts with stable IRIs.** The agent proposes concepts but never invents them. Pages link to them through an `x-solidos-concept` frontmatter key.
-- **OKF v0.3 bundle.** The bundle root is `wiki/`, and `wiki/index.md` pins `okf_version: "0.3"`. Pages use the OKF fields `type`, `sources`, `generated`, `verified`, `status` and `stale_after`. SolidOS-specific keys are extension keys named `x-solidos-<name>` (`x-solidos-concept`, `x-solidos-scope`).
-- **Status mapping.** OKF only knows `draft`, `stable` and `deprecated`. Only the OKF `status` is used. Concept pages with a recorded conflict stay `stable`; `draft` is only for non-concept analysis pages that cannot reconcile sources. Legacy pages are `stable` and marked `interface: old` in `x-solidos-scope`, and superseded pages are `deprecated` with `superseded_by`.
+- **OKF v0.3 bundle.** The bundle root is `wiki/`, and `wiki/index.md` pins `okf_version: "0.3"`. Pages use the OKF fields `type`, `sources`, `generated`, `verified`, `status` and `stale_after`. SolidOS-specific keys are extension keys named `x-solidos-<name>` (`x-solidos-concept`, and `x-solidos-scope` on non-concept pages only).
+- **Status mapping.** OKF only knows `draft`, `stable` and `deprecated`. Only the OKF `status` is used. Concept pages with a recorded conflict stay `stable`; `draft` is only for non-concept analysis pages that cannot reconcile sources. Legacy-guide material is marked as old interface (inline on concept pages, `x-solidos-scope` elsewhere) and the page stays `stable`, and superseded pages are `deprecated` with `superseded_by`.
 
 ## Governance
 
@@ -37,8 +37,8 @@ Everything below is added on top of that.
 ## Quality rules
 
 - **A citation for every factual claim.** Exact details are answered by following the citation to the raw file.
-- **Scoped contradictions.** Version and period fields (`x-solidos-scope`). Only same-scope conflicts count as errors, and the most specific scope wins.
-- **Interface scope.** Pages record whether they describe the new interface, the old one, or a mix. The new interface is released, but some panes are not updated yet, so this is tracked per pane.
+- **Scoped contradictions.** Version, period and interface are stated on each claim on concept pages, and in `x-solidos-scope` on non-concept pages. Only same-scope conflicts count as errors, and the most specific scope wins.
+- **Interface scope.** Each claim on a concept page says whether it describes the new interface or the old one; non-concept pages record it in `x-solidos-scope`. The new interface is released, but some panes are not updated yet, so this is tracked per pane.
 - **Answer scope.** Every model, in every query mode (wiki, plain RAG, Graph RAG), follows one rule. If the sources answer a question for the new interface, only that answer is given. If only old-interface material answers it, the answer says so explicitly and still gives it, even if it may no longer be correct. "Not documented" is used only when no source answers it for either interface. Old-interface material is never presented as new-interface behaviour. Rule text: `AGENTS.md` section 9; it is part of the prompt of every system in the comparison.
 - **Separate roles.** Fast router, stronger writer, read-only query agent, linter.
 - **Stability test.** Ingest the same sources three times and diff the results.

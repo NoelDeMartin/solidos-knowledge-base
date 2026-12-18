@@ -62,6 +62,7 @@ status: stable           # OKF lifecycle: draft | stable | deprecated (see mappi
 # superseded_by: ../concepts/new-page.md   # only with status: deprecated
 stale_after: 2027-06-01  # RFC 3339 date or date-time
 x-solidos-concept: <IRI from config/taxonomy.ttl>   # links the page to its SKOS concept
+# Non-concept pages only (analyses, meeting digests, FAQ). Do NOT put x-solidos-scope on concept pages.
 x-solidos-scope:
   versions: ">=2.0 <3.0"      # which SolidOS versions this describes
   period: 2025-01/2026-11     # optional date range
@@ -74,7 +75,7 @@ Status mapping. Concept pages use the OKF `status` field. The only SolidOS statu
 | Wiki state | `status` | Other |
 |---|---|---|
 | Current | `stable` | a conflicting claim is recorded inline with both sources and scopes (section 4); it does not change the status |
-| Legacy (section 9) | `stable` | `interface: old` in `x-solidos-scope` marks it as legacy |
+| Legacy (section 9) | `stable` | concept page: the claims taken from the legacy guide are labeled `old interface` inline (section 6). Non-concept page: `interface: old` in `x-solidos-scope` |
 | Superseded (section 9) | `deprecated` | `superseded_by` points to the replacement page |
 | Proposed concept (proposal PR open, section 8) | `draft` | the page has no `x-solidos-concept` until the concept is in the taxonomy |
 | Disputed (dispute PR open, section 8) | `draft` | add `x-solidos-status: disputed` and state the claim or word in dispute with its sources; remove the key when the PR is resolved |
@@ -95,6 +96,7 @@ Rules:
 
 Wiki-only claims (a synthesis across sources) must cite all sources they combine.
 
+**Concept pages carry scope on the claim, not on the page.** They have no `x-solidos-scope` frontmatter. Non-concept pages (analyses, meeting digests, FAQ) keep `x-solidos-scope`, and a claim on them that differs from the page scope is still labeled inline. Whenever a claim holds only for some versions, a period or one interface, state that next to the claim, for example `(new interface, mashlib >=3.0, 2026-11)` or `(old interface, legacy guide)`. A claim with no scope label is taken to hold for both interfaces and all versions the source covers; if the source does not say, write "not documented" for the missing part. Resolve dates against the URL date (section 11.1).
 ## 7. Operations
 
 ### 7.1 Ingest
@@ -106,6 +108,7 @@ Triggered by a maintainer, or by a schedule once enabled.
    - **Shared labels.** The same word can be a label of two concepts in `config/taxonomy.ttl` (for example "mashlib" for Mashlib and SolidOS, "Storage" for Pod and Storage menu item). Before tagging a passage with a concept whose label is shared, read the `skos:scopeNote` of every concept that carries that label and choose by what the sentence means, not by the word alone. Do not tag the same mention with both concepts. If the scope notes do not settle it, apply the fallback they state, and list the choice in the plan marked "uncertain" so the PR description can flag it. If a shared label has no scope note, do not guess: list it as a proposal for a human (section 8).
 3. **Write** (writer model): update only the pages in the plan. Follow sections 4–6, 9 and 11.1.
 4. Update `wiki/index.md` (one-line summary per page) and append to `wiki/log.md`.
+   - **Known issues.** Also update `wiki/known-issues.md`. It holds what is open in the sources: unresolved items, areas the sources do not document, and statements that have no raw source (`TODO: unsourced`). It is not the place for taxonomy proposals or disputes; those go to their own PRs (section 8). Add each new open item with a citation, its date and its scope (version, period, interface) stated inline. When a newer source resolves an item, close it: remove it or move it to a "Resolved" line that names the closing source and date. Never delete an item silently. Do not repeat an item that the page already records; update it.
 5. Update the source's `ingestedThrough` in the PR description. Do not edit `config/` yourself; the maintainer applies it.
 6. Open a PR. In the description list: files ingested, pages changed, conflicts found, and links to the proposal PRs opened under section 8. Do not put proposals or disputes inside this PR; each one gets its own.
 
@@ -155,8 +158,8 @@ Differing statements are **not an error** if their scopes differ.
 - Two claims conflict only if they overlap in scope (same version range and period) and say incompatible things.
 - Different scopes: keep both, each labeled with its scope. Where one replaces the other, set `status: deprecated` on the old one and point `superseded_by` to the new one.
 - Most specific scope wins when answering. If scopes are equal, authority order (section 4) decides, and the page notes the disagreement.
-- The new interface is released, but some panes (for certain content types) have not been updated to it yet. Every page about a pane records `x-solidos-scope.interface` as `new`, `old` or `mixed`. Never assume a pane has been updated; if the sources do not say, write "not documented" for the new interface and apply the answer scope rule below.
-- The legacy user guide describes the old interface. Mark every page derived from it `interface: old` (in `x-solidos-scope`), with the version it describes; keep `status: stable`, because the page is still valid for the old interface. Use it for questions about the old interface or for panes that are still old, and say so in the answer. For a question about the new interface, use it only as the answer scope rule below allows.
+- The new interface is released, but some panes (for certain content types) have not been updated to it yet. Every claim about a pane states its interface (`new` or `old`) inline, and a non-concept page about a pane also records `x-solidos-scope.interface` as `new`, `old` or `mixed`. Never assume a pane has been updated; if the sources do not say, write "not documented" for the new interface and apply the answer scope rule below.
+- The legacy user guide describes the old interface. On a concept page, label every claim taken from it `old interface`, with the guide version it describes. A non-concept page derived from it is marked `interface: old` in `x-solidos-scope`. Either way the page stays `status: stable`, because the claims are still valid for the old interface. Use it for questions about the old interface or for panes that are still old, and say so in the answer. For a question about the new interface, use it only as the answer scope rule below allows.
 - **Answer scope (every query mode).** If the sources answer a question for the new interface, give only that answer and leave out the old-interface one. If only old-interface material answers it, say so explicitly (for example "Only the old interface is documented; not confirmed for the new interface") and still give that answer, even if you are not sure it is still correct. Write "not documented" only when no source answers it for either interface. Never present old-interface material as new-interface behaviour.
 - Names changed between the interfaces (for example "Your storage" is now "Storage"). Keep both labels and say which interface each belongs to.
 

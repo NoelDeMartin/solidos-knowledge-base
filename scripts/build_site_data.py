@@ -280,6 +280,130 @@ def wiki():
     return {"generated": today, "pages": pages, "raw": raw, "known_issues": read("known-issues.md"), "log": read("log.md")}
 
 
+# ---- user view: searchable page index ----------------------------------------
+def body_of(text):
+    m = re.match(r"---\n.*?\n---\n", text, re.S)
+    return text[m.end():] if m else text
+
+
+def user_index():
+    import os
+    tax = taxonomy()
+    N = tax["nodes"]
+    anc = {}
+    def ancestors(i):
+        if i in anc:
+            return anc[i]
+        out = [i]
+        for p in N[i]["parents"]:
+            for a in ancestors(p):
+                if a not in out:
+                    out.append(a)
+        anc[i] = out
+        return out
+    for i in N:
+        ancestors(i)
+
+    items, bodies = [], {}
+    page_by_path = {}
+    raw_items = []
+    for f in sorted((ROOT / "wiki").rglob("*.md")):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel in ("wiki/index.md", "wiki/log.md", "wiki/known-issues.md", "wiki/glossary.md", "wiki/faq.md") or f.name == "README.md" or "/decisions/" in rel:
+            continue
+        text = f.read_text(encoding="utf-8")
+        fm = re.match(r"---\n(.*?)\n---\n", text, re.S)
+        if not fm:
+            continue
+        fmt = fm.group(1)
+        g = lambda k: (re.search(r"^%s:\s*(.*)$" % re.escape(k), fmt, re.M) or [None, ""])[1].strip().strip('"')
+        body = body_of(text)
+        kind = "concept" if "/concepts/" in rel else ("digest" if g("type") == "digest" else "overview")
+        iid = rel[len("wiki/"):-3]
+        cm = re.search(r"x-solidos-concept:\s*\S+#(\S+)", fmt)
+        cid = cm.group(1) if cm else ""
+        scope = re.search(r"x-solidos-scope:\n((?:  .*\n)+)", text)
+        sc = scope.group(1) if scope else ""
+        sg = lambda k: (re.search(r"^\s+%s:\s*(.*)$" % k, sc, re.M) or [None, ""])[1].strip().strip('"')
+        period = sg("period")
+        pm = re.match(r"(\d{4})[-/]?(?:\d{2})?\s*/\s*(\d{4})", period) or re.match(r"(\d{4})", period)
+        years = [int(pm.group(1)), int(pm.group(pm.lastindex))] if pm else []
+        majors = sorted({int(x) for x in re.findall(r"mashlib (?:v)?(\d+)\.", sg("versions"), re.I)})
+        srcs = [os.path.normpath(os.path.join(os.path.dirname(rel), s)).replace("\\", "/") for s in re.findall(r"resource:\s*(\S+)", fmt)]
+        n_new = len(re.findall(r"new interface", body, re.I)); n_old = len(re.findall(r"old interface", body, re.I))
+        iface = sg("interface")
+        nohead = "\n".join(l for l in body.splitlines() if not l.startswith("#"))
+        paras = [p.strip() for p in nohead.split("\n\n") if p.strip() and not p.startswith("- ") and not p.startswith("|")]
+        snippet = re.sub(r"\[src: [^\]]+\]", "", re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", paras[0] if paras else ""))[:300].strip()
+        plain = re.sub(r"\[src: [^\]]+\]", " ", body)
+        plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", plain)
+        plain = re.sub(r"[`*#|>_]", " ", plain)
+        plain = re.sub(r"\s+", " ", plain)
+        node = N.get(cid)
+        it = {
+            "id": iid, "kind": kind, "title": g("title"), "description": g("description"), "snippet": snippet,
+            "concept": cid, "labels": ([node["label"]] + node["alt"]) if node else [],
+            "topics": ancestors(cid) if cid in N else [], "path": rel,
+            "n_new": n_new, "n_old": n_old,
+            "old_only": iface == "old" or (n_new == 0 and n_old >= 3),
+            "conflict": bool(re.search(r"^#+ .*conflict", body, re.I | re.M)),
+            "thin": len(srcs) <= 2 and kind == "concept",
+            "years": years, "mashlib": majors,
+            "source_types": sorted({s.split("/")[1] for s in srcs if s.startswith("raw/")}),
+            "sources": srcs, "text": plain[:5000],
+        }
+        raw_items.append((it, body, rel))
+        page_by_path[rel] = iid
+    # FAQ
+    fq = (ROOT / "wiki" / "faq.md")
+    if fq.exists():
+        t = fq.read_text(encoding="utf-8")
+        for k, blk in enumerate(re.split(r"^## ", t, flags=re.M)[1:]):
+            q, _, a = blk.partition("\n")
+            body = a.strip()
+            plain = re.sub(r"\s+([,.;])", r"\1", re.sub(r"(,\s*)+(?=[.,;])", "", re.sub(r"\[src: [^\]]+\]", "", re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", body))))
+            slug = re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")[:60]
+            srcs = sorted(set(re.findall(r"\[src: (raw/[^\]\s,;]+)", body)))
+            it = {"id": "faq/" + slug, "kind": "faq", "title": q.strip(), "description": "", "snippet": plain[:300], "concept": "", "labels": [],
+                  "topics": [], "path": "wiki/faq.md", "n_new": len(re.findall("new interface", body, re.I)), "n_old": len(re.findall("old interface", body, re.I)),
+                  "old_only": False, "conflict": False, "thin": False, "years": [], "mashlib": [], "sources": srcs,
+                  "source_types": sorted({s.split("/")[1] for s in srcs}), "text": plain[:2000]}
+            raw_items.append((it, body, "wiki/faq.md"))
+    # relations
+    links_out = defaultdict(set)
+    for it, body, rel in raw_items:
+        for l in re.findall(r"\]\(([^)\s#]+\.md)(?:#[^)]*)?\)", body):
+            target = os.path.normpath(os.path.join(os.path.dirname(rel), l)).replace("\\", "/")
+            tid = page_by_path.get(target)
+            if tid and tid != it["id"]:
+                links_out[it["id"]].add(tid)
+    links_in = defaultdict(set)
+    for a, outs in links_out.items():
+        for b in outs:
+            links_in[b].add(a)
+    by_id = {it["id"]: it for it, _, _ in raw_items}
+    # known-issue matching by concept labels (approximate)
+    ki = (ROOT / "wiki" / "known-issues.md").read_text(encoding="utf-8") if (ROOT / "wiki" / "known-issues.md").exists() else ""
+    bullets = [b[2:].strip() for b in ki.splitlines() if b.startswith("- ")]
+    for it, body, rel in raw_items:
+        outs = sorted(links_out[it["id"]]); ins = sorted(links_in[it["id"]])
+        it["out"], it["in"] = outs, ins
+        if it["kind"] != "concept":
+            tops = set()
+            for o in outs:
+                oc = by_id[o]["concept"]
+                if oc in N:
+                    tops.update(ancestors(oc))
+            it["topics"] = sorted(tops)
+        labels = [l for l in it["labels"] if len(l) >= 5 or (l.isupper() and len(l) >= 3)]
+        pats = [re.compile(r"(?<![\w-])" + re.escape(l) + r"(?![\w-])", re.I) for l in labels]
+        it["issues"] = [re.sub(r"\[src: [^\]]+\]", "", b).strip() for b in bullets if pats and any(p.search(b) for p in pats)][:8] if it["kind"] == "concept" else []
+        it["n_issues"] = len(it["issues"])
+        items.append(it)
+        bodies[it["id"]] = body
+    return {"items": items, "taxonomy": {"roots": tax["roots"]}}, bodies
+
+
 if __name__ == "__main__":
     write("taxonomy.json", taxonomy())
     write("vocabulary.json", vocabulary())
@@ -287,6 +411,9 @@ if __name__ == "__main__":
     write("findings.json", findings())
     write("glossary.json", glossary())
     write("wiki.json", wiki())
+    _u, _b = user_index()
+    write("user.json", _u)
+    write("bodies.json", _b)
     meta = {"repo": "SolidOS/knowledge-base", "branch": "main"}
     write("meta.json", meta)
     print("wrote", OUT)

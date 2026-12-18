@@ -2,7 +2,7 @@
 
 This repository is the working knowledge base for the SolidOS project. It captures source material, concept definitions, project decisions, and queries in a format that is easy for humans and LLMs to maintain. It is based on [Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) but with some improvements, and the overall design is documented in [design.md](./docs/design.md).
 
-**Maintainer site:** <https://solidos.github.io/knowledge-base/> (vocabulary, taxonomy, sources and an overview of the wiki; marked as AI-generated). See [docs/maintaining.md](./docs/maintaining.md).
+**Maintainer site:** <https://solidos.github.io/knowledge-base/> (vocabulary, taxonomy, sources and an overview of the wiki; marked as AI-generated). The landing page is a faceted search for SolidOS users, see [docs/user-view.md](./docs/user-view.md); the maintainer view is described in [docs/maintaining.md](./docs/maintaining.md).
 
 ## Goal
 The incipient goal was learning - how to create an improved LLM wiki and a RAG and throw a basic comparison to select what makes more sense for SolidOS.

@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SolidOS knowledge base: maintainer view</title>
+<title>SolidOS knowledge base</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-mode="user">
 <header class="top">
-  <h1>SolidOS knowledge base <span class="sub">maintainer view</span></h1>
-  <nav id="nav" aria-label="Sections">
-    <a href="#/vocabulary" data-s="vocabulary">Vocabulary</a>
-    <a href="#/taxonomy/tree" data-s="taxonomy">Taxonomy</a>
-    <a href="#/sources" data-s="sources">Sources</a>
-    <a href="#/wiki/overview" data-s="wiki">Wiki</a>
+  <h1><a href="#/" class="home">SolidOS knowledge base</a> <span class="sub" id="sub"></span></h1>
+  <nav id="nav" class="m-only" aria-label="Maintainer sections">
+    <a href="#/maintainer/vocabulary" data-s="vocabulary">Vocabulary</a>
+    <a href="#/maintainer/taxonomy/tree" data-s="taxonomy">Taxonomy</a>
+    <a href="#/maintainer/sources" data-s="sources">Sources</a>
+    <a href="#/maintainer/wiki/overview" data-s="wiki">Wiki</a>
   </nav>
-  <span class="links"><a id="guide" href="#" target="_blank" rel="noopener">Maintainer guide</a> · <a id="wfm" href="#" target="_blank" rel="noopener">Maintainer workflow</a> · <a id="wfa" href="#" target="_blank" rel="noopener">Automated wiki workflow</a></span>
-  <span id="built" class="muted"></span>
+  <span class="links m-only"><a id="guide" href="#" target="_blank" rel="noopener">Maintainer guide</a> · <a id="wfm" href="#" target="_blank" rel="noopener">Maintainer workflow</a> · <a id="wfa" href="#" target="_blank" rel="noopener">Automated wiki workflow</a></span>
+  <span class="mode" aria-label="Audience">
+    <a href="#/" data-m="user">For users</a><a href="#/maintainer/vocabulary" data-m="maintainer">For maintainers</a>
+  </span>
+  <span id="built" class="muted m-only"></span>
 </header>
 <nav id="subnav" class="subnav" hidden aria-label="Views"></nav>
 <main id="view"><p class="muted pad">Loading…</p></main>

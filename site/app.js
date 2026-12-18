@@ -1,5 +1,6 @@
 "use strict";
 const D = {}; // loaded data
+const BODIES = { p: null };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -34,11 +35,20 @@ const mdEl = (tag, text, attrs) => { const e = h(tag, attrs); e.innerHTML = md(t
 /* ---------- routing ---------- */
 const SUBTABS = { taxonomy: [["tree", "Tree"], ["findings", "Findings"], ["glossary", "Glossary"]], wiki: [["overview", "Overview"], ["known-issues", "Known issues"], ["log", "Log"]] };
 function route() {
-  const [, sec = "vocabulary", sub = "", arg = ""] = (location.hash || "#/vocabulary").split("/");
+  const hash = location.hash || "#/";
+  const parts = hash.slice(2).split("?")[0].split("/");
+  if (["vocabulary", "taxonomy", "sources", "wiki"].includes(parts[0])) { location.replace("#/maintainer/" + hash.slice(2)); return; }  // old links
+  const maint = parts[0] === "maintainer";
+  document.body.dataset.mode = maint ? "maintainer" : "user";
+  for (const a of document.querySelectorAll(".mode a")) a.classList.toggle("on", a.dataset.m === document.body.dataset.mode);
+  $("#sub").textContent = maint ? "maintainer view" : "";
+  const v = $("#view"); v.replaceChildren(); window.scrollTo(0, 0);
+  const subnav = $("#subnav");
+  if (!maint) { subnav.hidden = true; return userRoute(v, parts, hash); }
+  const [, sec = "vocabulary", sub = "", arg = ""] = parts;
   for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("on", a.dataset.s === sec);
-  const subnav = $("#subnav"), tabs = SUBTABS[sec]; subnav.hidden = !tabs;
-  if (tabs) { subnav.replaceChildren(...tabs.map(([k, label]) => h("a", { href: `#/${sec}/${k}`, class: k === (sub || tabs[0][0]) ? "on" : "" }, label))); }
-  const v = $("#view"); v.replaceChildren();
+  const tabs = SUBTABS[sec]; subnav.hidden = !tabs;
+  if (tabs) { subnav.replaceChildren(...tabs.map(([k, label]) => h("a", { href: `#/maintainer/${sec}/${k}`, class: k === (sub || tabs[0][0]) ? "on" : "" }, label))); }
   if (sec === "vocabulary") viewVocabulary(v);
   else if (sec === "sources") viewSources(v, sub);
   else if (sec === "wiki") viewWiki(v, sub || "overview");
@@ -198,7 +208,7 @@ function viewGlossary(v) {
     const n = byPage[e.page];
     return { e, el: h("div", { class: "gl", "data-f": (e.term + " " + e.alt.join(" ") + " " + e.description).toLowerCase() },
       h("b", {}, e.term), " ",
-      n ? h("a", { class: "chip", href: `#/taxonomy/tree/${encodeURIComponent(n.id)}` }, "show in tree") : null,
+      n ? h("a", { class: "chip", href: `#/maintainer/taxonomy/tree/${encodeURIComponent(n.id)}` }, "show in tree") : null,
       h("a", { class: "chip", href: blob(e.page), target: "_blank", rel: "noopener" }, "wiki page"),
       h("div", {}, ...e.alt.map(a => h("span", { class: "chip" }, a))), h("div", { class: "muted" }, e.description)) };
   });
@@ -313,10 +323,269 @@ function viewWiki(v, sub) {
   cov.append(g); c.append(cov); v.append(c);
 }
 
+/* ---------- user view: faceted search ---------- */
+const KIND_LABEL = { concept: "Concept", overview: "Overview", digest: "Meeting digest", faq: "FAQ" };
+const SRC_LABEL = { docs: "Repository docs", meetings: "Team meetings", blog: "Blog posts", releases: "Releases", "user-guide-legacy": "Legacy user guide" };
+const PERSONA_KINDS = { new: ["concept", "faq"], dev: ["concept", "faq", "overview", "digest"] };
+let UX = null;
+
+function userInit() {
+  if (UX) return UX;
+  const items = D.user.items, N = D.taxonomy.nodes;
+  const norm = s => String(s || "").toLowerCase().replace(/[-_/]+/g, " ").replace(/[^\p{L}\p{N} .]/gu, " ").replace(/\s+/g, " ").trim();
+  const byId = {}, byPath = {}, byConcept = {};
+  items.forEach(it => {
+    byId[it.id] = it; byPath[it.path] = it.id; if (it.kind === "concept" && it.concept) byConcept[it.concept] = it;
+    it._labels = it.labels.map(norm); it._joined = it._labels.map(l => l.replace(/ /g, ""));
+    it._title = norm(it.title); it._desc = norm(it.description + " " + it.snippet); it._text = norm(it.text);
+  });
+  const faqPath = "wiki/faq.md";
+  items.filter(i => i.kind === "faq").forEach(i => { byPath[faqPath] = byPath[faqPath] || i.id; });
+  const topicCount = {};
+  const years = items.flatMap(i => i.years);
+  UX = { items, byId, byPath, byConcept, norm, N, minYear: Math.min(...years), maxYear: Math.max(...years) };
+  return UX;
+}
+
+function readState(hash) {
+  const q = new URLSearchParams((hash.split("?")[1] || ""));
+  const persona = q.get("persona") || localStorage.getItem("persona") || "new";
+  const kinds = q.get("kind") ? new Set(q.get("kind").split(",")) : new Set(PERSONA_KINDS[persona] || PERSONA_KINDS.new);
+  return {
+    q: q.get("q") || "", persona, kinds, topic: q.get("topic") || "", srcs: new Set((q.get("src") || "").split(",").filter(Boolean)),
+    conflict: q.get("conflict") === "1", issues: q.get("issues") === "1", thin: q.get("thin") === "1",
+    from: +q.get("from") || 0, to: +q.get("to") || 0, mashlib: new Set((q.get("mashlib") || "").split(",").filter(Boolean)),
+    old: q.get("old") === "1", kindExplicit: !!q.get("kind"),
+  };
+}
+function stateToHash(s) {
+  const p = new URLSearchParams();
+  if (s.q) p.set("q", s.q); if (s.persona !== "new") p.set("persona", s.persona);
+  if (s.kindExplicit) p.set("kind", [...s.kinds].join(",")); if (s.topic) p.set("topic", s.topic);
+  if (s.srcs.size) p.set("src", [...s.srcs].join(",")); if (s.conflict) p.set("conflict", "1"); if (s.issues) p.set("issues", "1"); if (s.thin) p.set("thin", "1");
+  if (s.from) p.set("from", s.from); if (s.to) p.set("to", s.to); if (s.mashlib.size) p.set("mashlib", [...s.mashlib].join(",")); if (s.old) p.set("old", "1");
+  return "#/search?" + p.toString();
+}
+
+function score(it, tokens, joinedQ) {
+  let total = 0;
+  for (const t of tokens) {
+    const vars = [t, t.replace(/s$/, "")].filter(x => x.length > 1);
+    let best = 0;
+    for (const x of vars) {
+      if (it._labels.includes(x)) best = Math.max(best, 60);
+      else if (it._labels.some(l => l.includes(x))) best = Math.max(best, 30);
+      if (it._title.includes(x)) best = Math.max(best, 25);
+      if (it._desc.includes(x)) best = Math.max(best, 10);
+      if (it._text.includes(x)) best = Math.max(best, 3);
+    }
+    if (!best) return 0; total += best;
+  }
+  if (joinedQ.length > 3 && it._joined.some(l => l === joinedQ)) total += 80;
+  return total + (it.kind === "concept" ? 1 : 0);
+}
+
+function passes(it, s, except) {
+  if (except !== "kind" && !s.kinds.has(it.kind)) return false;
+  if (except !== "topic" && s.topic && !it.topics.includes(s.topic)) return false;
+  if (except !== "src" && s.srcs.size && !it.source_types.some(x => s.srcs.has(x))) return false;
+  if (except !== "caveat") { if (s.conflict && !it.conflict) return false; if (s.issues && !it.n_issues) return false; if (s.thin && !it.thin) return false; }
+  if (except !== "year" && (s.from || s.to)) { if (!it.years.length) return false; if (s.from && it.years[1] < s.from) return false; if (s.to && it.years[0] > s.to) return false; }
+  if (except !== "mashlib" && s.mashlib.size && !it.mashlib.some(m => s.mashlib.has(String(m)))) return false;
+  if (!s.old && it.old_only) return false;
+  return true;
+}
+
+function runSearch(s) {
+  const X = userInit(), tokens = X.norm(s.q).split(" ").filter(Boolean), jq = X.norm(s.q).replace(/ /g, "");
+  const scored = X.items.map(it => ({ it, sc: tokens.length ? score(it, tokens, jq) : 1 + it.in.length })).filter(r => r.sc > 0);
+  return scored;
+}
+
+function userRoute(v, parts, hash) {
+  userInit();
+  if (parts[0] === "item") return viewItem(v, decodeURIComponent(parts.slice(1).join("/")), hash);
+  if (parts[0] === "search") return viewResults(v, hash);
+  return viewLanding(v);
+}
+
+const aiNotice = () => h("div", { class: "notice" }, h("b", {}, "AI-generated. "), "These pages are written by AI agents from public SolidOS sources and have not been checked by a human. Every claim links to its source file: check it before you rely on it.");
+
+function viewLanding(v) {
+  const X = userInit(), s = readState(location.hash), go = o => { location.hash = stateToHash({ ...s, ...o }); };
+  const inp = h("input", { class: "bigsearch", type: "search", placeholder: 'Try "delete a file", "mashlib", "sharing", "Your storage"', value: "" });
+  const submit = () => go({ q: inp.value.trim(), topic: "", kindExplicit: false });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  const persona = h("div", { class: "persona" }, "I am ", ...[["new", "new to SolidOS"], ["dev", "building on SolidOS"]].map(([k, label]) =>
+    h("label", {}, h("input", { type: "radio", name: "persona", value: k, checked: s.persona === k, onchange: () => { localStorage.setItem("persona", k); location.hash = "#/?persona=" + k; renderTiles(); } }), " " + label)));
+  const tiles = h("div", { class: "tiles" });
+  function renderTiles() {
+    const st = readState(location.hash.includes("persona") ? location.hash : "#/?persona=" + (localStorage.getItem("persona") || "new"));
+    const ORDER = ["SolidOSApps", "SolidStandard", "SolidServer", "CI", "Topics"];
+    tiles.replaceChildren(...[...D.taxonomy.roots].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(r => {
+      const n = X.N[r], c = X.items.filter(i => i.topics.includes(r) && st.kinds.has(i.kind) && !i.old_only).length;
+      return h("a", { class: "tile", href: stateToHash({ ...st, topic: r, q: "", kindExplicit: false }) }, h("b", {}, n.label), h("span", { class: "muted" }, n.def || ""), h("span", { class: "chip" }, c + " pages"));
+    }));
+  }
+  renderTiles();
+  const popular = X.items.filter(i => i.kind === "concept").sort((a, b) => b.in.length - a.in.length).slice(0, 10);
+  v.append(h("div", { class: "content" }, aiNotice(),
+    h("div", { class: "hero" }, h("h2", {}, "Find your way around SolidOS"),
+      h("p", { class: "muted" }, "Search the concepts, overviews, meeting digests and FAQ built from the SolidOS docs, releases, blog posts and team notes. Old names are understood: \"Your storage\" finds the Storage menu item."),
+      persona, h("div", { class: "searchrow" }, inp, h("button", { class: "primary", onclick: submit }, "Search"))),
+    h("h3", {}, "Start from a topic"), tiles,
+    h("h3", {}, "Most connected concepts"), h("div", {}, ...popular.map(p => h("a", { class: "chip", href: "#/item/" + p.id }, p.title))),
+    h("h3", {}, "Common questions"), h("div", {}, ...X.items.filter(i => i.kind === "faq").map(f => h("div", {}, h("a", { href: "#/item/" + f.id }, f.title))))));
+  inp.focus();
+}
+
+function viewResults(v, hash) {
+  const X = userInit(), s = readState(hash), set = o => { location.hash = stateToHash({ ...s, ...o }); };
+  const scored = runSearch(s);
+  const res = scored.filter(r => passes(r.it, s)).sort((a, b) => b.sc - a.sc || a.it.title.localeCompare(b.it.title));
+  const hiddenOld = scored.filter(r => r.it.old_only && passes({ ...r.it, old_only: false }, s)).length;
+  const q = h("input", { type: "search", class: "bigsearch", value: s.q, placeholder: "Search…" });
+  q.addEventListener("keydown", e => { if (e.key === "Enter") set({ q: q.value.trim() }); });
+  const persona = h("select", { onchange: e => { localStorage.setItem("persona", e.target.value); set({ persona: e.target.value, kinds: new Set(PERSONA_KINDS[e.target.value]), kindExplicit: false }); } },
+    h("option", { value: "new", selected: s.persona === "new" }, "New to SolidOS"), h("option", { value: "dev", selected: s.persona === "dev" }, "Building on SolidOS"));
+  const oldToggle = h("label", { class: "oldtoggle" }, h("input", { type: "checkbox", checked: s.old, onchange: e => set({ old: e.target.checked }) }), " Also show old interface");
+  const top = h("div", { class: "searchbar" }, q, h("button", { class: "primary", onclick: () => set({ q: q.value.trim() }) }, "Search"), persona, oldToggle);
+
+  const facetCount = (except, test) => scored.filter(r => passes(r.it, s, except) && test(r.it)).length;
+  const group = (title, ...kids) => h("details", { class: "fgroup", open: true }, h("summary", {}, title), ...kids);
+  const check = (label, n, checked, on) => h("label", { class: "fopt" + (n === 0 && !checked ? " zero" : "") }, h("input", { type: "checkbox", checked, onchange: e => on(e.target.checked) }), " " + label, h("span", { class: "n" }, n));
+
+  // topic tree
+  const cnt = id => facetCount("topic", i => i.topics.includes(id));
+  function topicNode(id, depth) {
+    const n = X.N[id], c = cnt(id); if (!c && s.topic !== id) return null;
+    const kids = n.children.map(k => topicNode(k, depth + 1)).filter(Boolean);
+    const open = depth < 1 || (s.topic && X.items.some(i => i.topics.includes(s.topic)) && isAnc(id, s.topic));
+    const row = h("div", { class: "tnode" + (s.topic === id ? " on" : "") }, h("a", { href: stateToHash({ ...s, topic: s.topic === id ? "" : id }) }, n.label), h("span", { class: "n" }, c));
+    if (!kids.length) return h("div", {}, row);
+    return h("details", { open }, h("summary", {}, row), h("div", { class: "tkids" }, ...kids));
+  }
+  function isAnc(a, d) { let c = d; const seen = new Set(); while (c && !seen.has(c)) { if (c === a) return true; seen.add(c); c = (X.N[c] || {}).parents && X.N[c].parents[0]; } return false; }
+  const kindTotals = k => facetCount("kind", i => i.kind === k);
+  const facets = h("aside", { class: "facets" },
+    group("Topic", s.topic ? h("div", {}, h("a", { href: stateToHash({ ...s, topic: "" }) }, "× clear topic")) : null, ...D.taxonomy.roots.map(r => topicNode(r, 0))),
+    group("Kind of page", ...["concept", "faq", "overview", "digest"].map(k => check(KIND_LABEL[k], kindTotals(k), s.kinds.has(k), on => { const kk = new Set(s.kinds); on ? kk.add(k) : kk.delete(k); set({ kinds: kk, kindExplicit: true }); }))),
+    group("Caveats", check("Conflict recorded", facetCount("caveat", i => i.conflict), s.conflict, on => set({ conflict: on })),
+      check("Open items (may be related)", facetCount("caveat", i => i.n_issues > 0), s.issues, on => set({ issues: on })),
+      check("Thinly sourced", facetCount("caveat", i => i.thin), s.thin, on => set({ thin: on }))),
+    group("Source type", ...Object.keys(SRC_LABEL).map(k => check(SRC_LABEL[k], facetCount("src", i => i.source_types.includes(k)), s.srcs.has(k), on => { const ss = new Set(s.srcs); on ? ss.add(k) : ss.delete(k); set({ srcs: ss }); }))),
+    group("Period (overviews and digests)", h("div", { class: "yr" },
+      ...[["from", "From"], ["to", "To"]].map(([k, l]) => h("label", {}, l + " ", h("select", { onchange: e => set({ [k]: +e.target.value }) }, h("option", { value: 0 }, "any"),
+        ...Array.from({ length: X.maxYear - X.minYear + 1 }, (_, i) => X.minYear + i).map(y => h("option", { value: y, selected: s[k] === y }, y))))))),
+    group("mashlib line (overviews and digests)", ...[1, 2, 3].map(m => check(`mashlib ${m}.x`, facetCount("mashlib", i => i.mashlib.includes(m)), s.mashlib.has(String(m)), on => { const mm = new Set(s.mashlib); on ? mm.add(String(m)) : mm.delete(String(m)); set({ mashlib: mm }); }))));
+
+  const list = h("div", { class: "results" });
+  const active = [s.q && `"${s.q}"`, s.topic && X.N[s.topic].label].filter(Boolean).join(" in ");
+  list.append(h("div", { class: "muted" }, `${res.length} result${res.length === 1 ? "" : "s"}${active ? " for " + active : ""}`,
+    hiddenOld ? h("span", {}, " · ", h("a", { href: "#", onclick: e => { e.preventDefault(); set({ old: true }); } }, `${hiddenOld} more about the old interface only`)) : null));
+  const qn = X.norm(s.q);
+  for (const { it } of res.slice(0, 100)) {
+    const aka = it.labels.slice(1).filter(l => !qn || X.norm(l).includes(qn.split(" ")[0])).slice(0, 4);
+    const iface = it.n_new && it.n_old ? "new + old interface" : it.n_new ? "new interface" : it.n_old ? "old interface" : "";
+    list.append(h("a", { class: "rcard", href: "#/item/" + it.id },
+      h("div", {}, h("b", {}, it.title), " ", h("span", { class: "tag k-" + it.kind }, KIND_LABEL[it.kind]), iface ? h("span", { class: "tag i" }, iface) : null,
+        it.conflict ? h("span", { class: "tag warnb" }, "conflict recorded") : null, it.n_issues ? h("span", { class: "tag warnb" }, `${it.n_issues} open item${it.n_issues > 1 ? "s" : ""} (may be related)`) : null,
+        it.thin ? h("span", { class: "tag" }, "few sources") : null),
+      h("div", { class: "muted" }, it.description || it.snippet),
+      aka.length ? h("div", { class: "muted" }, "also known as: " + aka.join(", ")) : null));
+  }
+  if (res.length > 100) list.append(h("p", { class: "muted" }, "Showing the first 100. Narrow the search with the filters."));
+  if (!res.length) list.append(h("p", {}, "Nothing found. Try another spelling (hyphen, space or joined words all work), clear a filter, or ", h("a", { href: "#/" }, "start from a topic"), "."));
+  v.append(h("div", { class: "content wide" }, aiNotice(), top, h("div", { class: "resgrid" }, facets, list)));
+}
+
+/* ---- item page ---- */
+function uInline(text, item) {
+  const X = userInit(); let s = esc(text);
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\[src: ([^\]]+)\]/g, (_, list) => list.split(/[,;]\s*/).map(p => `<a class="src" href="${blob(p.trim())}" target="_blank" rel="noopener" title="${p.trim()}">src</a>`).join(" "));
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+    if (/^https?:/.test(u)) return `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+    const path = u.split("#")[0]; const dir = item.path.split("/").slice(0, -1);
+    const resolved = []; for (const seg of [...dir, ...path.split("/")]) { if (seg === "..") resolved.pop(); else if (seg !== ".") resolved.push(seg); }
+    const id = X.byPath[resolved.join("/")];
+    return id && !path.endsWith("faq.md") ? `<a href="#/item/${id}">${t}</a>` : `<a href="${blob(resolved.join("/"))}" target="_blank" rel="noopener">${t}</a>`;
+  });
+  return s;
+}
+function renderBody(item, body) {
+  const root = h("div", { class: "md hide-old" }); const stack = [{ ul: null, indent: -1, li: null }]; let hideLevel = 0, oldCount = 0;
+  const tag = (el, text) => { if (/old interface/i.test(text) && !/new interface/i.test(text)) { el.classList.add("old"); oldCount++; } };
+  const lines = body.split("\n"); let i = 0;
+  const closeAll = () => { stack.length = 1; stack[0].ul = null; };
+  const add = el => { root.append(el); return el; };
+  while (i < lines.length) {
+    const raw = lines[i], hd = raw.match(/^(#{1,4}) (.*)$/), m = raw.match(/^(\s*)- (.*)$/);
+    if (hd) { closeAll(); const lvl = hd[1].length; if (lvl === 1) { i++; continue; }
+      if (hideLevel && lvl <= hideLevel) hideLevel = 0;
+      const el = h("h" + Math.min(lvl, 4)); el.innerHTML = uInline(hd[2], item);
+      if (/old interface/i.test(hd[2]) && !/new interface/i.test(hd[2])) { hideLevel = lvl; }
+      if (hideLevel) { el.classList.add("old"); oldCount++; } add(el); i++; continue; }
+    if (raw.startsWith("|")) { closeAll(); const rows = []; while (i < lines.length && lines[i].startsWith("|")) { rows.push(lines[i]); i++; }
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()); const tb = h("table"); const dataRows = rows.filter((r, k) => k !== 1);
+      dataRows.forEach((r, k) => { const tr = h("tr"); cells(r).forEach(c => { const td = h(k === 0 ? "th" : "td"); td.innerHTML = uInline(c, item); tr.append(td); }); tb.append(tr); });
+      if (hideLevel) tb.classList.add("old"); add(tb); continue; }
+    if (m) { const ind = m[1].length;
+      while (stack.length > 1 && stack[stack.length - 1].indent > ind) stack.pop();
+      let top = stack[stack.length - 1];
+      if (!top.ul || top.indent < ind) { const ul = h("ul"); (top.li || root).append(ul); top = { ul, indent: ind, li: null }; stack.push(top); }
+      const li = h("li"); li.innerHTML = uInline(m[2], item); top.ul.append(li); top.li = li;
+      if (hideLevel) li.classList.add("old"); else tag(li, m[2]); i++; continue; }
+    if (!raw.trim()) { closeAll(); i++; continue; }
+    closeAll(); const p = h("p"); p.innerHTML = uInline(raw.trim(), item); if (hideLevel) p.classList.add("old"); else tag(p, raw); add(p); i++;
+  }
+  return { root, oldCount };
+}
+async function viewItem(v, id, hash) {
+  const X = userInit(), it = X.byId[id];
+  if (!it) { v.append(h("div", { class: "content" }, h("p", {}, "Page not found. "), h("a", { href: "#/" }, "Back to search"))); return; }
+  if (!BODIES.p) { try { BODIES.p = await (await fetch("data/bodies.json")).json(); } catch (e) { BODIES.p = {}; } }
+  if (location.hash.indexOf("#/item/") !== 0) return;
+  const node = X.N[it.concept], back = h("a", { href: "#", onclick: e => { e.preventDefault(); history.length > 1 ? history.back() : (location.hash = "#/"); } }, "← back");
+  const link = i => h("a", { class: "chip", href: "#/item/" + i.id }, i.title);
+  const conceptChip = cid => X.byConcept[cid] ? link(X.byConcept[cid]) : null;
+  const { root, oldCount } = renderBody(it, BODIES.p[it.id] || "");
+  const oldBox = oldCount ? h("label", { class: "oldtoggle" }, h("input", { type: "checkbox", onchange: e => root.classList.toggle("hide-old", !e.target.checked) }), ` Show ${oldCount} old-interface statement${oldCount > 1 ? "s" : ""} (hidden by default)`) : null;
+  const faqs = X.items.filter(f => f.kind === "faq" && f.out.includes(it.id));
+  const rel = [];
+  if (node) {
+    const par = node.parents.map(conceptChip).filter(Boolean), kids = node.children.map(conceptChip).filter(Boolean);
+    if (par.length) rel.push(h("div", { class: "h3" }, "Part of"), h("div", {}, ...par));
+    if (kids.length) rel.push(h("div", { class: "h3" }, "Includes"), h("div", {}, ...kids));
+  }
+  const outs = it.out.map(o => X.byId[o]).filter(Boolean), ins = it.in.map(o => X.byId[o]).filter(i => i && i.kind !== "faq");
+  if (outs.length) rel.push(h("div", { class: "h3" }, "This page links to"), h("div", {}, ...outs.map(link)));
+  if (ins.length) rel.push(h("div", { class: "h3" }, `Linked from (${ins.length})`), h("div", {}, ...ins.slice(0, 30).map(link)));
+  if (faqs.length) rel.push(h("div", { class: "h3" }, "Related questions"), h("div", {}, ...faqs.map(link)));
+  const srcGroups = {}; it.sources.forEach(s => (srcGroups[s.split("/")[1]] = srcGroups[s.split("/")[1]] || []).push(s));
+  const caveats = [];
+  if (it.conflict) caveats.push(h("p", {}, h("b", {}, "Conflict recorded: "), "sources disagree on this page. See the Conflicts section below."));
+  if (it.thin) caveats.push(h("p", {}, h("b", {}, "Thinly sourced: "), "this page rests on few source files."));
+  if (it.issues.length) caveats.push(h("details", {}, h("summary", {}, h("b", {}, `${it.issues.length} open item${it.issues.length > 1 ? "s" : ""} that may be related`), " (matched by name, not verified)"),
+    h("ul", {}, ...it.issues.map(x => { const li = h("li"); li.innerHTML = uInline(x, { path: "wiki/known-issues.md" }); return li; }))));
+  v.append(h("div", { class: "content item" }, aiNotice(), back,
+    h("div", { class: "itemgrid" },
+      h("article", {}, h("h2", {}, it.title), h("div", {}, h("span", { class: "tag k-" + it.kind }, KIND_LABEL[it.kind]),
+        it.n_new ? h("span", { class: "tag i" }, "mentions new interface") : null, it.n_old ? h("span", { class: "tag i" }, "mentions old interface") : null),
+        it.description ? h("p", { class: "lead" }, it.description) : null,
+        it.labels.length > 1 ? h("div", {}, h("span", { class: "muted" }, "Also known as: "), ...it.labels.slice(1).map(l => h("span", { class: "chip" }, l))) : null,
+        caveats.length ? h("div", { class: "caveat" }, ...caveats) : null, oldBox, root,
+        h("p", { class: "muted" }, h("a", { href: blob(it.path), target: "_blank", rel: "noopener" }, "View this page on GitHub"))),
+      h("aside", { class: "relpanel" }, h("div", { class: "h3", style: "margin-top:0" }, "Related"), ...rel,
+        h("div", { class: "h3" }, "Sources (" + it.sources.length + ")"),
+        ...Object.entries(srcGroups).map(([k, arr]) => h("details", {}, h("summary", {}, `${SRC_LABEL[k] || k} (${arr.length})`), ...arr.slice(0, 60).map(p => h("div", {}, h("a", { href: blob(p), target: "_blank", rel: "noopener" }, p.split("/").slice(2).join("/") || p))))))
+    )));
+}
+
 /* ---------- boot ---------- */
 async function boot() {
   try {
-    for (const k of ["meta", "taxonomy", "vocabulary", "sources", "findings", "glossary", "wiki"]) {
+    for (const k of ["meta", "taxonomy", "vocabulary", "sources", "findings", "glossary", "wiki", "user"]) {
       const r = await fetch(`data/${k}.json`); if (!r.ok) throw new Error(`${k}.json: ${r.status}`); D[k] = await r.json();
     }
   } catch (e) { $("#view").replaceChildren(h("p", { class: "pad warn" }, "Could not load data: " + e.message + ". Run scripts/build_site_data.py and serve site/ over HTTP.")); return; }
@@ -324,6 +593,7 @@ async function boot() {
   $("#wfm").href = blob("docs/workflow-maintainers.md");
   $("#wfa").href = blob("docs/workflow-sketch.md");
   $("#built").textContent = `${Object.keys(D.taxonomy.nodes).length} concepts · ${D.sources.sources.length} sources`;
+  document.body.dataset.mode = "user";
   addEventListener("hashchange", route); route();
 }
 boot();

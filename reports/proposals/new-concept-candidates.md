@@ -26,7 +26,7 @@ Local drafts only. No PR was opened and nothing was committed. Under AGENTS.md s
 | Signed chat messages | `tax:ChatPane` | raw/meetings/2023_04_12.md, raw/meetings/2023_05_10.md, raw/meetings/2023_05_24.md, raw/meetings/2023_12_06.md |
 | Data islands | `tax:Resource` (or none) | raw/meetings/2022_08_31.md, raw/meetings/2023_01_25.md |
 | GSS (a server; expansion not stated) | `tax:SolidServer` | raw/meetings/2026_06_10.md, raw/meetings/2026_11_18.md, raw/meetings/2026_12_16.md |
-| Storybook (or an altLabel of Design system; "Stroybook" is a typo altLabel today) | `tax:DesignSystem` | raw/docs/solid-ui/README.md, raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html |
+| Storybook (already an altLabel of Design system since the typo "Stroybook" was corrected; a concept only if it needs its own page) | `tax:DesignSystem` | raw/docs/solid-ui/README.md, raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html |
 | Solid Symposium (events) | none obvious | raw/meetings/2026_11_04.md, raw/meetings/2026_11_25.md, raw/meetings/2026_12_16.md |
 
 ## Weak (one source or probably out of scope)

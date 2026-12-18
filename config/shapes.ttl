@@ -88,6 +88,37 @@ shape:ConceptShape a sh:NodeShape ;
         BIND (STR(?l2) AS ?b)
       }
     """ ;
+  ] ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:prefixes shape: ;
+    sh:severity sh:Violation ;
+    sh:message "Text of {?p} ends with a language tag inside the string ({?text}). Write the tag outside the quotes, for example \"text\"@en, not \"text@en\"." ;
+    sh:select """
+      SELECT $this ?p ?text
+      WHERE {
+        $this ?p ?v .
+        FILTER (?p IN (skos:prefLabel, skos:altLabel, skos:definition, skos:scopeNote, skos:note))
+        FILTER (isLiteral(?v))
+        FILTER REGEX(STR(?v), "@[A-Za-z]{2,3}(-[A-Za-z0-9]+)* *$")
+        BIND (STR(?v) AS ?text)
+      }
+    """ ;
+  ] ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:prefixes shape: ;
+    sh:severity sh:Violation ;
+    sh:message "Text of {?p} has no language tag ({?text}). Add one outside the quotes, for example \"text\"@en." ;
+    sh:select """
+      SELECT $this ?p ?text
+      WHERE {
+        $this ?p ?v .
+        FILTER (?p IN (skos:prefLabel, skos:altLabel, skos:definition, skos:scopeNote, skos:note))
+        FILTER (isLiteral(?v) && LANG(?v) = "")
+        BIND (STR(?v) AS ?text)
+      }
+    """ ;
   ] .
 
 # Prefixes used by the SPARQL constraints above.

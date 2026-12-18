@@ -24,7 +24,7 @@ A pane is a UI component that can be registered in solid-panes and displays data
 
 ## Names
 
-Pane (prefLabel). altLabels: "View", "Data pane", "soldios pane" (taxonomy). The legacy guide calls panes "views" (old interface, legacy guide) [src: raw/docs/solid-panes/README.md]. Bare "view" is too generic to mean a pane on its own.
+Pane (prefLabel). altLabels: "View", "Data pane", "solidos pane" (taxonomy). The legacy guide calls panes "views" (old interface, legacy guide) [src: raw/docs/solid-panes/README.md]. Bare "view" is too generic to mean a pane on its own.
 
 ## What the sources say
 

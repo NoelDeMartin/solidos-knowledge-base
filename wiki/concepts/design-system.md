@@ -27,7 +27,7 @@ The shared visual language and primitive styles of SolidOS, implemented as reusa
 
 ## Names
 
-Preferred label "Design system"; alternative labels "design-system", "Primitive styles", "Stroybook". "Stroybook" has no hit in the raw files; sources write "Storybook" (the tool that documents the components) [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
+Preferred label "Design system"; alternative labels "design-system", "Primitive styles", "Storybook". Sources use "Storybook" for the tool that documents the components [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
 
 ## What the sources say
 

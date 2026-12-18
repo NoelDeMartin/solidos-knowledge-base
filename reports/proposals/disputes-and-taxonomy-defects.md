@@ -4,6 +4,8 @@ Local drafts only. No PR was opened and nothing was committed; no page was set t
 
 ## Definitions that sources do not fully support (candidates for `wiki-dispute`)
 
+Decision (maintainer, 2026-12-18): the definitions below stay as they are; no dispute PRs will be opened for them. The pages keep citing what the sources say, with the narrower or newer wording stated inline.
+
 | Concept | Taxonomy says | Sources say |
 |---|---|---|
 | FileExplorer | tree on the left, pane on the right | only a long-term target (raw/meetings/2026_08_19.md); intermediate design documented |
@@ -34,8 +36,8 @@ Local drafts only. No PR was opened and nothing was committed; no page was set t
 
 ## Defects in `config/taxonomy.ttl` (report only, not fixed)
 
-1. AccessControl: altLabel `" Access Control Policy Language"` has a leading space, and its definition literal is `"The access control policy standard.@en"` (the `@en` is inside the string, so it has no language tag).
-2. DesignSystem altLabel "Stroybook" and Pane altLabel "soldios pane" look like typos; no raw file uses either spelling.
+1. RESOLVED by the maintainer on 2026-12-18 (items 1 and 2): AccessControl: altLabel `" Access Control Policy Language"` has a leading space, and its definition literal is `"The access control policy standard.@en"` (the `@en` is inside the string, so it has no language tag).
+2. (resolved, see 1) DesignSystem altLabel "Stroybook" is now "Storybook" and Pane altLabel "soldios pane" is now "solidos pane".
 3. Labels with no support in the raw files: "Solid Desktop App", "SolidOS Desktop App", "Word pane", "docx pane", "Page chrome", "File tree" (exact), "Pane selection" (exact), "solidos-toolkit" (exact), "Staging branch workflow" (exact), "Pod server", "Tool index".
 4. Structure: Navigation sits under Topics, which is defined as work and ideas, but the sources describe product chrome (raw/docs/solid-panes/docs/navigation-design.md). ProfileHeading sits under ProfilePane but the heading is shared by profile, social and storage panes (raw/meetings/2026_10_14.md). Dashboard sits under Pane while the sources call it a page or start view.
 5. Shared labels "mashlib" (Mashlib, SolidOS) and "Storage" (Pod, StorageMenuItem) are disambiguated by scope notes. Writers marked these uses as uncertain: "mashlib is used as the Databrowser" (raw/docs/mashlib/README.md, tagged SolidOS); "Storage view" in raw/meetings/2026_06_24.md and "multiple storages" menu items in raw/meetings/2026_08_19.md (tagged StorageMenuItem); "SolidOS 3.0.0" tied to mashlib v3.0.0 by date; "Mashlib browse.html" (raw/meetings/2026_11_18.md).

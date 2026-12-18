@@ -14,7 +14,7 @@ Terms of the SolidOS taxonomy with their alternative labels and old names. Each 
 - **[Dashboard](concepts/dashboard.md)** (also: Dashboard pane, Your stuff, dash board): Start view of the databrowser that designers rank among their priorities; its design is not part of the NLnet grant.
 - **[Data-Kitchen](concepts/data-kitchen.md)** (also: Data Kitchen, DataKitchen, SolidOS Data-Kitchen): Flavour of SolidOS that is a stand-alone desktop app which imports mashlib.js.
 - **[Delete](concepts/delete.md)** (also: Delete action, Delete resource): Action that removes a resource or container; in 2026-12 it moved out of the Under the hood pane into the three-dot menu with a single "cannot be undone" confirmation.
-- **[Design system](concepts/design-system.md)** (also: Primitive styles, Stroybook, design-system): Shared visual language and primitive styles for SolidOS, imported into mashlib from solid-ui in v3.0.0.
+- **[Design system](concepts/design-system.md)** (also: Primitive styles, Storybook, design-system): Shared visual language and primitive styles for SolidOS, imported into mashlib from solid-ui in v3.0.0.
 - **[Dynamic panes](concepts/dynamic-panes.md)** (also: Dynamic pane loading, Plug-and-play panes, dynamic-panes, dynamically loaded panes): Idea that panes are loaded dynamically by user preference instead of being bundled; the current pane registry is judged sufficient for now.
 - **[Fetcher](concepts/fetcher.md)** (also: SolidOS fetcher, fetcher.webOperation): Authenticated fetching inside the stack; stack code should use fetcher.webOperation() and not window.fetch or cross-fetch directly.
 - **[File explorer](concepts/file-explorer.md)**: SolidOS feature made of a tree on the left and, on the right, a pane that renders the selected item; rendered when the Storage menu item is clicked.
@@ -32,7 +32,7 @@ Terms of the SolidOS taxonomy with their alternative labels and old names. Each 
 - **[NLnet grant](concepts/nlnet-grant.md)** (also: NLnet, NLnet milestones, NLnet-grant): Grant that funds the 2025 and 2026 SolidOS work (layout, file explorer, RDF forms); the current grant runs to the end of March and the follow-up was not awarded.
 - **[Node Solid Server](concepts/nss.md)** (also: NSS, Node Solid Server (NSS), node-solid-server): An older Solid server released together with mashlib and still named in the SolidOS stack README.
 - **[Office pane](concepts/office-pane.md)** (also: Word pane, docx pane, office-pane): Planned dedicated pane for Word (.docx) rendering; whether it will exist is still a proposal.
-- **[Pane](concepts/pane.md)** (also: Data pane, View, soldios pane): UI component registered in solid-panes that displays data according to its type.
+- **[Pane](concepts/pane.md)** (also: Data pane, View, solidos pane): UI component registered in solid-panes that displays data according to its type.
 - **[Pane registry](concepts/pane-registry.md)** (also: pane-registry, paneRegistry): Index that holds all loaded panes, whether statically or dynamically loaded.
 - **[Pane selection](concepts/pane-selection.md)**: Choice of which pane renders the selected item; the sources document the pane-asks-whether-it-renders mechanism, not a fixed container-then-content-type rule.
 - **[Pin](concepts/pin.md)** (also: Pin to index, Pinning): Proposed action to pin files, containers and trackers into a public or private index.

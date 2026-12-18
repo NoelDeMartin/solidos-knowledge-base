@@ -30,7 +30,7 @@ tax:Pane a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:SolidOS ;
   skos:prefLabel "Pane"@en ;
-  skos:altLabel "View"@en, "Data pane"@en, "soldios pane"@en ;
+  skos:altLabel "View"@en, "Data pane"@en, "solidos pane"@en ;
   skos:definition "UI component that can be registered in the solid-panes and display data according to its type. Per the 2026-11-25 meeting summary, a pane's interface is a name, an icon, a label and a render function."@en .
 
 tax:Pod a skos:Concept ;
@@ -102,8 +102,8 @@ tax:AccessControl a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:SolidStandard ;
   skos:prefLabel "Access control"@en ;
-  skos:altLabel "ACP"@en, "Access control policy"@en, " Access Control Policy Language"@en ;
-  skos:definition "The access control policy standard.@en" ;
+  skos:altLabel "ACP"@en, "Access control policy"@en, "Access Control Policy Language"@en ;
+  skos:definition "The access control policy standard."@en ;
   dct:source <https://solid.github.io/authorization-panel/acp-specification/> .
 
 tax:FileActionsMenu a skos:Concept ;
@@ -249,7 +249,7 @@ tax:DesignSystem a skos:Concept ;
   skos:inScheme tax:SolidOSTaxonomy ;
   skos:broader tax:SolidUI ;
   skos:prefLabel "Design system"@en ;
-  skos:altLabel "design-system"@en, "Primitive styles"@en, "Stroybook"@en ;
+  skos:altLabel "design-system"@en, "Primitive styles"@en, "Storybook"@en ;
   skos:definition "Shared visual language and primitive styles for SolidOS. v3.0.0 of mashlib imported the design system and primitive styles from solid-ui."@en .
 
 tax:WebComponents a skos:Concept ;

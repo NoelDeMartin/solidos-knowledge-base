@@ -3,7 +3,7 @@ name: Deploy maintainer site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'config/**', 'wiki/glossary.md', 'wiki/concepts/**', 'reports/proposals/**', 'scripts/build_site_data.py', '.github/workflows/pages.yml']
+    paths: ['site/**', 'config/**', 'wiki/**', 'raw/**', 'reports/proposals/**', 'scripts/build_site_data.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

@@ -233,12 +233,60 @@ def glossary():
     return {"entries": entries}
 
 
+# ---- wiki overview -----------------------------------------------------------
+def fm_fields(text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return None
+    fm = m.group(1)
+    g = lambda k: (re.search(r"^%s:\s*(.*)$" % re.escape(k), fm, re.M) or [None, ""])[1].strip().strip('"')
+    return {"type": g("type"), "title": g("title"), "status": g("status"), "generated_by": re.search(r"^  by:\s*(.*)$", fm, re.M).group(1).strip() if re.search(r"^  by:", fm, re.M) else "",
+            "generated_at": re.search(r"^  at:\s*\"?([^\"\n]+)", fm, re.M).group(1) if re.search(r"^  at:", fm, re.M) else "",
+            "stale_after": g("stale_after"), "verified": bool(re.search(r"^verified:", fm, re.M)),
+            "sources": re.findall(r"resource:\s*(\S+)", fm)}
+
+
+def wiki():
+    import datetime, os
+    today = datetime.date.today().isoformat()
+    pages = []
+    for f in sorted((ROOT / "wiki").rglob("*.md")):
+        rel = f.relative_to(ROOT).as_posix()
+        text = f.read_text(encoding="utf-8")
+        d = fm_fields(text)
+        kind = ("concept" if "/concepts/" in rel else "analysis" if "/analyses/" in rel else "decision" if "/decisions/" in rel else "root")
+        if d is None:
+            pages.append({"path": rel, "kind": kind, "type": "(no frontmatter)", "status": "", "title": f.stem, "sources": 0, "verified": False, "stale": False})
+            continue
+        cited = []
+        for s in d["sources"]:
+            cited.append(os.path.normpath(os.path.join(os.path.dirname(rel), s)).replace("\\", "/"))
+        pages.append({"path": rel, "kind": kind, "type": d["type"] or "(bundle index)", "status": d["status"], "title": d["title"], "generated_by": d["generated_by"],
+                      "generated_at": d["generated_at"], "stale_after": d["stale_after"], "verified": d["verified"], "sources": len(cited), "cited": cited,
+                      "stale": bool(d["stale_after"] and d["stale_after"][:10] < today)})
+    # raw files
+    raw = []
+    for f in sorted((ROOT / "raw").rglob("*")):
+        if f.is_file() and not f.name.startswith(("_", ".")) and f.relative_to(ROOT).as_posix() != "raw/README.md":
+            rel = f.relative_to(ROOT).as_posix()
+            parts = rel.split("/")
+            raw.append({"path": rel, "folder": parts[1], "sub": parts[2] if len(parts) > 3 else "", "ext": f.suffix.lstrip(".") or "(none)", "bytes": f.stat().st_size})
+    cited_all = {c for p in pages for c in p.get("cited", [])}
+    for r in raw:
+        r["cited"] = r["path"] in cited_all
+    for p in pages:
+        p.pop("cited", None)
+    read = lambda n: (ROOT / "wiki" / n).read_text(encoding="utf-8") if (ROOT / "wiki" / n).exists() else ""
+    return {"generated": today, "pages": pages, "raw": raw, "known_issues": read("known-issues.md"), "log": read("log.md")}
+
+
 if __name__ == "__main__":
     write("taxonomy.json", taxonomy())
     write("vocabulary.json", vocabulary())
     write("sources.json", sources())
     write("findings.json", findings())
     write("glossary.json", glossary())
+    write("wiki.json", wiki())
     meta = {"repo": "SolidOS/knowledge-base", "branch": "main"}
     write("meta.json", meta)
     print("wrote", OUT)

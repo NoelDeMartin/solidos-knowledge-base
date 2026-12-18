@@ -23,6 +23,7 @@ const blob = p => `${GH()}/blob/${D.meta.branch}/${p}`;
 // inline markdown: `code`, [text](url), raw/... paths become links to GitHub
 function md(text) {
   let s = esc(text);
+  s = s.replace(/\*\*([^*]+)\*\*/g, (_, c) => `<b>${c}</b>`);
   s = s.replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${/^https?:/.test(u) ? u : blob("wiki/" + u)}" target="_blank" rel="noopener">${t}</a>`);
   s = s.replace(/(^|[\s(>])((?:raw|wiki|config)\/[\w./%-]+[\w/])/g, (_, p, u) => `${p}<a href="${blob(u)}" target="_blank" rel="noopener">${u}</a>`);
@@ -31,14 +32,16 @@ function md(text) {
 const mdEl = (tag, text, attrs) => { const e = h(tag, attrs); e.innerHTML = md(text); return e; };
 
 /* ---------- routing ---------- */
+const SUBTABS = { taxonomy: [["tree", "Tree"], ["findings", "Findings"], ["glossary", "Glossary"]], wiki: [["overview", "Overview"], ["known-issues", "Known issues"], ["log", "Log"]] };
 function route() {
   const [, sec = "vocabulary", sub = "", arg = ""] = (location.hash || "#/vocabulary").split("/");
   for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("on", a.dataset.s === sec);
-  const subnav = $("#subnav"); subnav.hidden = sec !== "taxonomy";
-  for (const a of subnav.querySelectorAll("a")) a.classList.toggle("on", a.dataset.t === (sub || "tree"));
+  const subnav = $("#subnav"), tabs = SUBTABS[sec]; subnav.hidden = !tabs;
+  if (tabs) { subnav.replaceChildren(...tabs.map(([k, label]) => h("a", { href: `#/${sec}/${k}`, class: k === (sub || tabs[0][0]) ? "on" : "" }, label))); }
   const v = $("#view"); v.replaceChildren();
   if (sec === "vocabulary") viewVocabulary(v);
   else if (sec === "sources") viewSources(v, sub);
+  else if (sec === "wiki") viewWiki(v, sub || "overview");
   else if (sec === "taxonomy") {
     if (sub === "findings") viewFindings(v);
     else if (sub === "glossary") viewGlossary(v);
@@ -92,7 +95,7 @@ function viewVocabulary(v) {
 function viewTree(v, initial) {
   const T = D.taxonomy, N = T.nodes, NS = "http://www.w3.org/2000/svg";
   const collapsed = new Set(); let sel = initial && N[initial] ? initial : null, hits = null;
-  const RH = 26, CW = 210, PAD = 24;
+  const RH = 30, CW = 250, PAD = 24;
   const q = h("input", { placeholder: "Search label, altLabel, definition…", style: "width:240px" });
   const bar = h("div", { class: "bar" }, q,
     h("button", { onclick: () => { collapsed.clear(); draw(); } }, "Expand all"),
@@ -123,8 +126,8 @@ function viewTree(v, initial) {
       const g = el("g", { class: "node " + (n.proposed ? "prop" : "cur") + (collapsed.has(id) ? " coll" : "") + (sel === id ? " sel" : "") + (hits && hits.has(id) ? " hit" : "") + (hits && !hits.has(id) ? " dim" : ""), transform: `translate(${X(p.d)},${Y(p.y)})` }, svg);
       const c = el("circle", { r: 6 }, g);
       c.addEventListener("click", e => { e.stopPropagation(); if (n.children.length) { collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); draw(); } });
-      const t = el("text", { x: 11, y: 4 }, g); t.textContent = n.label; t.addEventListener("click", () => select(id));
-      if (collapsed.has(id)) { const k = el("text", { x: 11 + n.label.length * 7.2 + 6, y: 4, class: "cnt" }, g); k.textContent = "+" + count(id); }
+      const t = el("text", { x: 11, y: 5 }, g); t.textContent = n.label; t.addEventListener("click", () => select(id));
+      if (collapsed.has(id)) { const k = el("text", { x: 11 + n.label.length * 8.4 + 6, y: 5, class: "cnt" }, g); k.textContent = "+" + count(id); }
     }
   }
   function chips(ids) { return ids.length ? ids.map(i => h("span", { class: "chip click", onclick: () => select(i) }, N[i].label)) : "—"; }
@@ -258,13 +261,68 @@ function viewSources(v) {
   renderCharts(); renderTable();
 }
 
+/* ---------- wiki ---------- */
+function miniMd(text) {
+  // headings, nested bullets (by indentation), paragraphs; inline via md()
+  const root = h("div", { class: "md" }); const stack = [{ ul: null, indent: -1 }]; let p = null;
+  const closeAll = () => { stack.length = 1; stack[0].ul = null; };
+  for (const raw of text.split("\n")) {
+    const m = raw.match(/^(\s*)- (.*)$/), hd = raw.match(/^(#{1,3}) (.*)$/);
+    if (hd) { closeAll(); root.append(mdEl("h" + hd[1].length, hd[2])); continue; }
+    if (m) {
+      const ind = m[1].length; while (stack.length > 1 && stack[stack.length - 1].indent >= ind + 1 && stack[stack.length - 1].indent > ind) stack.pop();
+      let top = stack[stack.length - 1];
+      if (!top.ul || top.indent < ind) { const ul = h("ul"); (top.li || root).append(ul); top = { ul, indent: ind, li: null }; stack.push(top); }
+      else if (top.indent > ind) { stack.pop(); top = stack[stack.length - 1]; }
+      const li = mdEl("li", m[2]); top.ul.append(li); top.li = li; continue;
+    }
+    if (!raw.trim()) { closeAll(); continue; }
+    closeAll(); root.append(mdEl("p", raw.trim()));
+  }
+  return root;
+}
+const AI_NOTICE = () => h("div", { class: "notice" }, h("b", {}, "AI-generated and AI-changed content. "),
+  "The wiki pages are written and updated by AI agents only. Pages are never marked verified by an agent, and ", h("b", {}, `${D.wiki.pages.filter(p => p.verified).length} of ${D.wiki.pages.length}`),
+  " pages carry a human verification. Treat everything here as a map into the cited raw sources, not as reviewed fact.");
+function viewWiki(v, sub) {
+  const W = D.wiki, c = h("div", { class: "content" }, AI_NOTICE());
+  if (sub === "known-issues") { c.append(h("div", { class: "card" }, h("p", { class: "muted" }, "Rendered from wiki/known-issues.md (", h("a", { href: blob("wiki/known-issues.md"), target: "_blank", rel: "noopener" }, "source"), ")."), miniMd(W.known_issues))); v.append(c); return; }
+  if (sub === "log") { c.append(h("div", { class: "card" }, h("p", { class: "muted" }, "Rendered from wiki/log.md, newest first (", h("a", { href: blob("wiki/log.md"), target: "_blank", rel: "noopener" }, "source"), ")."), miniMd(W.log))); v.append(c); return; }
+  const count = (arr, f) => { const m = {}; arr.forEach(x => { const k = f(x) || "(none)"; m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const bars = (title, entries, note) => { const max = Math.max(...entries.map(e => e[1]), 1), g = h("div", { class: "hbars" });
+    entries.forEach(([k, n]) => g.append(h("span", {}, k), h("span", { class: "b" }, h("i", { style: `width:${100 * n / max}%` })), h("span", {}, n)));
+    return h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, title), g, note ? h("p", { class: "muted" }, note) : null); };
+  const nIssues = (W.known_issues.match(/^- /gm) || []).length, nLog = (W.log.match(/^## /gm) || []).length;
+  const cited = W.raw.filter(r => r.cited).length;
+  c.append(h("div", { class: "card" }, h("h2", {}, "Wiki overview"), h("p", { class: "muted" }, `Built ${W.generated} from wiki/ and raw/.`),
+    h("div", { class: "stat" }, ...[[W.pages.length, "wiki pages"], [W.raw.length, "raw files"], [`${cited}/${W.raw.length}`, "raw files cited"], [nIssues, "known-issue items"], [nLog, "log dates"], [W.pages.filter(p => p.stale).length, "past stale_after"]].map(([n, l]) => h("div", {}, h("b", {}, n), l)))));
+  const cols = h("div", { class: "cols" });
+  cols.append(bars("Raw resources by type", count(W.raw, r => r.folder), "Top folder of raw/. Docs are repository READMEs, specs and guides; blog and meetings come from the project Pod."),
+    bars("Raw resources by format", count(W.raw, r => r.ext)),
+    bars("Meetings by year", count(W.raw.filter(r => r.folder === "meetings"), r => (r.path.match(/(\d{4})_/) || [])[1]).sort()),
+    bars("Docs by repository", count(W.raw.filter(r => r.folder === "docs"), r => r.path.split("/")[2])),
+    bars("Wiki pages by kind", count(W.pages, p => p.kind)),
+    bars("Wiki pages by type", count(W.pages, p => p.type), "The type frontmatter key; pages without frontmatter are the README, FAQ, glossary and known-issues files."),
+    bars("Wiki pages by status", count(W.pages, p => p.status || "(none)")),
+    bars("Written by", count(W.pages.filter(p => p.generated_by), p => p.generated_by)));
+  c.append(cols);
+  const cov = h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "Raw files cited by at least one page"), h("p", { class: "muted" }, "A raw file counts as cited when it is in the sources list of some wiki page."));
+  const g = h("table", {}, h("tr", {}, ...["Folder", "Files", "Cited", ""].map(x => h("th", {}, x))));
+  for (const [f, n] of count(W.raw, r => r.folder)) { const k = W.raw.filter(r => r.folder === f && r.cited).length;
+    g.append(h("tr", {}, h("td", {}, f), h("td", {}, n), h("td", {}, k), h("td", {}, h("span", { class: "meter" }, h("i", { style: `width:${100 * k / n}%` })), `${Math.round(100 * k / n)}%`))); }
+  cov.append(g); c.append(cov); v.append(c);
+}
+
 /* ---------- boot ---------- */
 async function boot() {
   try {
-    for (const k of ["meta", "taxonomy", "vocabulary", "sources", "findings", "glossary"]) {
+    for (const k of ["meta", "taxonomy", "vocabulary", "sources", "findings", "glossary", "wiki"]) {
       const r = await fetch(`data/${k}.json`); if (!r.ok) throw new Error(`${k}.json: ${r.status}`); D[k] = await r.json();
     }
   } catch (e) { $("#view").replaceChildren(h("p", { class: "pad warn" }, "Could not load data: " + e.message + ". Run scripts/build_site_data.py and serve site/ over HTTP.")); return; }
+  $("#guide").href = blob("docs/maintaining.md");
+  $("#wfm").href = blob("docs/workflow-maintainers.md");
+  $("#wfa").href = blob("docs/workflow-sketch.md");
   $("#built").textContent = `${Object.keys(D.taxonomy.nodes).length} concepts · ${D.sources.sources.length} sources`;
   addEventListener("hashchange", route); route();
 }

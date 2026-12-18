@@ -1,39 +1,68 @@
-# Release process
+---
+type: analysis
+title: Release process (2026 orchestrator and 2022 guideline)
+description: Two descriptions of how the SolidOS stack is released, the 2026 release orchestrator how-to and the 2022 manual dependency and release guideline, with their differences noted.
+sources:
+  - resource: ../../raw/docs/_manifest.csv
+  - resource: ../../raw/docs/solidos/RELEASE-HOWTO.md
+  - resource: ../../raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md
+  - resource: ../../raw/releases/mashlib.md
+generated:
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
+status: stable
+stale_after: 2027-06-01
+x-solidos-scope:
+  versions: "orchestrator how-to at solidos commit d881231 (2026-11-24); guideline at commit 6bc755e (2022-07-22); mashlib v3.1.2 is the latest release cited"
+  period: 2022-07/2026-11
+  interface: mixed
+---
 
-## Question
+# Release process (2026 orchestrator and 2022 guideline)
 
-How is the SolidOS package chain released, in which order, and what must be done beforehand?
+Two documents in the solidos repository describe releasing the stack. They come from different times and describe different mechanisms. Both are kept; this page does not decide which one is "the" process. Commits and dates: RELEASE-HOWTO.md at d881231, 2026-11-24; dependencies_and_release_guidelines.md at 6bc755e, 2022-07-22 [src: raw/docs/_manifest.csv]. Both files are labelled `status: current` in their headers [src: raw/docs/solidos/RELEASE-HOWTO.md; raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md].
 
-## Answer
+## A. The 2026 release orchestrator (RELEASE-HOWTO)
 
-Scope: `solidos` repository docs at the commits recorded in `raw/docs/_manifest.csv` (RELEASE-HOWTO last changed 2026-11-24; the dependency and release guidelines last changed 2022-07-22). Interface: not applicable (developer process). The two sources differ in age; where they differ, the newer release how-to describes the automated orchestrator and the 2022 guideline describes the manual checklist. Whether the 2022 `scripts/release` is still the one in use is not documented.
+`scripts/release-orchestrator.js`, driven by `.github/workflows/release.yml`, publishes the SolidOS package chain from a single manual Actions trigger (`workflow_dispatch`); the repo list and mode defaults live in `release.config.json` [src: raw/docs/solidos/RELEASE-HOWTO.md]. See [release orchestrator](../concepts/release-orchestrator.md).
 
-### Release orchestrator (current how-to)
+**Modes** [src: raw/docs/solidos/RELEASE-HOWTO.md]:
 
-- `scripts/release-orchestrator.js`, driven by `.github/workflows/release.yml`, "publishes the SolidOS package chain from a single manual Actions trigger" (`workflow_dispatch` only). Per-repo behaviour is configured in `release.config.json` and variant configs. [src: raw/docs/solidos/RELEASE-HOWTO.md]
-- **Modes:** `test` (prerelease to npm `@test`), `stable` (direct push to the target branch, orchestrator publishes), `stable-prepare-pr` (opens a release PR that a human merges, no publish) and `stable-publish` (PR that is auto-merged; each repo's `ci.yml` on `main` publishes `@latest`). Use `stable-publish` when `main` is protected. [src: raw/docs/solidos/RELEASE-HOWTO.md]
-- **`stable-publish` steps per repo:** fetch and fast-forward the target branch, create `release/<pkg>-<timestamp>`, `npm install` plus `afterInstall` steps (where released dependencies are pulled in), lock the installed dependency versions, test and build, patch-bump the version as `Release <v> [skip ci]`, push and open a PR (required), wait for the PR to merge, wait for `ci.yml` on the target HEAD, then poll npm up to 10 minutes for the new version. The orchestrator itself does not run `npm publish` in this mode. [src: raw/docs/solidos/RELEASE-HOWTO.md]
-- **Ordering:** mashlib is listed after solid-panes, and the orchestrator waits for `solid-panes@<version>` to appear on npm before it starts mashlib. [src: raw/docs/solidos/RELEASE-HOWTO.md]
-- **Write `@latest` explicitly in `afterInstall`:** a bare package name installs whatever `package.json` already pins, so an exact pin makes the command a no-op and the release ships the old dependency. [src: raw/docs/solidos/RELEASE-HOWTO.md]
-- **Branch hygiene:** `staging` is `main` plus a prerelease version, and `origin/main` must be an ancestor of `origin/staging`. Release changes never go to `main` directly; they go to a branch and then a PR. [src: raw/docs/solidos/RELEASE-HOWTO.md]
-- **Preconditions:** publishing is only allowed in GitHub Actions (a non-dry-run locally throws); a fine-grained token for the SolidOS organisation is stored as `GIT_PUSH_TOKEN`, plus `NPM_TOKEN`. Token values are not in the source. [src: raw/docs/solidos/RELEASE-HOWTO.md]
+| Mode | Who runs `npm publish` | npm tag |
+|---|---|---|
+| `test` | orchestrator | `test` |
+| `stable` (direct push to target) | orchestrator | `latest` |
+| `stable-prepare-pr` (PR, not auto-merged, no publish) | nobody | none |
+| `stable-publish` (PR, auto-merged) | each repo's `ci.yml` on `main` | `latest` |
 
-### Manual checklist (2022 guideline)
+**`stable-publish` in outline.** Per repo, in config order: switch to the target branch; create `release/<pkg>-<timestamp>`; `npm install` and the `afterInstall` steps (this is where released dependencies are pulled in); lock tested dependency versions; run tests and build; bump the patch version (commit `Release <v> [skip ci]`); push and open a PR (required); wait for the PR to merge (auto-merge, up to 20 min); wait for `ci.yml` on the target; poll npm for `name@version` (10 min). It never runs `npm publish` itself: each repository's `ci.yml` publishes `@latest` when a version bump lands on `main`, so only one publisher exists for `latest` [src: raw/docs/solidos/RELEASE-HOWTO.md]. `mashlib` is listed after `solid-panes`, and the orchestrator waits for `solid-panes@<version>` on npm before starting it [src: raw/docs/solidos/RELEASE-HOWTO.md].
 
-- In each repository to be released, upgrade dependencies with `npx npm-check-updates -u`, then make sure it builds and tests pass; `main` of each repository should be green in GitHub CI. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
-- **Build order (strict):** rdflib, solid-logic, solid-ui, activitystreams-pane, chat-pane, contacts-pane, folder-pane, issue-pane, meeting-pane, profile-pane, source-pane, solid-panes, mashlib, NSS, solidos. A change in solid-ui means all panes that use it must be upgraded, then solid-panes, and because solid-panes changes, mashlib changes too. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
-- A release script in the `solidos` repository upgrades all dependencies of all repos to major versions, so the dependency upgrade must be done beforehand. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
-- **Versioning:** Semantic Versioning; a new module starts at 1.0.0. `npm update` only applies safe updates, and only patch-level if dependencies use `~`; with `^` it also updates minors. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
-- **Node:** use `nvm use` (reads `.nvmrc`); once a year, after the even-numbered Node LTS release in April, update the Node version in each repo's CI (including `release.yml`) and `.nvmrc`. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
+**Branches.** `staging` is `main` plus a prerelease version, with the invariant that `origin/main` is an ancestor of `origin/staging`; release changes never go to `main` directly but via a branch and PR; `update-solidos-deps.yml` pins `dev` builds only on non-released branches (`main` and `release/*` are exempt) [src: raw/docs/solidos/RELEASE-HOWTO.md]. `stable-publish` never reads the source branch, so a fix that lives only on `staging` must be released through npm first and then pulled in by `afterInstall` [src: raw/docs/solidos/RELEASE-HOWTO.md]. See [staging branch workflow](../concepts/staging-branch-workflow.md) and [CI](../concepts/ci.md).
 
-### Per-repository notes
+**Details worth knowing** (all from the same file): write `@latest` explicitly in `afterInstall` when an upgrade is wanted, because a bare name is a no-op if `package.json` pins an exact version; for `stable` and `stable-publish` the dependencies named in `afterInstall` are rewritten to `^<installed>` and the lockfile refreshed in a commit `chore(release): lock tested dependency versions [skip ci]`; a published npm version cannot be overwritten, so fix forward; prereleases do not satisfy `^` ranges; locally only `--dry-run` is allowed, publishing runs only in GitHub Actions; tokens are `GIT_PUSH_TOKEN`, `GITHUB_TOKEN` and `NPM_TOKEN`; the document lists "known gotchas", among them that the pre-merge guard `ensureMainContainsStableChanges` is defined but never called [src: raw/docs/solidos/RELEASE-HOWTO.md].
 
-- solid-logic: change the version and push directly to main to trigger the npm release in CI. [src: raw/docs/solid-logic/README.md]
-- solid-panes and mashlib: mashlib pins `solid-panes` to an exact version, so the two release together. [src: raw/docs/solid-panes/docs/navigation-design.md]
-- Extra configs named `release.config.<variant>.json` can be selected at trigger time; their content is not ingested. [src: raw/docs/solidos/RELEASE-HOWTO.md]
+**Evidence the flow was used.** The mashlib GitHub releases list entries such as "Release: merge release/mashlib-202611231804 into main" for v3.1.2, published 2026-11-23, matching the `release/<pkg>-<timestamp>` branch pattern (inference from the naming; the releases file does not say the orchestrator produced them) [src: raw/releases/mashlib.md].
 
-## Evidence
+## B. The 2022 dependency and release guideline
 
-- `raw/docs/solidos/RELEASE-HOWTO.md`
-- `raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md`
-- `raw/docs/solid-logic/README.md`
+Written in 2022 (commit date 2022-07-22), it covers Node versions, dependency upgrades and a manual release checklist [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md].
+
+- **Node versions.** Use `nvm use` to match `.nvmrc`; upgrade the Node version once a year after the April even-numbered release becomes LTS, changing CI in each affected repo (including `release.yml` if present) and `.nvmrc`.
+- **Dependency upgrades.** Check with `npm outdated`, `npx npm-check-updates` or `npx npm-check`; `npm update` is safe for patch updates only when `package.json` uses tilde (`~`); with caret (`^`) minor updates also arrive. `npx npm-check-updates -u` also updates major versions. Run `npm audit` from time to time. Follow semantic versioning; start new modules at 1.0.0.
+- **Checklist upon release of a new stack.** In each repository run `npx npm-check-updates -u`, make sure it builds and tests pass, and that `main` is green in GitHub CI. Build in strict order because repositories depend on each other: rdflib, solid-logic, solid-ui, activitystreams-pane, chat-pane, contacts-pane, folder-pane, issue-pane, meeting-pane, profile-pane, source-pane, solid-panes, mashlib, NSS, solidos. A change in solid-ui means the dependent panes, then solid-panes, then mashlib must all change version.
+- A `scripts/release` script is mentioned, which "also updates ALL dependencies in ALL repos to major versions", so the checklist steps must be done beforehand.
+
+[src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
+
+## Differences (not reconciled)
+
+- **Mechanism.** 2022: manual per-repo checklist plus a release script. 2026: a manually triggered GitHub Actions workflow with four modes [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md; raw/docs/solidos/RELEASE-HOWTO.md].
+- **Dependency upgrades.** 2022: upgrade everything to major versions with `npm-check-updates -u` beforehand. 2026: `afterInstall` installs the named packages at `@latest` and locks the tested versions; major upgrades of all dependencies are not mentioned (not documented) [same sources].
+- **Ordering.** 2022: a fixed list of 15 items including rdflib, the individual pane repositories, NSS and solidos. 2026: the order is the `repos` array of the config, with an explicit wait for `solid-panes` before `mashlib`; the config example shows only solid-panes, and the full repo list is not in the document [same sources].
+- **Publisher.** 2022: not stated who runs `npm publish`. 2026: the orchestrator (`test`, `stable`) or each repo's CI (`stable-publish`).
+- **Node version policy** (yearly LTS update) appears only in the 2022 document; the 2026 document does not mention Node versions.
+- The 2022 document is not marked superseded in its header, and the 2026 document does not mention it. Which parts of the 2022 guideline still apply is not documented.
+
+## Related
+
+[release orchestrator](../concepts/release-orchestrator.md), [mashlib](../concepts/mashlib.md), [mashlib releases](mashlib-releases.md), [repositories](repositories.md), [contributing guidelines](contributing-guidelines.md).

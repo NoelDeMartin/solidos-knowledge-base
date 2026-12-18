@@ -1,50 +1,36 @@
 ---
 type: concept
 title: File explorer provider
-description: The file explorer provider is `solid-ui-file-explorer-provider`, beneath which the source pane is mounted so that it receives the shared store, resource URI and editor registration contract.
+description: solid-ui component under which the storage is mounted (via composeExplorer) so that provider and pane share the store, the resource URI and the editor registration.
 sources:
   - resource: ../../raw/docs/source-pane/README.md
-    id: source-pane-readme
   - resource: ../../raw/docs/solid-panes/docs/navigation-design.md
-    id: navigation-design
-  - resource: ../../raw/meetings/2026_09_02.md
-    id: 2026-09-02
-  - resource: ../../raw/meetings/2026_09_23.md
-    id: 2026-09-23
 generated:
-  by: agent/copilot
-  at: "2026-12-16T16:30:00+01:00"
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#FileExplorerProvider
-x-solidos-status: current
-x-solidos-scope:
-  versions: "not documented by the source"
-  interface: mixed
 ---
+
 # File explorer provider
 
-## Definition
-The source-pane README (mixed interface) names `solid-ui-file-explorer-provider`, beneath which the pane returned by the source pane is mounted (using `composeExplorer`) so that the provider and the editor card receive the shared store, resource URI and editor registration contract. [src: raw/docs/source-pane/README.md]
+A solid-ui component, `solid-ui-file-explorer-provider`, beneath which a pane is mounted using `composeExplorer`, so that provider and pane receive the shared store, the resource URI and the editor registration contract [src: raw/docs/source-pane/README.md]. Thin concept: only two raw files mention it.
 
-- **Not the same provider:** the source pane itself returns a headless `source-pane-source-provider` and loads `SourceEditorCard` only when Source is selected. [src: raw/docs/source-pane/README.md]
-- **Timing:** the editor waits for both the subscribed explorer context and the fetched content, either of which may arrive after its first render. [src: raw/docs/source-pane/README.md]
-- **Implementation note:** context accessors used by Lit lifecycle change checks must also be reactive properties. [src: raw/docs/source-pane/README.md]
+## Names
 
-- **Header rule (solid-panes docs):** `FileExplorerProvider` applies the file explorer header rule (`deriveExplorerHeader` / `explorerHeaderForPane`) and has its own unit test. See [Navigation in solid-panes](../analyses/navigation.md). [src: raw/docs/solid-panes/docs/navigation-design.md]
+Preferred label "File explorer provider"; alternative labels "solid-ui-file-explorer-provider", "composeExplorer". Both appear in the source-pane README. A "FileExplorerProvider" class also appears in solid-panes (new interface) [src: raw/docs/solid-panes/docs/navigation-design.md].
 
-Other uses of the provider and its relation to the 2026-11 file-explorer work: not documented.
+## What the sources say
 
-## Team meeting history (2021-2026)
-Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+- **Source pane.** It returns a headless `source-pane-source-provider` and loads the editor card only when Source is selected; the editor waits for both the subscribed explorer context and fetched content (new interface, source-pane README commit 2022-11-04, text describes later behaviour) [src: raw/docs/source-pane/README.md]. The README's commit date is older than the described provider behaviour, so the date of the integration is not documented.
+- **solid-panes.** `FileExplorerProvider` applies the file explorer header rule, deciding per provider whether the header shows; a unit test covers the provider (new interface, solid-panes commit 2026-11-15) [src: raw/docs/solid-panes/docs/navigation-design.md].
+- **Not documented.** How other panes use the provider, its API and its release history.
 
-- **2026-09-02:** the file explorer redesign uses web components with a provider/consumer pattern. [src: raw/meetings/2026_09_02.md]
-- **2026-09-23:** "providers" are root components for authentication and the store; lazy providers were suggested for later. [src: raw/meetings/2026_09_23.md]
+## History
 
-## Related concepts
-Broader: [File explorer](file-explorer.md).
-Also known as: solid-ui-file-explorer-provider (mixed interface); composeExplorer (mixed interface)
+No dated entries in the sources.
 
-## Source map
-- `raw/docs/source-pane/README.md` — The README says to mount the returned pane beneath solid-ui-file-explorer-provider using composeExplorer. [src: raw/docs/source-pane/README.md]
-- `raw/docs/solid-panes/docs/navigation-design.md` — Says `FileExplorerProvider` applies the explorer header rule. [src: raw/docs/solid-panes/docs/navigation-design.md]
+## Related
+
+[File explorer](file-explorer.md), [Source pane](source-pane.md), [solid-panes](solid-panes.md), [solid-ui](solid-ui.md), [navigation design](../analyses/navigation-design.md).

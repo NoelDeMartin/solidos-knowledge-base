@@ -1,48 +1,153 @@
-# NLnet grant milestones (2025-09 to 2026-11)
+---
+type: analysis
+title: NLnet grant milestones
+description: Milestone-by-milestone summary of the NLnet grant work on SolidOS as reported in the team's 2025 and 2026 milestone blog posts, with the grant's end date and follow-up status as the meeting notes state them.
+sources:
+  - resource: ../../raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html
+    id: milestone-1a
+  - resource: ../../raw/blog/2025/Milestone1b.html
+    id: milestone-1b
+  - resource: ../../raw/blog/2026/NLnetGrantMilestone1c.html
+    id: milestone-1c
+  - resource: ../../raw/blog/2026/NlnetGrantMilestone2d-.html
+    id: milestone-2d
+  - resource: ../../raw/blog/2026/NlnetGrantMilestone2eAnd2j.html
+    id: milestone-2e-2j
+  - resource: ../../raw/blog/2026/NLnet-Grant-Milestone2k.html
+    id: milestone-2k
+  - resource: ../../raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html
+    id: milestone-3m-3p
+  - resource: ../../raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html
+    id: milestone-3n-3o
+  - resource: ../../raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html
+    id: layout-file-explorer
+  - resource: ../../raw/meetings/2026_11_04.md
+  - resource: ../../raw/meetings/2026_12_16.md
+  - resource: ../../raw/meetings/2026_09_23.md
+  - resource: ../../raw/meetings/2026_11_25.md
+generated:
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
+status: stable
+stale_after: 2027-06-01
+x-solidos-scope:
+  versions: "mashlib 1.11.1 to 3.0.0 (as named in the milestone posts)"
+  period: 2025-09/2026-12
+  interface: mixed
+---
 
-## Question
+# NLnet grant milestones
 
-What did the NLnet-funded SolidOS modernization and redesign deliver, milestone by milestone, and which releases came out of it?
+This page summarises the milestone reports the SolidOS team published for the [NLnet grant](../concepts/nlnet-grant.md). The posts are blog posts on the team's public pod; their headers say `interface: not stated`, so interface scope is given per claim where the post says it, otherwise "not documented". Each post is dated by the year in its URL folder (2025 or 2026, section 11.1 of AGENTS.md); the month comes from the post body and does not contradict the folder year.
 
-## Answer
+## Milestone table
 
-Scope: nine project-pod blog posts written from 2025-09 to 2026-11 (`raw/blog/2025/`, `raw/blog/2026/`). Interface: milestones 1.a to 2.d describe the codebase (not a user interface); milestones 2.e onwards describe the **new interface** (redesign). The posts say SolidOS received the NLnet grant in September 2025 and that the project plan was later restructured. [src: raw/docs/project-pod/solidosUI.html] [src: raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html] [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html]
-
-### Milestone timeline
-
-| Milestone | Date of post | What was done | Releases named | Source |
+| Milestone id (as written) | Title in the post | URL folder year | Month named in post | Latest releases named in post |
 |---|---|---|---|---|
-| 1.a Backend update | 2025-09 | Node 18 sunset, everything on Node 20; all dependencies and vulnerabilities updated across about 13 repositories; `@inrupt/solid-client-authn-browser` upgraded from 1.17 to 3.1.0. | mashlib 1.11.1 | [src: raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html] |
-| 1.b Modernize code | 2025-11 | rdflib, solid-logic and solid-ui are no longer bundled inside mashlib (developers import them); mashlib bundle size from 5.67 MiB to 4.33 MiB; repositories build to `dist`; solid-logic and solid-ui ESM-first with UMD bundles; Babel, ESLint, TypeScript, Webpack and Jest configurations unified across 13 repositories; Node 18 dropped; rdflib, solid-logic and solid-ui became peer dependencies; unified GitHub Actions publishing; Dependabot merges on green builds. | mashlib 2.0.0 (major bump across 12 repositories) | [src: raw/blog/2025/Milestone1b.html] |
-| 2.d Requirements and CSS | 2026-01 | Requirements gathered (longevity via W3C standards, WCAG 2.2 accessibility, reusability, developer adoption in React/Vue/Svelte); CSS modules and Shadow DOM prototypes were rejected; panes consolidate CSS in dedicated style files and use an overall SolidOS theme that lives in mashlib for now; profile pane made WCAG 2.1 compliant with ARIA and an axe test library. | mashlib 2.1.0 (fix 2.1.2); profile-pane 3.0.0; rdflib 2.3.5 | [src: raw/blog/2026/NlnetGrantMilestone2d-.html] |
-| 2.e and 2.j Profile editor and address book | 2026-03 | Local RDF forms cleaned (`profileForm.ttl` split into `resumeForm.ttl` and `otherPreferencesForm.ttl`; contacts forms consolidated into `individualAndOrganizationForm.ttl`); inline CSS moved to files; profile editor uses the same card style as the profile view; address book redesigned without an RDF form; nickname and pronouns added to contacts-pane. | mashlib 2.1.5; profile-pane 3.1.4; contacts-pane 3.0.3; solid-ui 3.0.6 | [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html] |
-| 2.k Profile pane and editor | 2026-05 | Profile pane restructured to the updated design; editing for authenticated users temporarily moved away from RDF Forms; mobile support via media queries, container queries and `data-layout='mobile'` from the pane-registry layout configuration; 401/403 messages made friendlier. | profile-pane 3.2.1, folder-pane 3.1.0, source-pane 3.1.0, solid-ui 3.1.0, solid-panes 4.4.0, mashlib 2.2.0; then profile-pane 3.2.2, solid-ui 3.1.1, solid-panes 4.4.1, mashlib 2.2.1 | [src: raw/blog/2026/NLnet-Grant-Milestone2k.html] |
-| 1.c Consolidate RDF Forms | 2026-06 | After prototypes and talks with the community (including a knowledge transfer on web components at the Solid Symposium in May 2026), the team decided to keep RDF forms in solid-ui and rearchitect them as RDF-driven Solid Web Components. | none named | [src: raw/blog/2026/NLnetGrantMilestone1c.html] |
-| 3.m and 3.p Design system and Storybook | 2026-07 | Decision to migrate everything to Web Components built with Lit, with Web Awesome as a dependency; accessibility from the start; solid-ui moved from Webpack to Vite; the `solidos-toolkit` package and a reusable pane dev sandbox created; Storybook rebuilt as documentation and sandbox. | prerelease only | [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html] |
-| 3.n and 3.o Components in panes and theming | 2026-10 | New header, menu, combobox, dialog and photo-capture web components used in panes; theme CSS variables now live in the components in solid-ui (moving from mashlib); Lucide icons via `unplugin-icons`; old widgets kept for backward compatibility. Project plan restructured: the meeting, issue, chat and address book panes dropped from the grant scope to focus on the file explorer. | solid-ui 5.0.0 and 5.0.1; profile-pane 4.0.0; folder-pane 4.0.0; source-pane 4.0.0; solid-panes 5.0.0; mashlib 3.0.0 | [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html] |
-| Mashlib layout and file explorer | 2026-11 | Final mashlib layout (the collapsible left-side menu no longer exists); file explorer redesign across panes (below); address book redesign released outside the grant. | release link "will be added" | [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] |
+| 1.a | SolidOS Backend Update | 2025 | September 2025 | mashlib 1.11.1 [src: raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html] |
+| 1.b | SolidOS Modernize Code | 2025 | November 2025 | mashlib 2.0.0 [src: raw/blog/2025/Milestone1b.html] |
+| 1.c | Consolidate RDF Forms | 2026 | June 2026 | none named [src: raw/blog/2026/NLnetGrantMilestone1c.html] |
+| 2.d | Gather requirements, feasibility of technical solution, implementation in profile pane | 2026 | January 2026 | mashlib 2.1.0 (fix 2.1.2), profile-pane 3.0.0 [src: raw/blog/2026/NlnetGrantMilestone2d-.html] |
+| 2.e and 2.j | Refactor profile editor and address book | 2026 | March 2026 | mashlib 2.1.5, profile-pane 3.1.4, contacts-pane 3.0.3, solid-ui 3.0.6 [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html] |
+| 2.k | Refactor profile pane and profile editor | 2026 | May 2026 | mashlib 2.2.0 then 2.2.1, solid-panes 4.4.0 then 4.4.1 [src: raw/blog/2026/NLnet-Grant-Milestone2k.html] |
+| 3.m and 3.p | Design System Components and Storybook | 2026 | July 2026 | solid-ui prerelease only, no stable version [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html] |
+| 3.n and 3.o | Use Solid-UI components in other panes; theme system hosting | 2026 | October 2026 | mashlib 3.0.0, solid-ui 5.0.0 and 5.0.1, solid-panes 5.0.0, profile-pane 4.0.0, folder-pane 4.0.0, source-pane 4.0.0 [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html] |
+| (no id given) | Mashlib layout and File Explorer | 2026 | November 2026 | "The new release link will be added here" [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] |
 
-Also outside the grant (3.n and 3.o post): switching to a newer authentication library (mashlib v2.3.3), improving the profile design, moving to a staging development process, and orchestrating CI and CD. See [Release process](release-process.md). [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html]
+Note on 2.d: the post body says January 2026 while the file's `last_modified` header is 18 May 2026; the folder year (2026) agrees with both [src: raw/blog/2026/NlnetGrantMilestone2d-.html]. The date of publication is therefore not stated more precisely than the year.
 
-### New interface: layout and file explorer (2026-11)
+## Milestone 1.a (2025): backend update
 
-- **Layout:** the first commissioned design from early 2026 "wasn't doing SolidOS justice", with a hiccup between viewing one's own Pod and someone else's; the final layout replaces inline resource displays with a dedicated viewing area on the right-hand side where selected resources are shown from the top. The post shows the design for 2024, 2025 and 2026 on mobile. [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Complexity of the file explorer:** it spans several panes, the layout changed significantly, and "a Solid Pod is fundamentally different from the traditional file explorers" of conventional operating systems. See [File explorer](../concepts/file-explorer.md). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Folder pane (completed):** new layout, a file explorer header for all non-pane or container resources, a three-dot menu (and a mobile-aware one), mobile-friendly panes, "open in new tab", better access-denied message and a collapsible sidebar. In progress: updated pane and resource icons, delete and make public/private (type indexing) in the three-dot menu still to be discussed, search, drag and drop restored, add creator. See [Three-dot menu](../concepts/three-dot-menu.md). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Source pane:** new layout and a code editor with syntax highlighting done; JSON not working yet, error style and accessibility in progress. See [Source pane](../concepts/source-pane.md). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Sharing dialog:** reworked "from a pane into a standalone dialog" with general view, people with access and card structure done; the design for advanced access control (folder-only and contents-only permissions on containers, and how defaults are communicated) is still open. See [Sharing pane](../concepts/sharing-pane.md) and [Access control](../concepts/access-control.md). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Human-readable pane:** supported formats are Dokieli, HTML, plain text, PDF, MP4, Markdown, JSON and Word; fixes done for Dokieli, HTML, plain text, PDF, MP4, Markdown and JSON; in progress are a new PDF design, a Markdown extension, Word capabilities, accessibility, splitting each format into a web component, and nicer errors for MP4 Pod storage restrictions. See [Human-readable pane](../concepts/human-readable-pane.md). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Other panes:** RDFXML and N3 panes refreshed (currently view-only) using the code editor; data content, internal ("Under the Hood") and default ("About") panes being made mobile friendly, possibly touched up or removed; pad, schedule and form panes: nothing done yet; image pane: slideshow fix and layout adjusted for the new layout and mobile, accessibility in progress. See [Image pane](../concepts/image-pane.md). [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Reusable web components created:** a CodeMirror-based code editor, an access control dialog, and an error state widget. [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **solid-logic extensions:** a directory "PeopleSearch" API that searches address book contacts and groups, FOAF friends and the shared catalog; a consolidated Resource Logic API (identify containers, storage roots, hidden resources, index documents and media types; load content with metadata such as content type, ETag, modification time and WAC-Allow; decide whether a resource can be edited or deleted); and a consolidated ACL Logic API that adopts Dokieli's new Web Access Control API where possible and extracts the previous ACL logic from solid-ui. [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
-- **Next:** finalize the design implementation, bug fixing, then documentation and community engagement; a user guide "will follow". [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]
+- Official start of the NLnet grant work is given as September 2025; development began in August [src: raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html].
+- Delivered: Node 18 to Node 20 across about 13 active repositories and CI/CD actions (issue #219); all dependencies updated and vulnerabilities fixed (issue #221); `@inrupt/solid-client-authn-browser` in solid-logic upgraded from 1.17 to 3.1.0 (issue #223) [src: raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html]. See [Authentication library](../concepts/authentication-library.md) and [solid-logic](../concepts/solid-logic.md).
+- Release: [Mashlib](../concepts/mashlib.md) 1.11.1, pulling in new releases of 12 underlying repositories [src: raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html].
 
-### Architecture description (milestone 1.b)
+## Milestone 1.b (2025): modernize code
 
-SolidOS is described as "a monolithic, plugin-based, semantic web application framework": mashlib is bundled into one build, each pane is a self-contained module exporting metadata and a render function, panes register through `solid-panes.register()`, and the UI is driven by the RDF type of the resource rather than URL routes. See [Pane](../concepts/pane.md) and [SolidOS repositories](repositories.md). [src: raw/blog/2025/Milestone1b.html]
+- Tracked in a single issue, #224 [src: raw/blog/2025/Milestone1b.html].
+- Decision: rdflib, solid-logic and solid-ui are no longer bundled inside Mashlib; developers import them explicitly. Mashlib bundle size fell from 5.67 MiB to 4.33 MiB [src: raw/blog/2025/Milestone1b.html].
+- Delivered: repositories build to `dist` instead of `lib`; solid-logic and solid-ui are ESM-first and still ship UMD bundles; Babel, ESLint, TypeScript and Webpack configurations unified across the 13 repositories; Node 18 dropped; rdflib, solid-logic and solid-ui moved to peerDependencies; unified GitHub Actions publishing; small fixes in activitystreams-pane, contacts-pane, folder-pane and meeting-pane [src: raw/blog/2025/Milestone1b.html].
+- Ideas for the future named in the post: shared org-level config packages, streamlined builds, automated Mashlib release orchestration [src: raw/blog/2025/Milestone1b.html]. See [Release orchestrator](../concepts/release-orchestrator.md).
+- Release: Mashlib 2.0.0, a major version bump across the 12 underlying repositories [src: raw/blog/2025/Milestone1b.html].
 
-## Evidence
+## Milestone 1.c (2026): consolidate RDF forms
 
-- `raw/blog/2025/NLnet-Grant-milestone-1a_Milestone1a.html`, `raw/blog/2025/Milestone1b.html`
-- `raw/blog/2026/NlnetGrantMilestone2d-.html`, `raw/blog/2026/NlnetGrantMilestone2eAnd2j.html`, `raw/blog/2026/NLnet-Grant-Milestone2k.html`, `raw/blog/2026/NLnetGrantMilestone1c.html`
-- `raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html`, `raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html`, `raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html`
+- Initial state: RDF Forms code lives in solid-ui and is used by all panes that use RDF Forms; the team had discussed separating it into its own repository since 2022 [src: raw/blog/2026/NLnetGrantMilestone1c.html]. See [RDF forms](../concepts/rdf-forms.md) and [solid-ui](../concepts/solid-ui.md).
+- Changes along the way: RDF forms were removed from profile-pane to accommodate the new design faster, with a possible return long term; usage in contacts-pane was consolidated [src: raw/blog/2026/NLnetGrantMilestone1c.html].
+- Decision: after prototypes, discussions and the May 2026 Solid Symposium exchanges (with PodOS and with an existing Web Components effort), the team decided to leave RDF forms in solid-ui and re-architect them as RDF-driven Solid [Web Components](../concepts/web-components.md) rather than extract them to their own repository [src: raw/blog/2026/NLnetGrantMilestone1c.html].
+- solid-ui is to contain three kinds of components: HTML Web Components with SolidOS theming and accessibility; HTML Web Components with dedicated Solid behaviour such as login; RDF-driven Solid Web Components [src: raw/blog/2026/NLnetGrantMilestone1c.html].
+- Open at the time of the post: prototyping of the RDF-driven components was ongoing; the post says their completion is part of "Milestone 3.p" [src: raw/blog/2026/NLnetGrantMilestone1c.html]. The 3.m/3.p post defines 3.p as the Storybook-like components library and does not mention RDF-driven components (see Conflicts below) [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
+
+## Milestone 2.d (2026): requirements, CSS and accessibility in profile pane
+
+- Tracked in issue #225 [src: raw/blog/2026/NlnetGrantMilestone2d-.html].
+- Requirements gathered: longevity (W3C standards), accessibility (WCAG 2.2 compliant, a grant requirement), reusability, developer adoption in frameworks such as React, Vue and Svelte [src: raw/blog/2026/NlnetGrantMilestone2d-.html].
+- Prototypes rejected: CSS modules in profile-pane (the whole build would need ESM across repos) and Shadow DOM (too much overhead per pane) [src: raw/blog/2026/NlnetGrantMilestone2d-.html].
+- Decision: panes consolidate CSS in dedicated style files imported from JavaScript or TypeScript; a SolidOS theme for now resides in the mashlib repository; solid-ui may later use Web Components for non-native elements; a dedicated theme repository is listed as a future idea [src: raw/blog/2026/NlnetGrantMilestone2d-.html].
+- Delivered: the profile dashboard is stated to be WCAG 2.1 fully compliant; axe library tests added; rdflib on 2.3.5 [src: raw/blog/2026/NlnetGrantMilestone2d-.html]. See [Profile pane](../concepts/profile-pane.md).
+- Releases: Mashlib 2.1.0 (bug fix 2.1.2), profile-pane 3.0.0 [src: raw/blog/2026/NlnetGrantMilestone2d-.html].
+
+## Milestones 2.e and 2.j (2026): profile editor and address book
+
+- Tracked in issues #233 (profile editor), #234 and #235 (contacts-pane) [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html]. Released together because the profile editor in profile-pane uses contacts-pane for basic profile information [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html].
+- Delivered: local RDF forms cleaned (profileForm.ttl split into resumeForm.ttl and otherPreferencesForm.ttl; forms.ttl and organizationForm.ttl consolidated into individualAndOrganizationForm.ttl); inline CSS moved to dedicated files; the address book got a new look using the SolidOS theme; the post calls both designs preliminary [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html]. See [Contacts pane](../concepts/contacts-pane.md).
+- Functionality changes: Turtle files of type `vcard:Group` now display as regular Turtle; a new address book cannot be created from inside an existing type index; nickname and pronouns now part of contacts-pane and still editable in profile-pane [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html].
+- Decision recorded: RDF form CSS is fixed locally for now and "must be moved to solid-ui" later [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html].
+- The post reports use of generative AI tools for specific tasks and says only the pop-up code in contacts-pane is 100% generated [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html].
+- Releases: Mashlib 2.1.5, profile-pane 3.1.4, contacts-pane 3.0.3, solid-ui 3.0.6 [src: raw/blog/2026/NlnetGrantMilestone2eAnd2j.html].
+
+## Milestone 2.k (2026): profile pane and profile editor
+
+- Delivered in two phases, the first for the Solid Symposium: restructured profile pane following the designer's mock-ups, editing for authenticated users, mobile improvements using media queries, container queries and `data-layout='mobile'` [src: raw/blog/2026/NLnet-Grant-Milestone2k.html].
+- Decision: profile editing temporarily moved away from the RDF Forms workflow because adapting RDF Forms to the new interface was not feasible in the milestone; to be revisited [src: raw/blog/2026/NLnet-Grant-Milestone2k.html].
+- Also done: initial visual refresh of the social pane (more complete designs exist, implementation future work), friendlier 401/403 messaging, several form bug fixes [src: raw/blog/2026/NLnet-Grant-Milestone2k.html]. See [Social pane](../concepts/social-pane.md).
+- Open data decisions named: how to model and store education, header contact data, job title, language proficiency, non-ESCO skills and address types [src: raw/blog/2026/NLnet-Grant-Milestone2k.html].
+- Releases: mashlib 2.2.0 and 2.2.1, solid-panes 4.4.0 and 4.4.1, profile-pane 3.2.1 and 3.2.2, solid-ui 3.1.0 and 3.1.1, folder-pane 3.1.0, source-pane 3.1.0 [src: raw/blog/2026/NLnet-Grant-Milestone2k.html].
+
+## Milestones 3.m and 3.p (2026): design system and Storybook
+
+- Goals: accessibility of solid-ui components; update the Storybook-like reusable components library [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
+- Decision: migrate to Web Components built with Lit, inspired by Web Awesome (incorporated as a dependency); solid-ui becomes a Web Component library that can be used outside the SolidOS stack [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html]. See [Design system](../concepts/design-system.md).
+- Delivered: all fundamental building blocks; updated Storybook (Combobox, Account, Dialogs); solid-ui and other repositories migrated from Webpack to Vite; the `solidos-toolkit` package with shared Vite configs and a reusable pane dev sandbox plugin; first panes started migrating (header in solid-panes, Add Contact modal in contacts-pane) [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html]. See [Toolkit](../concepts/toolkit.md).
+- Not stable: only a prerelease of solid-ui was available at the time, with no stability guarantees [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
+
+## Milestones 3.n and 3.o (2026): components in panes, theme hosting
+
+- Delivered for 3.n: new header web component with login and buttons, a menu component, combo boxes in profile pane, dialogs in profile and login, a photo capture web component. The post says the refactoring will take long overall but is complete from the grant's perspective [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html].
+- Decision for 3.o: the idea of a separate repository for style variables was dropped in favour of theming inside the web components (CSS variables living in solid-ui, remaining ones moving stepwise from mashlib); icons via unplugin-icons with Lucide Icons; old widgets kept for backward compatibility and to be deprecated slowly [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html].
+- Project plan change: the NLnet project plan was restructured and the meeting, issue, chat and address book panes were dropped from the project scope to concentrate on the file explorer [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html].
+- Not part of the NLnet grant, per the post: switching the Inrupt authentication library to a new one (Mashlib v2.3.3), improving profile design and code, moving to a staging development process, orchestrating CI and CD [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html]. See [Staging branch workflow](../concepts/staging-branch-workflow.md) and [CI](../concepts/ci.md).
+- Releases: mashlib 3.0.0, solid-ui 5.0.0 and 5.0.1, solid-panes 5.0.0, profile-pane, folder-pane and source-pane 4.0.0 [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html].
+
+## Mashlib layout and file explorer (November 2026)
+
+- The post says it concludes the final Mashlib layout "at least for the grant work"; the collapsible left-side menu no longer exists; the login dialog was improved [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]. See [Navigation](../concepts/navigation.md).
+- Layout decision: resources are shown in a dedicated viewing area on the right-hand side instead of inline [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]. See [File explorer](../concepts/file-explorer.md).
+- Progress per pane, as reported: folder pane (new layout, file explorer header, three-dot menu, mobile, open in new tab; icons, delete, make public/private, search and drag and drop still in progress); source pane (new layout, code editor with syntax highlighting; JSON not working yet); sharing dialog (reworked from a pane into a standalone dialog; advanced access-control design still open); human readable pane (formats listed: Dokieli, HTML, plain text, PDF, MP4, Markdown, JSON, Word; several still in progress); RDFXML and N3 panes (view-only code editor); pad, schedule and form panes: "nothing has been done so far"; image pane adjusted for new layout and mobile; accessibility pass over all panes still to do [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]. See [Source pane](../concepts/source-pane.md), [Human readable pane](../concepts/human-readable-pane.md), [Image pane](../concepts/image-pane.md), [Manage access](../concepts/manage-access.md).
+- Reusable components and APIs created: code editor (CodeMirror), access control dialog, error state widget; solid-logic extended with a PeopleSearch directory, a consolidated Resource Logic API and a consolidated ACL Logic API built on Dokieli's Web Access Control API where possible [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]. See [solid-logic](../concepts/solid-logic.md).
+- Not part of the grant per the post: the updated address book design using the new solid-ui web components [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html].
+- Status: the redesign is stated as "not yet complete"; the release link was a placeholder ("will be added here") [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html].
+
+## What the grant does not cover
+
+- Dropped from the grant scope: meeting, issue, chat and address book panes [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html].
+- Reported as not part of the grant: new authentication library switch, profile design and code improvements, staging process, CI and CD orchestration, and the new address book design [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html] [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html].
+- Meeting notes list "social pane, dashboard pane, preference pane designs" as "Not under grant" (meeting notes only) [src: raw/meetings/2026_11_04.md].
+
+## Grant end date and follow-up grant
+
+The milestone blog posts do not state the grant's end date or any follow-up grant; only meeting notes do (meeting notes only, so a maintainer should confirm against NLnet):
+
+- 2026-11-04: "No rush anymore regarding the NLNet grant"; the report cannot begin without release or completion (meeting notes only) [src: raw/meetings/2026_11_04.md].
+- 2026-12-16: the follow-up grant was not awarded, and the current grant runs through the end of March, so the team does not need to rush. The year is not written on that line; resolved against the meeting date (2026-12-16) it is March 2027 (inference) (meeting notes only) [src: raw/meetings/2026_12_16.md].
+- 2026-09-23: the follow-up grant was described as depending on finishing more than half of the then-current project, with a review of funding proposals in early November (meeting notes only) [src: raw/meetings/2026_09_23.md].
+- 2026-11-25: the grant was described as almost three months late with a 5 to 6 month extension and about a third of the grant money remaining; it was feared the end of the grant might not be achieved (meeting notes only) [src: raw/meetings/2026_11_25.md].
+
+## Conflicts
+
+- Milestone 3.p: the 1.c post says RDF-driven web components complete in "Milestone 3.p" [src: raw/blog/2026/NLnetGrantMilestone1c.html]; the 3.m/3.p post scopes 3.p as the Storybook-like library and does not mention them [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html]. The 3.n/3.o post lists "RDF forms refactoring" as an ongoing parallel track [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html]. Not reconciled here.
+- Timing: the 2026-09-23 meeting says the follow-up grant was still possible; the 2026-12-16 meeting says it was not awarded. These are different dates, not a conflict in scope [src: raw/meetings/2026_09_23.md] [src: raw/meetings/2026_12_16.md].
+
+## Related
+
+[NLnet grant](../concepts/nlnet-grant.md), [RDF forms](../concepts/rdf-forms.md), [Design system](../concepts/design-system.md), [Web components](../concepts/web-components.md), [File explorer](../concepts/file-explorer.md), [Mashlib](../concepts/mashlib.md), [solid-ui](../concepts/solid-ui.md), [solid-panes](../concepts/solid-panes.md).

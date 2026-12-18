@@ -1,51 +1,49 @@
 ---
 type: concept
 title: Human-readable pane
-description: The human-readable pane renders text-oriented content (HTML, Markdown, JSON, plain text, PDF); the 2026-11 meeting decided image and video leave it and docx is to get its own pane.
+description: Pane for text-oriented content types (HTML, Markdown, JSON, plain text, iframe) whose scope is under discussion.
 sources:
+  - resource: ../../raw/docs/markdown-pane/README.md
   - resource: ../../raw/meetings/2026_11_25.md
-    id: meeting-2026-11-25
-  - resource: ../../raw/meetings/2025_02_05.md
-    id: 2025-02-05
-  - resource: ../../raw/meetings/2026_02_11.md
-    id: 2026-02-11
-  - resource: ../../raw/meetings/2026_06_03.md
-    id: 2026-06-03
   - resource: ../../raw/meetings/2026_11_18.md
-    id: 2026-11-18
+  - resource: ../../raw/meetings/2026_11_04.md
+  - resource: ../../raw/meetings/2026_06_03.md
+  - resource: ../../raw/meetings/2026_02_11.md
+  - resource: ../../raw/meetings/2022_04_27.md
+  - resource: ../../raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html
+  - resource: ../../raw/releases/mashlib.md
+  - resource: ../../raw/user-guide-legacy/README.md
 generated:
-  by: agent/copilot
-  at: "2026-12-16T16:30:00+01:00"
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#HumanReadablePane
-x-solidos-status: current
-x-solidos-scope:
-  versions: "not documented by the source"
-  period: "2026-11"
-  interface: new
 ---
+
 # Human-readable pane
 
-## Definition
-All claims are from the 2026-11-25 meeting (period 2026-11, new interface). A contributor confirmed the human-readable pane includes HTML, Markdown, JSON, plain text and an iframe, plus a format whose name is ambiguous in the transcript; the iframe displays HTML. [src: raw/meetings/2026_11_25.md]
+Pane for text-oriented content types (HTML, Markdown, JSON, plain text, iframe). Its scope is under discussion: on 2026-11-25 the team decided to keep image and video panes separate [src: raw/meetings/2026_11_25.md].
 
-- **Intended scope:** a maintainer said the original logic was for things the browser can handle by itself (via iframe, such as HTML), and another maintainer said the idea was to hold only text content types, while adding more is not necessarily an issue. [src: raw/meetings/2026_11_25.md]
-- **Recent work:** a contributor reported finishing the human-readable panes, a PDF redesign, colour-coded refreshed JSON and Word (.docx) support, with a pull request out for review. [src: raw/meetings/2026_11_25.md]
-- **Decision on image and video:** the earlier move of the image and video panes into the human-readable pane (nothing was merged) is reversed; they go back to their own panes, and the Markdown and PDF improvements stay in the human-readable pane for now. Dedicated Markdown or PDF panes may be considered in the later dynamic-panes discussion. [src: raw/meetings/2026_11_25.md]
-- **Word (.docx):** the key decisions say docx rendering should move to a dedicated office pane in a separate branch, kept open for several releases and not part of the grant work goal. The detailed discussion records this as a proposal that needs more discussion, and a maintainer noted docx is not a text content type and could not be deleted (an XML issue raised years ago). [src: raw/meetings/2026_11_25.md]
+## Names
 
-The legacy guide does not mention a human-readable pane: not documented for the old interface.
+Human-readable pane (prefLabel). The code and meetings also say "human pane" and "HumanReadablePane" [src: raw/releases/mashlib.md] [src: raw/meetings/2026_11_18.md]. A separate repository, markdown-pane, "renders, creates and edits markdown files" (its last commit is 2020-12-04); whether Markdown is a separate pane or part of this one in the new interface is not documented beyond the meetings below [src: raw/docs/markdown-pane/README.md].
 
-## Team meeting history (2021-2026)
-Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+## What the sources say
 
-- **2025-02-05:** mashlib 1.10.3 renders private HTML on CSS servers in the human-readable pane. [src: raw/meetings/2025_02_05.md]
-- **2026-02-11:** the pane gained a dynamic icon for dokieli, markdown and HTML. [src: raw/meetings/2026_02_11.md]
-- **2026-06-03:** representations are chosen by content type or by the `index.ttl` app type (contacts, chat, issue). [src: raw/meetings/2026_06_03.md]
-- **2026-11-18:** Markdown and document panes were merged into it, PDF is already in it, merging the image pane was proposed but is not urgent, and it is the only pane with content-type-dependent icons. [src: raw/meetings/2026_11_18.md]
+- Formats listed in the 2026-11 layout blog: Dokieli, HTML, plain text, PDF, MP4, Markdown, JSON and Word. In progress: a new PDF design, a Markdown extension, Word capabilities, accessibility, and making each format a web component (new interface, 2026-11) [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html].
+- Participants in the 2026-11-25 meeting confirmed the pane includes HTML, Markdown, JSON, plain text and an iframe. The original intent: content the browser can handle itself (iframe), later seen by one maintainer as text content types only [src: raw/meetings/2026_11_25.md].
+- Representations are chosen by content type (HTML, Markdown, PDF, images, audio, video) or an `index.ttl` app type; by default the first available one renders (2026-06-03 description of the model) [src: raw/meetings/2026_06_03.md].
+- The pane shows content-type-dependent icons, the only pane to do so; Markdown and document panes were merged into it earlier (2026-11-18) [src: raw/meetings/2026_11_18.md].
+- Old interface: the legacy guide documents no human-readable pane under that name; resources of well-known types open in their own views (old interface, legacy guide) [src: raw/user-guide-legacy/README.md]. Not documented for the old interface beyond that.
 
-## Related concepts
-Broader: [Pane](pane.md).
-## Source map
-- `raw/meetings/2026_11_25.md` — The meeting discusses text-oriented formats in the human-readable pane and records that image and video panes remain separate. [src: raw/meetings/2026_11_25.md]
+## History
+
+- 2022-04-27: a testing workshop planned integration tests using the human-readable pane [src: raw/meetings/2022_04_27.md].
+- 2026-02-11: a dynamic icon in the human pane was implemented for Dokieli, Markdown and HTML [src: raw/meetings/2026_02_11.md].
+- 2026-11-04: a PDF problem was traced to private versus public PDFs and an iframe/login problem when moving from NSS to CSS [src: raw/meetings/2026_11_04.md].
+- 2026-11-25: Markdown and PDF improvements stay in the pane for now. Word (.docx) is to move to a dedicated [Office pane](office-pane.md) on a separate branch [src: raw/meetings/2026_11_25.md].
+
+## Related
+
+[Pane](pane.md), [Image pane](image-pane.md), [Video pane](video-pane.md), [Office pane](office-pane.md), [Source pane](source-pane.md), [Dynamic panes](dynamic-panes.md)

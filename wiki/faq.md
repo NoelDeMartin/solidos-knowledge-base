@@ -1,107 +1,43 @@
 # FAQ
 
-## What is the purpose of this repo?
+Short answers that point to the pages and raw files behind them. For exact details follow the citations. Each answer states its interface scope. Unanswered points are in [known issues](known-issues.md).
 
-This repository acts as a durable knowledge base for project context, concepts, source material, and operational decisions.
+## What is the latest mashlib release?
 
-## Where should I put raw evidence?
+v3.1.2, published 2026-11-23, is the latest of the 48 GitHub releases held in `raw/` (releases list fetched 2026-12-16) [src: raw/releases/mashlib.md]. A "mashlib 3.7.2" in the 2026-11-25 notes has no release and is read as a slip for 3.1.2 (inference) [src: raw/meetings/2026_11_25.md]. See [mashlib releases](analyses/mashlib-releases.md) and [Mashlib](concepts/mashlib.md).
 
-Use `raw/` and preserve provenance. Avoid mutating original data without documenting the reason.
+## Is "Storage" the same as "Your storage"?
 
-## Where do I record a decision?
+Yes for the menu entry: "Storage" is the new-interface name and "Your storage" the old-interface name (legacy guide, 2022-11-19) [src: raw/docs/solid-panes/docs/navigation-design.md], [src: raw/user-guide-legacy/README.md]. See [Storage menu item](concepts/storage-menu-item.md). The Pod as the place where data lives is a different concept: [Pod](concepts/pod.md).
 
-Write a dated decision summary under `wiki/decisions/`.
+## Where do I delete a resource in the new interface?
 
-## SolidOS questions
+A decision of 2026-12-09 moved Delete out of the Under the hood pane into the three-dot menu, and the 2026-12-16 round table reports it as added (new interface) [src: raw/meetings/2026_12_09.md], [src: raw/meetings/2026_12_16.md]. In the old interface the legacy guide describes deleting via the Under the Hood view (old interface, guide 2022-11-19) [src: raw/user-guide-legacy/README.md]. See [Delete](concepts/delete.md) and [Three-dot menu](concepts/file-actions-menu.md).
 
-Answers summarise the concept pages; follow the citations for exact wording. Scope: the 2026-11-25 team meeting is period 2026-11, new interface; the legacy guide is the old interface.
+## How is SolidOS released?
 
-### What is a pane, and how are panes registered?
+The 2026 release how-to describes an orchestrated, configuration-driven release (new tooling, 2026-11-24); the 2022 guideline describes a manual checklist (2022-07-22). The sources do not say which parts of the 2022 process still apply [src: raw/docs/solidos/RELEASE-HOWTO.md], [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]. See [release process](analyses/release-process.md) and [Release orchestrator](concepts/release-orchestrator.md).
 
-A pane is a view in the Databrowser (the legacy guide says "view"). In the meeting it is described as an interface of name, icon, label and render function; panes are registered with the pane registry at compile time or at runtime through dynamic imports. [src: raw/meetings/2026_11_25.md] [src: raw/user-guide-legacy/appendix/userroles.md] See [Pane](concepts/pane.md).
+## Which branch do pull requests target?
 
-### What are the three prototype ways to register a dynamic pane, and what is the caveat?
+A decision of 2026-11-25 makes `staging` the default branch so that newcomers' pull requests target it and Dependabot can be enabled; whether this has been carried out is not documented [src: raw/meetings/2026_11_25.md]. See [Staging branch workflow](concepts/staging-branch-workflow.md).
 
-A panes CLI switch at server startup, a query string with a pane URL, and a tool index. The query-string method was acknowledged as a security problem, acceptable for prototyping; a uniform, secure approach was not yet done. Scope: 2026-11, new interface. [src: raw/meetings/2026_11_25.md] See [Pane](concepts/pane.md) and [Pane selection](concepts/pane-selection.md).
+## Is the source pane editable?
 
-### Why were the image and video panes restored as separate panes?
+The sources conflict: Edit, Save and Cancel were decided on 2026-06-10, while on 2026-07-29 the pane was to become a read-only viewer without Edit (new interface) [src: raw/meetings/2026_06_10.md], [src: raw/meetings/2026_07_29.md]. See [Source pane](concepts/source-pane.md).
 
-A maintainer explained the human-readable pane is meant for things the browser can handle by itself (via iframe), while the browser does not handle video well. The decision was to move image and video back into their own panes and postpone merging until dynamic panes are worked on. Scope: 2026-11, new interface. [src: raw/meetings/2026_11_25.md] See [Video pane](concepts/video-pane.md), [Image pane](concepts/image-pane.md).
+## When does the NLnet grant end?
 
-### What stays in the human-readable pane, and what happens to Word (.docx)?
+The blog posts do not give an end date. The meeting of 2026-07-29 says the grant runs to the end of 2026 and the meeting of 2026-12-16 says "end of March" without a year, read as March 2027 (inference); the follow-up grant was not awarded [src: raw/meetings/2026_07_29.md], [src: raw/meetings/2026_12_16.md]. See [NLnet grant](concepts/nlnet-grant.md) and [grant milestones](analyses/nlnet-grant-milestones.md).
 
-Markdown and PDF improvements stay in the human-readable pane for now. The key decisions say docx rendering should move to a dedicated office pane in a separate branch, outside the grant work goal; the detailed discussion records it as a proposal needing more discussion. Scope: 2026-11, new interface. [src: raw/meetings/2026_11_25.md] See [Human-readable pane](concepts/human-readable-pane.md).
+## Which Solid specifications are in the knowledge base?
 
-### What did "Your storage" show, and how was another storage added?
+Solid Protocol 0.11.0 (dated 2024-05-12) and the Access Control Policy Editor's Draft (2022-09-29) [src: raw/docs/specs/solid-protocol-0.11.0.html], [src: raw/docs/specs/acp-specification.html]. See [Solid specifications](analyses/solid-specs.md). Whether SolidOS supports ACP is not documented.
 
-Old interface: "Your storage" is a dropdown item that opens a folder view of the storage of the user's own WebID. Another storage can be added through a `space:storage` triple in the profile, or appears after logging in to that Pod and authorizing access. In the new interface the item is called "Storage" and replaces it (maintainer statement, TODO: unsourced; the solid-panes docs describe a Storage navbar item). [src: raw/user-guide-legacy/README.md] [src: raw/docs/solid-panes/docs/navigation-design.md] See [Storage menu item](concepts/storage-menu-item.md).
+## Does a user guide exist for the new interface?
 
-### How does the source pane plug into the file explorer, and what if the editor fails to start?
+No; a maintainer said on 2026-12-16 that no user documentation exists yet for the new interface. The legacy guide describes the old interface only [src: raw/meetings/2026_12_16.md], [src: raw/user-guide-legacy/README.md]. See [legacy user guide](analyses/legacy-user-guide.md).
 
-The pane returns a headless `source-pane-source-provider`, loads `SourceEditorCard` only when Source is selected, and is mounted beneath `solid-ui-file-explorer-provider`. If the lazy-loaded editor fails, an error state with a user-triggered "Try again" action is shown; it never reloads automatically and the file is unchanged. Scope: source-pane README, mixed interface. [src: raw/docs/source-pane/README.md] See [Source pane](concepts/source-pane.md), [File explorer provider](concepts/file-explorer-provider.md).
+## Does "mashlib" mean the library or the app?
 
-### Why is Source preferred for JavaScript files?
-
-The README says `.js`, `.mjs` and `.cjs` files offer and prefer Source even when the server omits MIME metadata or types the file as an LDP container. Scope: mixed interface. [src: raw/docs/source-pane/README.md] See [Source pane](concepts/source-pane.md), [Pane selection](concepts/pane-selection.md).
-
-### Which sharing groups did the old Sharing view have, and which are being renamed?
-
-Old interface: Owners, Editors, Posters, Submitters and Viewers. [src: raw/user-guide-legacy/views/sharing/userguide.md] The 2026-11 notes list renames Poster to Commenter, Submitter to Appender and Owner Lock to Admin; whether they are done is not documented. [src: raw/meetings/2026_11_25.md] See [Sharing pane](concepts/sharing-pane.md).
-
-### How did the legacy guide decide which views a user sees?
-
-Well-known resource types open automatically in their view; otherwise the user clicks the icon. The views offered depend on the resource type and the user's selected role(s). Scope: old interface. [src: raw/user-guide-legacy/README.md] [src: raw/user-guide-legacy/appendix/userroles.md] See [Pane selection](concepts/pane-selection.md).
-
-### When is release 3.2.0 due, and what is the "320 next" tag?
-
-No date is documented. The next release (3.2.0) comes only when the file explorer is completely finished; release-plan tickets for it are tagged "320 next". A maintainer objected that tagging everything 3.2.0 could block a 3.1.x fix release. Scope: 2026-11. [src: raw/meetings/2026_11_25.md] See [File explorer](concepts/file-explorer.md), [mashlib](concepts/mashlib.md).
-
-### Why make staging the default branch, and what is still open?
-
-The decision is to make staging the default branch on GitHub for all repositories after a few more days of checking side effects: PRs from newcomers target staging automatically and Dependabot works against default branches. Open: whether tags and automatic release notes still work, and which branches are connected to GitHub Pages. Scope: 2026-11. [src: raw/meetings/2026_11_25.md]
-
-### What is mashlib and which repositories does it contain?
-
-mashlib (`mashlib.js`) is "a solid-compatible code library of application-level functionality for the world of Solid" that compiles solid-logic, pane-registry, solid-ui and solid-panes. It backs the SolidOS Databrowser Frontend, the stand-alone Databrowser Webapp and the Data-Kitchen desktop app. Scope: README snapshot 2026-12-15, mixed interface. [src: raw/docs/mashlib/README.md] See [mashlib](concepts/mashlib.md), [SolidOS repositories](analyses/repositories.md).
-
-### What is SolidOS, and which names does it go by?
-
-"SolidOS is an Operating System for Solid." It is also known as Data Browser or Databrowser and at times as mashlib, depending on the flavour: Databrowser Frontend, Databrowser Webapp, Data-Kitchen, or the software stack. Scope: README snapshot 2026-12-15, mixed interface. [src: raw/docs/solidos/README.md] See [SolidOS](concepts/solidos.md).
-
-### In which order are the SolidOS repositories released?
-
-The 2022 checklist gives a strict order: rdflib, solid-logic, solid-ui, the pane repositories, solid-panes, mashlib, NSS, solidos. The 2026 release how-to describes an orchestrator that publishes the chain from one manual GitHub Actions trigger and releases mashlib after solid-panes. Which of the two is authoritative today is not documented. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md] [src: raw/docs/solidos/RELEASE-HOWTO.md] See [Release process](analyses/release-process.md).
-
-### When was the NLnet grant awarded, and what did it deliver?
-
-The solidosUI hot-topic page says SolidOS received an NLnet grant in September 2025; the milestone posts then report the Node 20 and dependency update (1.a), code modernization with mashlib 2.0.0 (1.b), CSS and accessibility (2.d), profile editor and address book (2.e, 2.j), profile pane refactor (2.k), RDF forms decision (1.c), a Web Components design system with Storybook (3.m, 3.p), components in panes and theming (3.n, 3.o, mashlib 3.0.0) and the new layout and file explorer (2026-11). Scope: 2025-09 to 2026-11. [src: raw/docs/project-pod/solidosUI.html] [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html] See [NLnet grant milestones](analyses/nlnet-grant-milestones.md).
-
-### What is the branching model of the SolidOS repositories?
-
-`main` is stable, `staging` is the always-deployable integration branch, and feature branches merge into `staging` only (agreed 2026-05-18 and 2026-05-20); on 2026-11-25 the team decided to make staging the default branch on all repositories. Scope: 2026-05 to 2026-11. [src: raw/meetings/2026_05_18.md] [src: raw/meetings/2026_05_20.md] [src: raw/meetings/2026_11_25.md] See [Release process](analyses/release-process.md).
-
-### What happened to the Sharing pane between 2026-06 and 2026-12?
-
-It was renamed "manage access" (2026-08-26), reworked from a pane into a standalone dialog in the NLnet layout work, deferred from release 3.1.0 (2026-11-04) and reported merged on 2026-12-02 with general access limited to "folder and contents". Scope: 2026, new interface. [src: raw/meetings/2026_08_26.md] [src: raw/meetings/2026_11_04.md] [src: raw/meetings/2026_12_02.md] [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] See [Sharing pane](concepts/sharing-pane.md).
-
-### Which formats does the human-readable pane support?
-
-Dokieli, HTML, plain text, PDF, MP4, Markdown, JSON and Word, according to the 2026-11 layout post; the 2026-11-18 meeting says Markdown and document panes were merged into it. Scope: 2026-11, new interface. [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html] [src: raw/meetings/2026_11_18.md] See [Human-readable pane](concepts/human-readable-pane.md).
-
-A pane is registered in the pane registry. In the standard setup all normal panes are loaded into it in one place in solid-panes, and a pane repository can be imported in solid-panes' `src/registerPanes.js` or added under its `src/` tree; other apps can insert their own panes. Scope: README snapshots 2026-12-15. [src: raw/docs/pane-registry/README.md] [src: raw/docs/solid-panes/README.md] See [Pane](concepts/pane.md).
-
-### How does a SolidOS app check whether the user is logged in?
-
-Use `authn.currentUser()` to decide whether the user should have access; use `authSession.info.webId` only during operations on the session itself, and `await authn.checkUser()` to activate a session after login. Scope: developer doc dated 2022-08, may be outdated. [src: raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md] See [Authentication and fetching](analyses/authentication-and-fetching.md).
-
-### How does the databrowser store a chat or an address book on a Pod?
-
-As RDF documents with typed subjects, for example a chat is a `mee:LongChat` and an address book a `vcard:AddressBook`. Scope: conventions document 2025-09. [src: raw/docs/solid-panes/docs/conventions.md] See [Data conventions](analyses/data-conventions.md).
-
-### What decides whether the navbar and profile heading are shown?
-
-Pure rules in solid-panes: the navbar is hidden for the logged-in viewer's own profile and URLs inside their storages, and by the account menu; the heading is full on the profile pane and compact elsewhere, showing the pod owner unless the owner is the viewer. Scope: solid-panes docs 2026-11, interface not stated. [src: raw/docs/solid-panes/docs/navigation-design.md] See [Navigation in solid-panes](analyses/navigation.md).
-
-### Where do contributors find the rules for AI-assisted commits?
-
-Code that is 100% AI-written needs attribution in the commit (prompt, summary, co-author line); tests, refactoring and small bug fixes do not. As of June 2026 Copilot in VS Code is the preferred tool. [src: raw/docs/solidos/documentation/guidelines/AI_guidelines.md] See [Contributing guidelines](analyses/contributing-guidelines.md).
+Both occur in the sources. The taxonomy keeps two concepts: [Mashlib](concepts/mashlib.md) for the repository and package, and [SolidOS](concepts/solidos.md) for the app, as the stack README says SolidOS is "at times" called mashlib [src: raw/docs/solidos/README.md].

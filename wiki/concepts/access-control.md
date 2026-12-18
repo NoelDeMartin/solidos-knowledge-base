@@ -1,86 +1,52 @@
 ---
 type: concept
 title: Access control
-description: Access control in the sources is the permissions on folders and data resources: the legacy guide (old interface) lists read, create, update and delete, and the 2026-11 meeting mentions ACP levels.
+description: The access control standards (Web Access Control and Access Control Policy) that decide who may read or change a resource.
 sources:
-  - resource: ../../raw/meetings/2026_11_25.md
-    id: meeting-2026-11-25
-  - resource: ../../raw/user-guide-legacy/views/sharing/userguide.md
-    id: legacy-sharing-view
-  - resource: ../../raw/docs/solid-panes/README.md
-    id: solid-panes-readme
-  - resource: ../../raw/docs/mashlib/README.md
-    id: mashlib-readme
-  - resource: ../../raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md
-    id: private-resources
-  - resource: ../../raw/meetings/2022_04_06.md
-    id: 2022-04-06
-  - resource: ../../raw/meetings/2022_09_28.md
-    id: 2022-09-28
-  - resource: ../../raw/meetings/2023_01_11.md
-    id: 2023-01-11
-  - resource: ../../raw/meetings/2023_05_24.md
-    id: 2023-05-24
-  - resource: ../../raw/meetings/2023_11_22.md
-    id: 2023-11-22
-  - resource: ../../raw/meetings/2025_02_19.md
-    id: 2025-02-19
-  - resource: ../../raw/meetings/2026_10_07.md
-    id: 2026-10-07
-  - resource: ../../raw/meetings/2026_12_02.md
-    id: 2026-12-02
   - resource: ../../raw/docs/specs/acp-specification.html
-    id: acp-specification
+  - resource: ../../raw/docs/specs/solid-protocol-0.11.0.html
+  - resource: ../../raw/docs/solid-panes/docs/conventions.md
   - resource: ../../raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html
-    id: layout-and-file-explorer
+  - resource: ../../raw/user-guide-legacy/README.md
+  - resource: ../../raw/meetings/2026_06_03.md
+  - resource: ../../raw/meetings/2026_08_12.md
+  - resource: ../../raw/meetings/2026_10_07.md
+  - resource: ../../raw/meetings/2026_12_02.md
 generated:
-  by: agent/copilot
-  at: "2026-12-16T16:30:00+01:00"
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#AccessControl
-x-solidos-status: current
-x-solidos-scope:
-  versions: "not documented by the source"
-  period: "2026-11"
-  interface: mixed
 ---
+
 # Access control
 
-## Definition
-The legacy guide (old interface) says Solid lets a user control who can access folders and data resources within their Pod and what permission they have: read, create, update and/or delete. [src: raw/user-guide-legacy/views/sharing/userguide.md]
+Access control decides who may do what with a [Resource](resource.md). The concept's human-written definition is "the access control policy standard"; in the sources two standards are involved: Web Access Control (WAC, with ACL files) and Access Control Policy (ACP) [src: raw/docs/specs/solid-protocol-0.11.0.html] [src: raw/docs/specs/acp-specification.html].
 
-- **Legacy sharing groups (old interface):** permissions are shown per group (Owners, Editors, Posters, Submitters, Viewers), and by default a resource inherits the permissions of its parent folder. [src: raw/user-guide-legacy/views/sharing/userguide.md]
-- **Legacy grantees (old interface):** access can go to specific users, groups, bots, authenticated agents, trusted applications or everyone. [src: raw/user-guide-legacy/views/sharing/userguide.md]
-- **Meeting, 2026-11 (new interface):** the Sharing pane notes mention “different acp levels”, a community discussion on ownership (a state can sometimes also be an owner), keeping the owner (“owner lock and owner - keep owner”), and renaming roles (Poster to Commenter, Submitter to Appender, Owner Lock to Admin). The meeting does not expand “ACP”; per the Solid Community Group specification it stands for **Access Control Policy** (see below). [src: raw/meetings/2026_11_25.md] [src: raw/docs/specs/acp-specification.html]
-- **Open in the meeting:** “Showing folders and files based on permissions, what did we decide” is listed as a question without a recorded answer. [src: raw/meetings/2026_11_25.md]
-- **solid-panes README (mixed interface):** the Sharing pane is described as a way "to control the Access Control Lists for any object or folder". [src: raw/docs/solid-panes/README.md]
-- **Code (mashlib README):** the ACL helpers `setACLUserPublic` and `fetchACLRel` moved from solid-ui to `solid-logic/src/acl/aclLogic.ts`. [src: raw/docs/mashlib/README.md]
-- **Private sites (developer docs):** an app can mark a site as `noAuth`, and the user is then treated as already logged in there; see [Authentication and fetching](../analyses/authentication-and-fetching.md). [src: raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md]
+## Names
 
-- **ACP (specification):** the Access Control Policy Language (ACP) is "a language for describing, controlling, and granting access to resources", published as a Solid Community Group Editor's Draft dated 2022-09-29 (not a W3C endorsement, still subject to change). It defines Access Control Resources, Access Controls, Policies and Matchers, which connect to allowed and denied access modes and are resolved against a context graph (who requests access, with which client and identity provider) to produce the granted access modes. The meetings place ACP next to WAC: most servers use WAC, ESS uses ACP, and ACP has a deny concept (2022-04-06, 2022-09-28 below). [src: raw/docs/specs/acp-specification.html]
+"Access control"; altLabels "ACP", "Access control policy", "Access Control Policy Language". In meetings "ACL" and "WAC" are also used for the Web Access Control side [src: raw/meetings/2026_08_12.md].
 
-## Team meeting history (2021-2026)
-Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+## What the sources say
 
-- **2022-04-06:** apps should support both WAC and ACP; most servers use WAC and ESS uses ACP. [src: raw/meetings/2022_04_06.md]
-- **2022-09-28:** a maintainer explored differences between WAC and ACP (ACP has deny) and said one source of truth per pod is needed. [src: raw/meetings/2022_09_28.md]
-- **2023-01-11:** a server using ACP advertises WAC headers, so an app should show "ACP is not implemented". [src: raw/meetings/2023_01_11.md]
-- **2023-05-24:** a 401 means not authenticated, a 403 means an ACL problem. [src: raw/meetings/2023_05_24.md]
-- **2023-11-22:** append-only permission lets new documents be created, via an NSS fix. [src: raw/meetings/2023_11_22.md]
-- **2025-02-19:** the NSS to CSS migration left legacy ACL problems: `acl:defaultForNew` used instead of `acl:default` and a missing `acl:Authorization` in some `profile/card.acl`. [src: raw/meetings/2025_02_19.md]
-- **2026-10-07:** the pod owner always has control even if not listed in the ACL, so the owner field must be editable; ACLs use relative URLs. [src: raw/meetings/2026_10_07.md]
-- **2026-12-02:** SolidOS sharing simplifies read/write/append/control and other combinations need manual `.acl` editing; the notes give two different mappings of "editor". [src: raw/meetings/2026_12_02.md]
+- Protocol: servers must conform to WAC, ACP or both; clients must conform to whichever is named (Solid Protocol 0.11.0) [src: raw/docs/specs/solid-protocol-0.11.0.html]. The WAC ACL is an auxiliary resource discovered through the `acl` link relation (Solid Protocol 0.11.0) [src: raw/docs/specs/solid-protocol-0.11.0.html].
+- ACP: the specification is an Editor's Draft dated 2022-09-29 (header; the file was retrieved on 2026-12-16, which is not its date). It defines the Access Control Policy Language, "a language for describing, controlling, and granting access to resources", and says it is still subject to change [src: raw/docs/specs/acp-specification.html].
+- ACL handling in SolidOS: when a resource is deleted the server deletes it, then its ACL, then its meta file, so client code for this was likely to be removed (2026-08-12) [src: raw/meetings/2026_08_12.md].
+- Sharing versus access control: a maintainer argued that sharing (creating a link) and access control (permissions) should be two separate concepts in the UI (2026-08-12) [src: raw/meetings/2026_08_12.md].
+- Access modes in the SolidOS sharing UI (2026-12-02): owner is read, write and control; editor is read and append; submitter is append only; viewer is read only. Other combinations require editing the ACL by hand. The UI is a simplification [src: raw/meetings/2026_12_02.md].
+- Owner: per the specification the pod owner always has control even if not listed in the ACL, so the owner field must be editable (2026-10-07) [src: raw/meetings/2026_10_07.md]. In 2026-12-02 "owner" was said to be used for two things: the pod owner and any WebID with control on the ACL [src: raw/meetings/2026_12_02.md].
+- The sharing pane is the WAC authorizations editor (2026-06-03) [src: raw/meetings/2026_06_03.md]. The grant work plans a sharing dialog with folder-only and contents-only permissions on containers (2026) [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html].
+- LWS: its new authorization system allows both WAC and ACP (2026-10-07) [src: raw/meetings/2026_10_07.md]. See [Linked Web Storage](lws.md).
+- Old interface: the legacy guide describes managing trusted applications as an allowlist on the Preferences page (old interface, legacy guide) [src: raw/user-guide-legacy/README.md]. Not documented for the new interface.
+- ACP in SolidOS: not documented; only WAC is used in the sources about the sharing pane.
 
-## Related concepts
-Broader: [SolidOS](solidos.md).
-Related: [Sharing pane](sharing-pane.md).
-Also known as: ACP (Access Control Policy; named in the new-interface meeting notes and defined in the ACP specification)
+## History
 
-## Source map
-- `raw/docs/specs/acp-specification.html` — The Solid Community Group ACP Editor's Draft that defines the Access Control Policy Language. [src: raw/docs/specs/acp-specification.html]
-- `raw/meetings/2026_11_25.md` — The meeting’s Sharing pane discussion refers to ACP levels and role-name changes. [src: raw/meetings/2026_11_25.md]
-- `raw/user-guide-legacy/views/sharing/userguide.md` — The legacy guide describes access permissions and sharing groups for resources. [src: raw/user-guide-legacy/views/sharing/userguide.md]
-- `raw/docs/solid-panes/README.md` — Says the Sharing pane controls Access Control Lists. [src: raw/docs/solid-panes/README.md]
-- `raw/docs/mashlib/README.md` — Records where the ACL helper functions now live. [src: raw/docs/mashlib/README.md]
-- `raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md` — Describes `noAuth` private sites. [src: raw/docs/solidos/documentation/Using_Private_Resources_In_SolidOS.md]
+- 2026-08-12: sharing versus ACL distinction raised; ACL deletion left to the server [src: raw/meetings/2026_08_12.md].
+- 2026-10-07: owner and ACL specification point; LWS authorization explained [src: raw/meetings/2026_10_07.md].
+- 2026-12-02: managed-access (sharing) design and access-level semantics discussed [src: raw/meetings/2026_12_02.md].
+
+## Related
+
+[Solid standards](solid-standard.md), [Resource](resource.md), [Container](container.md), [WebID](webid.md), [Linked Web Storage](lws.md), [Authentication](authentication.md).

@@ -2,6 +2,19 @@
 
 Operational log for this repository. Newest date first.
 
+## 2026-12-18
+
+- Ingest (first-time run of the complete raw set, as if for the first time; `wiki/concepts/` was empty at the start), working tree only. PR: not opened. Nothing committed. Models: router: claude-haiku-5-5 (one subagent, bounded routing from a concept-by-file hit matrix); writers: claude-sonnet-5-5 (16 parallel subagents: three concept groups of 23, 22 and 17 pages, eight meeting digests, five analysis groups); coordinator pages and checks: claude-sonnet-5-5. Mechanical checks: `scripts/validate.sh` and a script that checks citations, links, concept IRIs and forbidden keys (model: none).
+  - **Raw:** no raw file was added or edited. Read: `raw/docs/`, `raw/user-guide-legacy/`, `raw/releases/mashlib.md`, `raw/blog/`, `raw/meetings/` (169 notes), `raw/docs/specs/` (Solid Protocol 0.11.0 of 2024-05-12, ACP Editor's Draft of 2022-09-29).
+  - **Concept pages (62):** one per taxonomy concept, plus `pane-selection`; none for the top-level grouping concepts SolidOS Apps and Topics. No concept page carries `x-solidos-scope` or `x-solidos-status`; scope is stated on each claim.
+  - **Analyses (22):** eight meeting digests (2021-10-20 to 2026-12-16), `legacy-user-guide`, `pane-docs-catalog`, `navigation-design`, `data-conventions`, `forms-and-visual-language`, `mashlib-releases`, `solid-specs`, `project-vision`, `blog-posts-linked-data-frontends`, `nlnet-grant-milestones`, `repositories`, `release-process`, `contributing-guidelines`, `authentication-and-fetching`.
+  - **Root pages:** rewritten `index.md`, `glossary.md` (generated from page titles and taxonomy labels), `faq.md`, `known-issues.md` (every open item with source, date and scope; none closed).
+  - **Conflicts recorded inline:** source pane (editable versus read-only), navbar on the own profile, manage access (old sharing pane versus new dialog), CSS and N3 Patch, mashlib bundling (2025-11 post versus mashlib README), authentication library merge date, NLnet grant end date, Dependabot target, font vote count.
+  - **Dating:** body dates that differ from the URL or file date were dated by the file and marked "(inference)": 2022-03-24, 2022-12-28, 2023-01-04, 2023-11-29, 2025-05-25, 2026-06-26, 2026-09-09. "mashlib 3.7.2" (2026-11-25) and "3.3.3" (2026-08-26) are read as slips against `raw/releases/mashlib.md`; "symposium in May 2026" in the 2026-12-16 notes is read as May 2027.
+  - **Proposals (local drafts, not opened as PRs):** `reports/proposals/new-concept-candidates.md` and `reports/proposals/disputes-and-taxonomy-defects.md`. Taxonomy defects found and not fixed: leading-space altLabel and malformed definition on AccessControl, altLabel typos "Stroybook" and "soldios pane", labels with no raw support.
+  - **Shared labels:** "mashlib" and "Storage" were disambiguated by scope note; uncertain choices are listed in the second proposals file.
+  - **Maintainer:** suggested `ingestedThrough` values are not applied (`config/` untouched): mashlib releases v3.1.2 (2026-11-23); meetings 2026-12-16.
+
 ## 2026-12-16
 
 - Ingest (maintainer-supplied source): the ACP specification (`https://solid.github.io/authorization-panel/acp-specification/`), working tree only, nothing committed. Raw: `raw/docs/specs/acp-specification.html` (Solid Community Group Editor's Draft dated 2022-09-29, server last-modified 2023-10-20). Pages: `concepts/access-control.md` (ACP expanded as Access Control Policy, described), `glossary.md`, `known-issues.md`, `index.md`. A maintainer also stated that no user documentation exists yet for the new interface; recorded in `known-issues.md` with the layout post and the Symposium slides as sources. Suggested `config/sources.ttl` entry for the maintainer: the ACP specification as `wiki:sourceType "documentation"`. Branch strategy noted: product work goes against `main`; only `rag1` and `rag2-graph` remain experiment branches.

@@ -1,79 +1,51 @@
 ---
 type: concept
 title: Source pane
-description: The source pane is a Solid-compatible source code editor that creates, displays and edits source files; the legacy guide (old interface) calls the same function the Source view.
+description: Pane for viewing and editing the source of a resource, with syntax checking of data files before saving.
 sources:
   - resource: ../../raw/docs/source-pane/README.md
-    id: source-pane-readme
   - resource: ../../raw/user-guide-legacy/views/source/userguide.md
-    id: legacy-source-view
-  - resource: ../../raw/docs/solid-panes/docs/conventions.md
-    id: data-conventions
-  - resource: ../../raw/meetings/2021_12_01.md
-    id: 2021-12-01
-  - resource: ../../raw/meetings/2023_01_11.md
-    id: 2023-01-11
-  - resource: ../../raw/meetings/2023_12_13.md
-    id: 2023-12-13
+  - resource: ../../raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html
+  - resource: ../../raw/meetings/2026_06_03.md
   - resource: ../../raw/meetings/2026_06_10.md
-    id: 2026-06-10
   - resource: ../../raw/meetings/2026_07_29.md
-    id: 2026-07-29
-  - resource: ../../raw/meetings/2026_08_05.md
-    id: 2026-08-05
   - resource: ../../raw/meetings/2026_11_18.md
-    id: 2026-11-18
-  - resource: ../../raw/user-guide-legacy/README.md
-    id: README
 generated:
-  by: agent/copilot
-  at: "2026-12-16T16:30:00+01:00"
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#SourcePane
-x-solidos-status: current
-x-solidos-scope:
-  versions: "not documented by the source"
-  interface: mixed
 ---
+
 # Source pane
 
-## Definition
-The source pane is a Solid-compatible source code editor for the solid-panes system, extracted from the solid-panes monolithic repository. It can mint a new source code file and display and edit an existing one. [src: raw/docs/source-pane/README.md]
+Pane for viewing and editing the source of a resource. Data files are syntax-checked before saving, and write access is needed to save [src: raw/docs/source-pane/README.md] [src: raw/user-guide-legacy/views/source/userguide.md].
 
-**Source-pane README (mixed interface)**
-- **Editing:** once the pane is selected as a view of a file, the pen icon switches to editing mode, the check mark saves the file back, and the cancel (X) button aborts editing. [src: raw/docs/source-pane/README.md]
-- **Validation:** if the user edits a data file such as Turtle, the syntax is checked before it is saved back. [src: raw/docs/source-pane/README.md]
-- **Selection:** JavaScript files (`.js`, `.mjs`, `.cjs`) offer and prefer Source even when a server omits MIME metadata or types the file as an LDP container. [src: raw/docs/source-pane/README.md]
-- **Explorer integration:** the pane returns a headless `source-pane-source-provider` and loads `SourceEditorCard` only when Source is selected; it is mounted beneath `solid-ui-file-explorer-provider`. [src: raw/docs/source-pane/README.md]
-- **Startup failure:** if the lazy-loaded editor fails to start, the pane shows an error state with a user-triggered **Try again** action; it never reloads automatically, and a startup failure does not change the file. [src: raw/docs/source-pane/README.md]
+## Names
 
-**Legacy guide (old interface)**
-- The Source view displays the source of data resources (for example Turtle or HTML) and lets the user edit it with the edit icon below the view panel. [src: raw/user-guide-legacy/views/source/userguide.md]
-- On save the source is syntax checked, an error message is shown if it is invalid, and write access to the resource is required. [src: raw/user-guide-legacy/views/source/userguide.md]
-- Source can also be chosen in the create menu to make a text file such as Turtle, JSON, RDF, ShEx or SHACL shapes. [src: raw/user-guide-legacy/README.md]
+Source pane (prefLabel); "Source view", "code pane", "code viewer" (taxonomy). "Source view" is the name in the legacy guide (old interface, legacy guide) [src: raw/user-guide-legacy/views/source/userguide.md].
 
-**Data conventions (mixed interface)**
-- Adding a "Source" tool to a container creates an empty document as an LDP resource, with its content type guessed from the extension. See [Data conventions](../analyses/data-conventions.md). [src: raw/docs/solid-panes/docs/conventions.md]
+## What the sources say
 
-The meeting of 2026-11-25 does not mention the source pane. The labels “code pane” and “code viewer” are not found in the raw sources.
+- README: a Solid-compatible source code editor extracted from solid-panes; it can mint a new source file and display and edit an existing one; the pen icon switches to edit, the check mark saves, cancel (X) aborts [src: raw/docs/source-pane/README.md].
+- File explorer integration: the pane returns a headless `source-pane-source-provider` and loads `SourceEditorCard` only when Source is selected; it is mounted under `solid-ui-file-explorer-provider` via `composeExplorer` [src: raw/docs/source-pane/README.md] (new interface; README retrieved 2026-12-08).
+- JavaScript files (`.js`, `.mjs`, `.cjs`) offer and prefer Source even when the server omits MIME metadata [src: raw/docs/source-pane/README.md].
+- If the lazy-loaded editor fails, the pane shows an error state with a "Try again" action; the pane never reloads automatically [src: raw/docs/source-pane/README.md].
+- 2026-11 blog: new layout and a code editor with syntax highlighting done; JSON not working yet, error styles and accessibility in progress (new interface, 2026-11) [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html].
+- Old interface: select the Source view for a folder or data resource, edit, save (syntax-checked, saved if valid) or cancel; write access is required (old interface, legacy guide) [src: raw/user-guide-legacy/views/source/userguide.md].
 
-## Team meeting history (2021-2026)
-Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+## History
 
-- **2021-12-01:** editing happens in the source pane, so the markdown pane would use only the human-readable pane for now. [src: raw/meetings/2021_12_01.md]
-- **2023-01-11:** a Compact button compacts Turtle and JSON-LD; source-pane PR 42 was in review. [src: raw/meetings/2023_01_11.md]
-- **2023-12-13:** the source pane did not work properly with CSS when chat security features were on (source-pane issue 53), possibly due to rdflib changes. [src: raw/meetings/2023_12_13.md]
-- **2026-06-10:** explicit Edit mode with Save/Cancel in the header, Edit disabled with a tooltip without write access, and a lazy-loaded CodeMirror editor with a default dark theme. [src: raw/meetings/2026_06_10.md]
-- **2026-07-29:** the source pane becomes a read-only data viewer with syntax highlighting; collapsible Metadata/Triples sections were proposed (this follows the edit-mode design of 2026-06-10; the notes do not reconcile them). [src: raw/meetings/2026_07_29.md]
-- **2026-08-05:** RDF/XML and N3 views may reuse the editor but must not be editable. [src: raw/meetings/2026_08_05.md]
-- **2026-11-18:** the source pane stays separate from the human-readable pane. [src: raw/meetings/2026_11_18.md]
+- 2026-06-03: the source pane is described as the content editor for text content types or RDF [src: raw/meetings/2026_06_03.md].
+- 2026-06-10: decision to use CodeMirror, lazy-loaded, and an explicit Edit mode with Save and Cancel instead of auto-save, replicating the profile pane's pattern [src: raw/meetings/2026_06_10.md].
+- 2026-07-29: a meeting agreed to make the pane a read-only data viewer, remove Edit, sharing and three-dot menu from it and move file actions to the file explorer; the Edit button removal was "tentatively agreed" [src: raw/meetings/2026_07_29.md].
+- 2026-11-18: the source pane remains separate from the human-readable pane [src: raw/meetings/2026_11_18.md].
 
-## Related concepts
-Broader: [Pane](pane.md).
-Also known as: Source view (old interface); code pane; code viewer
+## Conflicts
 
-## Source map
-- `raw/docs/source-pane/README.md` — The README describes a source-code editor, syntax checking before save, and integration with the file explorer. [src: raw/docs/source-pane/README.md]
-- `raw/user-guide-legacy/views/source/userguide.md` — The legacy guide describes the Source view for displaying and editing data-resource source. [src: raw/user-guide-legacy/views/source/userguide.md]
-- `raw/docs/solid-panes/docs/conventions.md` — Describes the Source tool creating an empty LDP resource. [src: raw/docs/solid-panes/docs/conventions.md]
+- Editing: the README and the 2026-06-10 decision describe an editable pane with Edit, Save and Cancel (new interface, 2026-06-10 and README retrieved 2026-12-08). The 2026-07-29 meeting aims at a read-only viewer without Edit (new interface, 2026-07-29). The sources do not say which was finally implemented. The taxonomy definition (viewing and editing) is kept unchanged.
+
+## Related
+
+[Pane](pane.md), [Human-readable pane](human-readable-pane.md), [File explorer](file-explorer.md), [File explorer provider](file-explorer-provider.md), [Profile pane](profile-pane.md), [Pane docs catalog](../analyses/pane-docs-catalog.md)

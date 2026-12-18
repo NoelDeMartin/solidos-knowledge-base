@@ -1,50 +1,76 @@
-# SolidOS repositories
+---
+type: analysis
+title: SolidOS repositories and their roles
+description: The five repositories of the SolidOS stack, the pane-registry and other repositories named in their READMEs, and what each is for.
+sources:
+  - resource: ../../raw/docs/_manifest.csv
+  - resource: ../../raw/docs/solidos/README.md
+  - resource: ../../raw/docs/mashlib/README.md
+  - resource: ../../raw/docs/solid-logic/README.md
+  - resource: ../../raw/docs/solid-panes/README.md
+  - resource: ../../raw/docs/solid-ui/README.md
+  - resource: ../../raw/docs/pane-registry/README.md
+generated:
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
+status: stable
+stale_after: 2027-06-01
+x-solidos-scope:
+  versions: "READMEs at the commits listed in raw/docs/_manifest.csv (solid-logic 4.0.1 appears in an example; no other versions stated)"
+  period: 2025-11/2026-10
+  interface: mixed
+---
 
-## Question
+# SolidOS repositories and their roles
 
-Which repositories make up SolidOS, what does each one contain, and how do they depend on each other?
+This page maps the repositories that make up [SolidOS](../concepts/solidos.md) and the stack behind it, using the READMEs snapshotted from each repository. The READMEs are marked `interface: mixed`; the page describes code and packaging, not a specific interface. Snapshot commits and dates: solidos 38928e9 (2026-06-12), mashlib 861cf6c (2026-04-23), solid-logic 698e89e (2026-07-05), solid-panes d93f289 (2026-10-25), solid-ui b27d181 (2026-10-19), pane-registry 1fe99ce (2025-11-18) [src: raw/docs/_manifest.csv].
 
-## Answer
+## The five stack repositories
 
-Scope: the repository READMEs and docs as snapshotted in `raw/docs/` on 2026-12-15 (interface: mixed; the sources do not say which interface a pane README describes). The `solidos` README names five repositories as the SolidOS stack: rdflib.js, solid-logic, mashlib, solid-panes and solid-ui. [src: raw/docs/solidos/README.md] The release order adds the individual pane repositories and NSS. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]
+The solidos README lists SolidOS as composed of these repositories [src: raw/docs/solidos/README.md]:
 
-### Stack libraries
-
-- **solid-logic:** "core business logic of SolidOS which can be used for any webapp". It was created to separate core Solid logic from UI components, so that other UI libraries or non-web apps such as CLI tools can reuse it; the "chat with me" feature, which needed logic shared between chat-pane and profile-pane, prompted its creation. Common exports include `solidLogicSingleton`, `store`, `authn`, `authSession`, `createTypeIndexLogic` and error classes. Stack: TypeScript, Vite, Vitest, ESLint. A release is made by changing the version and pushing directly to main, which triggers the npm release in CI. [src: raw/docs/solid-logic/README.md]
-- **solid-ui:** "User Interface widgets and utilities for Solid"; HTML5 widgets connected to a Solid store, including large widgets (chat, table, matrix, form fields) and small ones. It also ships `solid-ui-*` web components (for example button, combobox, account, header) with a theme CSS, a Storybook, and the Forms system (see [Forms and visual language](forms-and-visual-language.md)). Build uses Vite. [src: raw/docs/solid-ui/README.md]
-- **pane-registry:** "an index to hold all loaded solid panes, whether statically or dynamically loaded". In the standard setup one place in solid-panes (`registerPanes.js`) loads all normal panes into it; other apps and pane developers can insert their own panes, with dynamic loading by user preference as the stated hope. [src: raw/docs/pane-registry/README.md]
-- **solid-panes:** "a set of core solid-compatible applets based on solid-ui" called panes; see [Pane](../concepts/pane.md), [Pane selection](../concepts/pane-selection.md) and [Navigation in solid-panes](navigation.md). [src: raw/docs/solid-panes/README.md]
-- **mashlib:** compiles solid-logic, pane-registry, solid-ui and solid-panes into `mashlib.js`; see [mashlib](../concepts/mashlib.md). [src: raw/docs/mashlib/README.md]
-- **rdflib.js:** named as a stack repository (JavaScript RDF library for browsers and Node.js) but no rdflib documentation is in `raw/`. [src: raw/docs/solidos/README.md]
-
-### Pane repositories
-
-| Repository | What the README says | Source |
+| Repository | Role as stated | Concept page |
 |---|---|---|
-| activitystreams-pane | A visualization of Activity Streams types for solid-panes; only the Note type is supported at the time of the snapshot. TypeScript, React, Jest, ESLint; built with `tsc`, webpack only as dev server. | [src: raw/docs/activitystreams-pane/README.md] |
-| chat-pane | Solid-compatible chat discussion applet for the solid-panes framework, extracted from the solid-panes monolithic repository; can be deployed stand-alone. | [src: raw/docs/chat-pane/README.md] |
-| contacts-pane | Displays a personal contact and address books. JavaScript, Jest, ESLint; dev server on Vite; accessibility tests use `axe-core`/`jest-axe`. | [src: raw/docs/contacts-pane/README.md] |
-| folder-pane | Folder browser for a Solid file system: traverse, add folders and objects, upload files by dragging onto the green "+". Dragging a resource shares its URL and does not move or copy it. Deleting a file is done in the Internals pane (cogwheel button). | [src: raw/docs/folder-pane/README.md] |
-| issue-pane | Issue tracker and bug editor pane, "very configurable". A tracker is started by writing a Turtle config file; there is no UI to create one yet. See [Data conventions](data-conventions.md). Only ESLint is active as test tooling. | [src: raw/docs/issue-pane/README.md] [src: raw/docs/issue-pane/docs/Configuration.md] |
-| markdown-pane | A pane to render, create and edit markdown files. TypeScript, React, Jest, ESLint, Prettier. | [src: raw/docs/markdown-pane/README.md] |
-| meeting-pane | "Bring together schedule, people, materials, discussion around a meeting." | [src: raw/docs/meeting-pane/README.md] |
-| profile-pane | Displays a personal profile page. TypeScript, lit-html, Jest, ESLint. Emits a `profile-pane-saved` event after a successful section save and reacts to a host-dispatched `profile-heading-saved` event. Has accessibility checklists (see [Contributing guidelines](contributing-guidelines.md)). | [src: raw/docs/profile-pane/README.md] |
-| source-pane | Source code editor pane; see [Source pane](../concepts/source-pane.md). | [src: raw/docs/source-pane/README.md] |
+| rdflib.js | JavaScript RDF library for browsers and Node.js | none (no concept page) |
+| solid-logic | core business logic of SolidOS | [solid-logic](../concepts/solid-logic.md) |
+| mashlib | a solid-compatible code library of application-level functionality for the world of Solid | [mashlib](../concepts/mashlib.md) |
+| solid-panes | a set of core solid-compatible panes based on solid-ui | [solid-panes](../concepts/solid-panes.md) |
+| solid-ui | user interface widgets and utilities for Solid; building blocks for solid-based apps | [solid-ui](../concepts/solid-ui.md) |
 
-### Dependencies
+[src: raw/docs/solidos/README.md]
 
-- mashlib compiles solid-logic, pane-registry, solid-ui and solid-panes into one library. [src: raw/docs/mashlib/README.md]
-- Panes such as meeting-pane, issue-pane and chat-pane are imported in solid-panes' `src/registerPanes.js`; a new pane can alternatively be added under solid-panes' `src/` tree. [src: raw/docs/solid-panes/README.md]
-- A colourful dependency tree is kept as `documentation/solidos_dependencies.svg` in the `solidos` repository; the SVG is not ingested. [src: raw/docs/mashlib/README.md] [src: raw/docs/solidos/README.md]
-- The release build order is: rdflib, solid-logic, solid-ui, activitystreams-pane, chat-pane, contacts-pane, folder-pane, issue-pane, meeting-pane, profile-pane, source-pane, solid-panes, mashlib, NSS, solidos. [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md] See [Release process](release-process.md).
+The stack is described in the same README as Node.js, JavaScript, TypeScript, npm, nvm, Lerna, GitHub CI and bash scripts, with Storybook, Webpack, Jest, Cypress, ESLint, Babel and Travis also named [src: raw/docs/solidos/README.md]. The newer READMEs name other tools: solid-ui builds with Vite and tests with Vitest/Storybook [src: raw/docs/solid-ui/README.md]; solid-logic uses TypeScript, Vite, Vitest and ESLint [src: raw/docs/solid-logic/README.md]. Whether Webpack, Jest or Travis are still in use in every repository is not documented; the mashlib README still mentions webpack resolution modes [src: raw/docs/mashlib/README.md].
 
-### Not in `raw/docs/`
+See also [SolidOS stack](../concepts/solidos-stack.md).
 
-The repositories `data-kitchen` (stand-alone desktop app that imports `mashlib.js`), `userguide` (legacy guide, ingested under `raw/user-guide-legacy/`) and `form-playground` are mentioned by the READMEs but are not ingested here. [src: raw/docs/solidos/README.md] [src: raw/docs/mashlib/README.md] [src: raw/docs/solid-ui/docs/FormsReadme.md]
+## What each repository does
 
-## Evidence
+**solidos.** The home of the SolidOS code and the monorepo that holds the workspaces (the release orchestrator refers to `workspaces/solid-panes`, `workspaces/mashlib`) [src: raw/docs/solidos/README.md; raw/docs/solidos/RELEASE-HOWTO.md]. It holds the contributor guidelines, the release workflow and the README with team practices: weekly 1h team meeting, a Matrix channel, GitHub discussions and a project board [src: raw/docs/solidos/README.md]. It states that the SolidOS UI refactoring is funded by NLnet [src: raw/docs/solidos/README.md]; see [NLnet grant](../concepts/nlnet-grant.md).
 
-- `raw/docs/solidos/README.md`
-- `raw/docs/mashlib/README.md`
-- `raw/docs/solid-logic/README.md`, `raw/docs/solid-ui/README.md`, `raw/docs/solid-panes/README.md`, `raw/docs/pane-registry/README.md`
-- the pane READMEs under `raw/docs/*-pane/README.md`
+**mashlib.** Compiles solid-logic, pane-registry, solid-ui and solid-panes into `mashlib.js` [src: raw/docs/mashlib/README.md]. Note the difference in scope: the solidos README lists five repositories including rdflib.js and mashlib; the mashlib README lists the four it bundles and does not list rdflib.js, which is exposed as `$rdf` [src: raw/docs/solidos/README.md; raw/docs/mashlib/README.md]. It serves three deployments [src: raw/docs/mashlib/README.md]:
+- the SolidOS Databrowser Webapp (`static/browse.html`, stand-alone; see [standalone web app](../concepts/standalone-web-app.md));
+- the SolidOS Databrowser Frontend (`src/databrowser.html`), shown for each WebID on solidcommunity.net because that server is configured with SolidOS as front end;
+- the SolidOS Data-Kitchen, which imports `mashlib.js` directly (see [Data-Kitchen](../concepts/data-kitchen.md)).
+
+It also documents the "databrowser hack": a server sends a placeholder `databrowser.html`, which loads `mashlib.js`, which re-requests the data and renders an editable view [src: raw/docs/mashlib/README.md]. Its webpack build has `package` (default) and `workspace` resolution modes [src: raw/docs/mashlib/README.md].
+
+**solid-logic.** Core business logic of SolidOS, usable by any web app. Exports include `solidLogicSingleton`, `store`, `authn`, `authSession`, `createTypeIndexLogic` and error classes [src: raw/docs/solid-logic/README.md]. Its history section says it separates business logic from UI so people using different UI frameworks can reuse it, and that it was created when the "chat with me" feature needed logic shared between chat-pane and profile-pane [src: raw/docs/solid-logic/README.md]. Release: change the version and push to main, which triggers the npm release script in CI (stated in the 2026-07-05 README) [src: raw/docs/solid-logic/README.md].
+
+**solid-panes.** "A set of core solid-compatible applets based on solid-ui", called panes, each displaying a data object of a certain class; the pane system asks each pane in turn whether it wants to render the object and typically the most specific is chosen [src: raw/docs/solid-panes/README.md]; see [pane](../concepts/pane.md) and [pane selection](../concepts/pane-selection.md). The README also documents the profile heading component, the friends list drag-and-drop and a development sandbox [src: raw/docs/solid-panes/README.md]. Panes such as meeting-pane, issue-pane and chat-pane are imported in `src/registerPanes.js` [src: raw/docs/solid-panes/README.md].
+
+**solid-ui.** HTML5 widgets connected to a Solid store, "vanilla JS", including large widgets (chat, table, matrix, form fields) and small ones; the 2026 README documents `solid-ui-*` web components (button, combobox, provider, account) and a theme CSS file [src: raw/docs/solid-ui/README.md]. See [solid-ui](../concepts/solid-ui.md), [web components](../concepts/web-components.md) and [design system](../concepts/design-system.md).
+
+**pane-registry.** "An index to hold all loaded solid panes, whether statically or dynamically loaded"; in the standard working of SolidOS all normal panes are registered in one place in solid-panes, and other apps or new-pane developers can insert their own [src: raw/docs/pane-registry/README.md]. See [pane registry](../concepts/pane-registry.md).
+
+## Other repositories named in the READMEs
+
+- **Node Solid Server (NSS)** and **Community Solid Server (CSS)**: servers SolidOS can run on; the solidos README says an NSS is installed locally when the code is compiled [src: raw/docs/solidos/README.md]. See [NSS](../concepts/nss.md), [CSS](../concepts/css.md).
+- **data-kitchen**: stand-alone desktop app [src: raw/docs/solidos/README.md; raw/docs/mashlib/README.md].
+- **userguide**: the user guide repository, snapshotted in `raw/user-guide-legacy/`; see [legacy user guide](legacy-user-guide.md) [src: raw/docs/solidos/README.md].
+- **Pane repositories** named in the build order: activitystreams-pane, chat-pane, contacts-pane, folder-pane, issue-pane, meeting-pane, profile-pane, source-pane [src: raw/docs/solidos/documentation/guidelines/dependencies_and_release_guidelines.md]. Their READMEs are in `raw/docs/<pane>/README.md`.
+- **solid-rest**, **solid-auth-client**, **solid-client-authn-js**: named in the fetcher and auth documents; see [authentication and fetching](authentication-and-fetching.md) [src: raw/docs/solidos/documentation/SolidOS_fetcher.md; raw/docs/solidos/documentation/auth-upgrade-to-use-DPoP.md].
+- The mashlib README states that solid-ui authentication code moved to solid-logic [src: raw/docs/mashlib/README.md].
+
+## Related
+
+[solidos](../concepts/solidos.md), [mashlib](../concepts/mashlib.md), [release process](release-process.md), [contributing guidelines](contributing-guidelines.md), [mashlib releases](mashlib-releases.md).

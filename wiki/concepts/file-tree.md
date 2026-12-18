@@ -1,42 +1,46 @@
 ---
 type: concept
 title: File tree
-description: In the legacy guide (old interface), the file tree is the Folder view, which shows the folders and data resources of a Pod as an expandable and collapsible tree.
+description: Tree on the left side of the file explorer.
 sources:
   - resource: ../../raw/user-guide-legacy/README.md
-    id: legacy-user-guide
   - resource: ../../raw/meetings/2026_08_19.md
-    id: 2026-08-19
+  - resource: ../../raw/meetings/2026_11_11.md
+  - resource: ../../raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html
 generated:
-  by: agent/copilot
-  at: "2026-12-16T16:30:00+01:00"
+  by: agent/claude-code
+  at: "2026-12-18T12:00:00+01:00"
 status: stable
 stale_after: 2027-06-01
 x-solidos-concept: https://timea.solidcommunity.net/apps/SolidOSKnowledgeBase/data/taxonomy.ttl#FileTree
-x-solidos-status: legacy
-x-solidos-scope:
-  versions: "not documented by the source"
-  interface: old
 ---
+
 # File tree
 
-## Definition
-The legacy guide (old interface) does not use the term “file tree”. It describes a **Folder** view that displays the resources within the container in a tree-view. [src: raw/user-guide-legacy/README.md]
+The tree on the left side of the [file explorer](file-explorer.md). The exact label "File tree" does not occur in the raw files; sources say "tree" or "tree view".
 
-- **Navigation:** the user clicks the Solid logo to reach the Home view, opens the Folder view, and sees the folders and data resources of the root folder as a tree, navigated by expanding and collapsing folders and data resources. [src: raw/user-guide-legacy/README.md]
-- **Views:** the Folder view is listed as an alternate view; the view icons are toggle buttons, and clicking the icon again closes the view. [src: raw/user-guide-legacy/README.md]
-- **Your storage:** selecting “Your storage” displays a folder view of the user’s storage. [src: raw/user-guide-legacy/README.md]
+## Names
 
-Whether the new-interface file explorer keeps a tree, and any 2026-11 description of a file tree: not documented. The label “Resource tree” is not found in the raw sources.
+Preferred label "File tree"; alternative labels "Tree", "Resource tree". Bare "tree" is generic and counts here only in the file explorer context.
 
-## Team meeting history (2021-2026)
-Interface: not stated by the meeting notes unless the bullet says so. See the meeting digests in [wiki/index.md](../index.md).
+## What the sources say
 
-- **2026-08-19:** the "open in new tab" icon stays on tree items. [src: raw/meetings/2026_08_19.md]
+### Old interface
 
-## Related concepts
-Broader: [File explorer](file-explorer.md).
-Also known as: Tree (old interface); Resource tree (old interface)
+- In the Folder view the root folder's folders and data resources are shown as a tree; the user navigates by expanding and collapsing entries (old interface, legacy guide) [src: raw/user-guide-legacy/README.md].
 
-## Source map
-- `raw/user-guide-legacy/README.md` — The guide says the old Folder view displays folders and data resources as a tree that can be expanded or collapsed. [src: raw/user-guide-legacy/README.md]
+### New interface
+
+- **Intermediate release.** The 2026-08-19 meeting refers to a "tree view" and "tree items" that keep an "open in new tab" icon and from which a resource link is reachable by collapsing the folder tree and clicking the arrow icon (new interface, 2026-08-19) [src: raw/meetings/2026_08_19.md].
+- **Target design.** The ultimate design is a tree on the left with resources opening on the right; this was not part of the intermediate release and was called a long-term goal (new interface, 2026-08-19) [src: raw/meetings/2026_08_19.md].
+- **Navigation up the tree.** In 2026-11-11 a breadcrumb showing only the parent container was proposed so mobile users can go back up "the tree" [src: raw/meetings/2026_11_11.md].
+- **Whether the tree is released.** The 2026-11 blog does not mention a tree; it only describes the viewing area on the right [src: raw/blog/2026/NLnet-Grant---Mashlib-layout-and-File-Explorer.html]. Whether the final new interface has a left tree is not documented.
+
+## History
+
+- 2026-08-19: intermediate design kept; tree-left design deferred [src: raw/meetings/2026_08_19.md].
+- 2026-11-11: mobile breadcrumb discussion [src: raw/meetings/2026_11_11.md].
+
+## Related
+
+[File explorer](file-explorer.md), [Storage menu item](storage-menu-item.md), [Container](container.md), [Pane selection](pane-selection.md).

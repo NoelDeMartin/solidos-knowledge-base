@@ -1,19 +1,66 @@
 # Glossary
 
-- Concept: a named idea or domain entity with a definition and source references.
-- Source: an artifact that provides evidence or context.
-- Wiki: the curated human-readable layer of the knowledge base.
-- Modified: a date or version stamp indicating the state of a source.
-- Pane: a view in the Databrowser; interface of name, icon, label and render function. See [Pane](concepts/pane.md).
-- View: the legacy guide's (old interface) word for a pane.
-- Databrowser: a name for SolidOS; the legacy guide calls the frontend "SolidOS Databrowser Frontend", and the `solidos` README says SolidOS is also known as Data Browser or Databrowser, and at times as mashlib. See [SolidOS](concepts/solidos.md). [src: raw/docs/solidos/README.md]
-- mashlib: the library (`mashlib.js`) that compiles solid-logic, pane-registry, solid-ui and solid-panes. See [mashlib](concepts/mashlib.md). [src: raw/docs/mashlib/README.md]
-- Pod: where a user's data is stored. See [Pod](concepts/pod.md). [src: raw/docs/solidos/README.md]
-- WebID: the identity a user creates together with a Pod; the profile document that people get when they dereference it holds the links to the Pod. See [Data conventions](analyses/data-conventions.md). [src: raw/docs/solid-panes/docs/conventions.md]
-- Navbar, account menu, profile heading: parts of the page chrome described in solid-panes. See [Navigation in solid-panes](analyses/navigation.md). [src: raw/docs/solid-panes/docs/navigation-design.md]
-- Forms: the part of solid-ui that renders UI-ontology forms. See [Forms and visual language](analyses/forms-and-visual-language.md). [src: raw/docs/solid-ui/docs/FormsReadme.md]
-- Pane registry: the index that holds all loaded panes. See [Pane](concepts/pane.md). [src: raw/docs/pane-registry/README.md]
-- Your storage: old-interface dropdown item for the user's own storage; called Storage in the new interface (maintainer statement, unsourced). See [Storage menu item](concepts/storage-menu-item.md).
-- Container: holds resources; shown as folders in the legacy guide. See [Container](concepts/container.md).
-- ACP: Access Control Policy, a Solid Community Group Editor's Draft language for describing, controlling and granting access to resources (alongside WAC); mentioned in the 2026-11 meeting. [src: raw/docs/specs/acp-specification.html] See [Access control](concepts/access-control.md).
-- Scope: the version, period and interface (new, old, mixed) a claim applies to. See `AGENTS.md` section 9.
+Terms of the SolidOS taxonomy with their alternative labels and old names. Each entry points to the concept page, where the claims and their citations are. Alternative labels are taken from `config/taxonomy.ttl`.
+
+- **[Access control](concepts/access-control.md)** (also: ACP, Access Control Policy Language, Access control policy): The access control standards (Web Access Control and Access Control Policy) that decide who may read or change a resource.
+- **[Account menu](concepts/account-menu.md)** (also: account-menu, user menu): Menu of the logged-in user in the page chrome, described together with the navbar in the solid-panes navigation design.
+- **[Authentication](concepts/authentication.md)** (also: Auth, authn): Identifying a user to a server so that access can be granted; in the SolidOS stack it is handled by the authentication library.
+- **[Authentication library](concepts/authentication-library.md)** (also: Auth library, authSession, authentication-library): The library the SolidOS stack uses for login and sessions (the authn and authSession exports of solid-logic).
+- **[Chat pane](concepts/chat-pane.md)** (also: Chat, Long chat, LongChat, chat-pane): Pane for chats stored in a Pod (mee:LongChat; messages in one document or in dated documents).
+- **[CI](concepts/ci.md)** (also: CI/CD, Continuous integration, Release automation): Automation around building, testing and releasing the SolidOS repositories, such as the release orchestrator, dependency updates and end-to-end tests.
+- **[Community Solid Server](concepts/css.md)** (also: CSS, Community Solid Server (CSS), CommunitySolidServer): A Solid server whose strict N3 Patch handling led rdflib.js to prefer SPARQL update; meeting notes name the CSS versions in use but state no test matrix.
+- **[Contacts pane](concepts/contacts-pane.md)** (also: Address book, Address book pane, Addressbook, contacts-pane): Pane that displays a personal contact and address books (vcard:AddressBook).
+- **[Container](concepts/container.md)** (also: Folder, LDP container, container resource): A container resource is a hierarchical collection of resources that contains other resources, including containers.
+- **[Dashboard](concepts/dashboard.md)** (also: Dashboard pane, Your stuff, dash board): Start view of the databrowser that designers rank among their priorities; its design is not part of the NLnet grant.
+- **[Data-Kitchen](concepts/data-kitchen.md)** (also: Data Kitchen, DataKitchen, SolidOS Data-Kitchen): Flavour of SolidOS that is a stand-alone desktop app which imports mashlib.js.
+- **[Delete](concepts/delete.md)** (also: Delete action, Delete resource): Action that removes a resource or container; in 2026-12 it moved out of the Under the hood pane into the three-dot menu with a single "cannot be undone" confirmation.
+- **[Design system](concepts/design-system.md)** (also: Primitive styles, Stroybook, design-system): Shared visual language and primitive styles for SolidOS, imported into mashlib from solid-ui in v3.0.0.
+- **[Dynamic panes](concepts/dynamic-panes.md)** (also: Dynamic pane loading, Plug-and-play panes, dynamic-panes, dynamically loaded panes): Idea that panes are loaded dynamically by user preference instead of being bundled; the current pane registry is judged sufficient for now.
+- **[Fetcher](concepts/fetcher.md)** (also: SolidOS fetcher, fetcher.webOperation): Authenticated fetching inside the stack; stack code should use fetcher.webOperation() and not window.fetch or cross-fetch directly.
+- **[File explorer](concepts/file-explorer.md)**: SolidOS feature made of a tree on the left and, on the right, a pane that renders the selected item; rendered when the Storage menu item is clicked.
+- **[File explorer provider](concepts/file-explorer-provider.md)** (also: composeExplorer, solid-ui-file-explorer-provider): solid-ui component under which the storage is mounted (via composeExplorer) so that provider and pane share the store, the resource URI and the editor registration.
+- **[File tree](concepts/file-tree.md)** (also: Resource tree, Tree): Tree on the left side of the file explorer.
+- **[Human-readable pane](concepts/human-readable-pane.md)**: Pane for text-oriented content types (HTML, Markdown, JSON, plain text, iframe) whose scope is under discussion.
+- **[Image pane](concepts/image-pane.md)**: Pane for image resources, kept separate from the human-readable pane by a 2026-11-25 decision.
+- **[Issue tracker](concepts/issue-tracker.md)** (also: Bug tracker, Issue pane, Tracker, issue-pane): Pane for issue trackers and bug editing, configured by a Turtle config file typed wf:Tracker, with no UI to create a tracker yet.
+- **[JavaScript Solid Server](concepts/jss.md)** (also: JSS, JavaScript Solid Server (JSS), javascript-solid-server): A Solid server reported in 2026 to run SolidOS, with ACL conditions and payment conditions; documented only in meetings.
+- **[Linked Web Storage](concepts/lws.md)** (also: LWS, Linked Web Storage (LWS)): An emerging standard expected to stay compatible with Solid, in its first phase and using a different patch format; documented only in meetings.
+- **[Manage access](concepts/manage-access.md)** (also: Managed access, Sharing pane, Sharing tool, Sharing view): The interface to change the access of a Solid resource or container.
+- **[mashlib](concepts/mashlib.md)**: The repository and package that aggregates all the panes; releases are created from it and it is the package installed on the server.
+- **[Navbar](concepts/navbar.md)** (also: nav bar, navigation bar): Navigation bar at the top of the page that the team wants to become a standalone web component.
+- **[Navigation](concepts/navigation.md)** (also: Navigation design, Page chrome): The parts of the page that let a user move around SolidOS and decide what it shows when a URL is opened or the page is reloaded.
+- **[NLnet grant](concepts/nlnet-grant.md)** (also: NLnet, NLnet milestones, NLnet-grant): Grant that funds the 2025 and 2026 SolidOS work (layout, file explorer, RDF forms); the current grant runs to the end of March and the follow-up was not awarded.
+- **[Node Solid Server](concepts/nss.md)** (also: NSS, Node Solid Server (NSS), node-solid-server): An older Solid server released together with mashlib and still named in the SolidOS stack README.
+- **[Office pane](concepts/office-pane.md)** (also: Word pane, docx pane, office-pane): Planned dedicated pane for Word (.docx) rendering; whether it will exist is still a proposal.
+- **[Pane](concepts/pane.md)** (also: Data pane, View, soldios pane): UI component registered in solid-panes that displays data according to its type.
+- **[Pane registry](concepts/pane-registry.md)** (also: pane-registry, paneRegistry): Index that holds all loaded panes, whether statically or dynamically loaded.
+- **[Pane selection](concepts/pane-selection.md)**: Choice of which pane renders the selected item; the sources document the pane-asks-whether-it-renders mechanism, not a fixed container-then-content-type rule.
+- **[Pin](concepts/pin.md)** (also: Pin to index, Pinning): Proposed action to pin files, containers and trackers into a public or private index.
+- **[Pivot](concepts/pivot.md)** (also: Pivot server, Pivot test server): A server the team builds and uses for tests, bundling a Community Solid Server version with the latest mashlib.
+- **[Pod](concepts/pod.md)** (also: Personal Online Data, Pod storage, Solid Pod, Solid storage, Storage): Where a user's data is stored; created together with a WebID, and the profile links to it.
+- **[Preference pane](concepts/preference-pane.md)** (also: User preferences, preference-pane, preferences pane): Pane for a user's preferences; its styling was moved into separate CSS files in 2026-12.
+- **[Profile heading](concepts/profile-heading.md)** (also: profile header, profile-heading): Heading area of the page that shows the profile of what is currently displayed, full or compact depending on context.
+- **[Profile pane](concepts/profile-pane.md)** (also: Profile view, profile-pane): Pane that shows and edits a person's WebID profile, with an explicit Edit mode that the source pane copied.
+- **[RDF forms](concepts/rdf-forms.md)** (also: Forms, RDF-driven components, RDF-forms, UI forms, UI ontology forms): Forms rendered by solid-ui from descriptions in the UI ontology; the 2026 NLnet work keeps them in solid-ui and rebuilds them as RDF-driven Web Components.
+- **[Release orchestrator](concepts/release-orchestrator.md)** (also: Orchestrator, release-orchestrator): The automated release process of the 2026 release how-to, which replaces the manual checklist of the 2022 guidelines; whether the 2022 script is still used is not documented.
+- **[Resource](concepts/resource.md)** (also: Data resource, File): A resource is the target of an HTTP request identified by a URI.
+- **[Social pane](concepts/social-pane.md)** (also: Friends list, Friends pane, social-pane): Pane for a user's friends; social designs are not covered by the NLnet grant.
+- **[Solid Desktop App](concepts/solid-desktop-app.md)** (also: Desktop app, SolidOS Desktop App): SolidOS packaged as a stand-alone desktop application; the sources name only Data-Kitchen for it and say little else.
+- **[Solid server](concepts/solid-server.md)** (also: Pod server, Solid-compliant server): A server that hosts Pods and serves SolidOS; the SolidOS stack runs on Node Solid Server, Community Solid Server or any Solid-compliant server.
+- **[Solid standards](concepts/solid-standard.md)** (also: Solid Protocol, Solid spec, Solid specification, Solid standard): Specifications of the Solid ecosystem that SolidOS implements or relies on, such as the Solid Protocol, authentication and access control.
+- **[solid-logic](concepts/solid-logic.md)** (also: Solid logic, SolidLogic): Core business logic of SolidOS, usable by any web app, separated from UI components.
+- **[solid-panes](concepts/solid-panes.md)** (also: Solid panes, SolidPanes): Repository and package that loads the standard panes into the pane registry and holds the navigation, navbar and layout code.
+- **[solid-ui](concepts/solid-ui.md)** (also: Solid UI, SolidUI): Repository and package of UI building blocks in the SolidOS stack, including the Forms code and the design system.
+- **[SolidOS](concepts/solidos.md)** (also: Data browser, Databrowser, Databrowser Frontend, SolidOS Databrowser, SolidOS Databrowser Frontend, SolidOS Frontend, SolidOS WebApp, mashlib): SolidOS is the browser-based user interface and project name for the Solid data browser, previously marketed as the Databrowser.
+- **[SolidOS stack](concepts/solidos-stack.md)** (also: Solid stack, SolidOS repositories, stack): The set of repositories that SolidOS is built from, with mashlib compiling the others into one library.
+- **[Source pane](concepts/source-pane.md)** (also: Source view, code pane, code viewer): Pane for viewing and editing the source of a resource, with syntax checking of data files before saving.
+- **[Staging branch workflow](concepts/staging-branch-workflow.md)** (also: Default branch, default-branch, staging, staging branch): A workflow in which staging is main plus a prerelease version and the integration branch; staging was decided as the default branch so newcomers' PRs target it and Dependabot can be enabled.
+- **[Stand-alone web app](concepts/standalone-web-app.md)** (also: Stand alone web app, Standalone web app, browse.html, static/browse.html): SolidOS as a stand-alone web app (static/browse.html) that is not tied to one Solid server's frontend.
+- **[Storage menu item](concepts/storage-menu-item.md)** (also: Storage, Your storage): Menu item that renders the file explorer when clicked; called "Your storage" in the old interface.
+- **[Three-dot menu](concepts/file-actions-menu.md)** (also: 3 dot menu): Explorer menu where the meeting notes plan to place delete and, later, the setting of public and private indexes.
+- **[toolkit](concepts/toolkit.md)** (also: SolidOS toolkit, solidos-toolkit, toolkit repo): Package with shared build and development configuration for panes.
+- **[Trash](concepts/trash.md)** (also: Move to trash, Trash can, Trash folder): Folder in the new file explorer prototype to which items are moved before they can be permanently deleted.
+- **[Type index](concepts/type-index.md)** (also: Community type index, Private type index, Public type index, Tool index, type-index, typeindex): A Solid registry in the profile that lists where data of a type is stored in the Pod; meetings of 2026 say only four panes use type indexes.
+- **[Video pane](concepts/video-pane.md)**: Pane for video resources, kept separate from the human-readable pane by a 2026-11-25 decision; only one source covers it.
+- **[Web Components](concepts/web-components.md)** (also: Reusable web components, Web Component, web-components): Standalone UI elements used to rebuild SolidOS parts, for example a code editor, an access control dialog, an error state widget and the planned standalone navbar.
+- **[WebID](concepts/webid.md)** (also: Web ID, WebID profile, web-id): The identity a user creates together with a Pod; the profile document returned when it is dereferenced holds the links to the Pod.

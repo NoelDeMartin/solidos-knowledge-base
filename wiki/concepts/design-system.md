@@ -35,7 +35,6 @@ Preferred label "Design system"; alternative labels "design-system", "Primitive 
 - **Mindset.** Reuse the pieces to build consistent UIs instead of rebuilding from scratch [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
 - **Storybook.** Examples serve as documentation and sandbox (viewport, theme, auth state); highlighted stories are Combobox, Account and Dialogs [src: raw/blog/2026/NLnet-Grant-Milestone-3m-and-3p.html].
 - **Theming.** Theming is part of each component, using CSS variables that now live in solid-ui, with the remainder moving stepwise from mashlib; icons come from Lucide via unplugin-icons [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html]. Tokens are generated into `theme.css` [src: raw/docs/solid-ui/README.md].
-- **Earlier CSS decision.** The 2026-01 milestone chose a shared SolidOS theme residing in mashlib for panes, with a dedicated theme repository left as a future idea; requirements were longevity (W3C standards), WCAG 2.2 accessibility, reusability and developer adoption [src: raw/blog/2026/NlnetGrantMilestone2d-.html]. The text of that post is dated January 2026 and its file was last modified 2026-05-18.
 - **Scope.** Panes adopted components for header, menu, combo boxes, dialogs and photo capture [src: raw/blog/2026/NLnet-Grant-Milestone-3n-and-3o.html].
 
 ## History
